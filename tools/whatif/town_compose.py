@@ -143,8 +143,8 @@ s=int(starts[1]*SR); n=int(1.2*SR); x=np.arange(n)/SR; bed[s:s+n]+=(0.8*np.sin(2
 def note(f,dur,amp):
     x=np.arange(int(dur*SR))/SR; tone=sum(a*np.sin(2*np.pi*f*h*x) for h,a in ((1,1),(2,0.45),(3,0.2))); return amp*tone*np.clip(x/0.004,0,1)*np.exp(-x*5)
 pass  # no end sting: clean loop
-venv=np.convolve(np.abs(voice),np.ones(2400)/2400,mode="same"); duck=1-0.5*np.clip(venv*12,0,1)
-mix=voice+bed*0.5*duck; mix=mix/np.max(np.abs(mix))*0.95; sf.write("audio_raw.wav",mix,SR)
+venv=np.convolve(np.abs(voice),np.ones(2400)/2400,mode="same"); duck=1-0.75*np.clip(venv*15,0,1)
+bed=np.tanh(bed*1.2)/1.2; mix=voice*1.0+bed*0.22*duck; mix=mix/np.max(np.abs(mix))*0.95; sf.write("audio_raw.wav",mix,SR)
 subprocess.run(["ffmpeg","-v","error","-y","-i","audio_raw.wav","-af","acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1.5:LRA=9","-ar","44100","audio.wav"],check=True)
 subprocess.run(["ffmpeg","-v","error","-y","-i","video.mp4","-i","audio.wav","-c:v","copy","-c:a","aac","-b:a","192k","-shortest",OUT],check=True)
 print("done",TOTAL)
