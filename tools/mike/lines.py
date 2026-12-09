@@ -1,0 +1,41 @@
+# Mike comeback — "Lunch in my city"
+# Each shot: (image, [segments]); segment = (speaker, text, speed, pitch_semitones, volume, pause_after, tone)
+# speakers: n = narrator, m = Mike, t = Tasha
+# [BLEEP] in text = bleeped f-word (caption shows F#@K)
+SHOTS = [
+ ("m01", [("n", "Twelve deliveries a night.", 1.00, 0.0, 1.0, 0.25, "calm"),
+          ("n", "Zero aura.", 0.88, -1.5, 1.0, 0.35, "deadpan")]),
+ ("m02", [("n", "Then his ex soft launched her new man.", 1.05, 0.0, 1.0, 0.2, "deadpan"),
+          ("t", "Who's that? Wouldn't you like to know.", 1.05, 1.0, 0.95, 0.3, "smug")]),
+ ("m03", [("m", "Bro.", 0.85, -1.0, 0.9, 0.3, "hurt"),
+          ("m", "She really did me like that.", 0.95, -0.5, 0.95, 0.35, "hurt")]),
+ ("m04", [("n", "Rent was due.", 0.92, -1.0, 0.85, 0.3, "quiet"),
+          ("n", "His bank account?", 0.95, -0.5, 0.85, 0.45, "quiet"),
+          ("n", "Three dollars.", 0.85, -2.0, 0.8, 0.45, "whisper")]),
+ ("m05", [("n", "But every night, he delivered for one tiny noodle spot.", 1.08, 0.0, 1.0, 0.2, "calm"),
+          ("n", "Nobody ever came.", 0.92, -1.0, 0.9, 0.3, "sad")]),
+ ("m06", [("m", "Nah.", 1.0, 1.5, 1.1, 0.15, "excited"),
+          ("m", "NAH!", 1.1, 3.0, 1.25, 0.2, "excited"),
+          ("m", "This is bussin!", 1.12, 2.5, 1.2, 0.3, "excited")]),
+ ("m07", [("m", "Lunch in my city.", 1.1, 1.5, 1.15, 0.15, "hype"),
+          ("m", "Episode one!", 1.12, 2.0, 1.2, 0.3, "hype")]),
+ ("m08", [("n", "Twelve views.", 0.9, -1.0, 0.95, 0.5, "deadpan"),
+          ("m", "Damn.", 0.8, -2.0, 0.9, 0.35, "deadpan")]),
+ ("m09", [("n", "So he posted.", 1.0, 0.0, 1.0, 0.15, "building"),
+          ("n", "Every.", 0.95, 0.5, 1.05, 0.12, "building"),
+          ("n", "Single.", 0.95, 1.0, 1.1, 0.12, "building"),
+          ("n", "Day.", 0.9, 1.5, 1.15, 0.35, "building")]),
+ ("m10", [("n", "Then one video hit ten million views.", 1.12, 2.0, 1.2, 0.45, "excited")]),
+ ("m11", [("n", "Now?", 0.95, 0.0, 1.0, 0.2, "cool"),
+          ("n", "Mike had aura.", 0.92, -0.5, 1.05, 0.3, "cool")]),
+ ("m12", [("n", "Six months later, he owned the hottest restaurant in town.", 1.05, 0.5, 1.05, 0.35, "proud")]),
+ ("m13", [("n", "Guess who walked in.", 0.88, -2.0, 0.8, 0.45, "whisper")]),
+ ("m16", [("t", "Wait. This is YOUR place?", 1.1, 2.5, 1.2, 0.15, "shocked"),
+          ("t", "What the [BLEEP]?", 1.15, 3.0, 1.25, 0.35, "shocked")]),
+ ("m14", [("n", "And her new man?", 1.0, 0.0, 1.0, 0.2, "deadpan"),
+          ("n", "The gold watch was rented.", 1.0, -0.5, 1.0, 0.25, "deadpan"),
+          ("n", "Now he delivers for Mike.", 1.0, -1.0, 1.0, 0.35, "deadpan")]),
+ ("m15", [("m", "Keep the change, twin.", 0.9, -1.0, 1.0, 0.4, "cool"),
+          ("n", "And it all started with...", 0.95, -0.5, 0.9, 0.0, "calm")]),
+]
+VOICES = {"n": "am_michael", "m": "am_puck", "t": "af_bella"}
