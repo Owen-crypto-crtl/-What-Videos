@@ -8,8 +8,8 @@ shot = sys.argv[1]
 s = toy.reset()
 
 ME = dict(skin="brown", top=(1.0, 0.78, 0.05), pants=(0.15, 0.2, 0.45), hair="fade")
-CRUSH = dict(skin="tan", top=(1.0, 0.35, 0.65), pants=(0.95, 0.95, 0.97), hair="blond", hair_col=(0.18, 0.08, 0.04), hood=False)
-GRANNY = dict(skin="light", top=(0.55, 0.35, 0.75), pants=(0.3, 0.3, 0.35), hair="blond", hair_col=(0.85, 0.85, 0.88), hood=False)
+CRUSH = dict(skin="tan", top=(1.0, 0.35, 0.65), pants=(0.95, 0.95, 0.97), hair="long", hair_col=(0.18, 0.08, 0.04), hood=False)
+GRANNY = dict(skin="tan", top=(0.55, 0.35, 0.75), pants=(0.3, 0.3, 0.35), hair="bun", hair_col=(0.8, 0.8, 0.84), hood=False)
 TOPS = [(0.2, 0.5, 1.0), (0.9, 0.2, 0.2), (0.2, 0.8, 0.4), (1, 0.55, 0.1), (0.6, 0.3, 0.9), (0.1, 0.8, 0.85)]
 SKINS = ["light", "tan", "brown", "dark"]
 
@@ -30,18 +30,18 @@ def town(n_houses=8, y0=-6):
         palm((-8.5, y + 6), 1.0); tree((8.5, y), 0.9)
 
 def park():
-    ground((0.35, 0.8, 0.3))
+    ground((0.22, 0.55, 0.2))
     for i in range(14):
         a = i * 6.28 / 14; tree((math.cos(a) * 22, math.sin(a) * 22 + 10), random.uniform(0.9, 1.3))
     cylz((0, 10, 0.05), 6, 0.1, mat("path", (0.55, 0.5, 0.42), 0.8), 0.02)
 
 def charger(loc):
     x, y, z = loc
-    cylz((x, y, 0.6), 0.9, 1.2, mat("pedestal", (0.95, 0.95, 0.97), 0.3), 0.08)
-    box((x, y, 1.5), (0.7, 0.45, 0.6), mat("plug", (0.98, 0.98, 1.0), 0.25), 0.12)
+    cylz((x, y, 0.6), 0.9, 1.2, mat("pedestal", (0.55, 0.58, 0.66), 0.3), 0.08)
+    box((x, y, 1.5), (0.7, 0.45, 0.6), mat("plug", (0.15, 0.15, 0.18), 0.25), 0.12)
     for sx in (-0.15, 0.15): box((x + sx, y, 1.95), (0.08, 0.08, 0.3), mat("prong", (0.8, 0.8, 0.82), 0.2, metal=1), 0.01)
     cylz((x, y, 2.6), 0.03, 1.2, mat("cable", (0.1, 0.1, 0.1)), 0)
-    sph((x, y, 3.4), 0.5, mat("glow", (1.0, 0.95, 0.4), emit=8))
+    sph((x, y, 3.3), 0.3, mat("glow", (1.0, 0.85, 0.2), emit=3))
     bpy.ops.object.light_add(type='POINT', location=(x, y - 0.5, 3.2)); l = bpy.context.object; l.data.energy = 250; l.data.color = (1, 0.9, 0.5)
 
 def cash(loc, n=6):
@@ -75,7 +75,7 @@ elif shot == "t3":
     blocky((0, 0, 0), rot_z=-5, face="smug", arm_r=-80, **GRANNY)
     box((0.6, -1.1, 3.3), (0.6, 0.1, 1.0), mat("phone", (0.05, 0.05, 0.08), 0.2), 0.08, rot=(math.radians(15), 0, 0))
     battery((0, 0, 6.3), 1.0)
-    sun(e=5); camera((1.2, -7.5, 4.6), (0, 0, 4.0), 32)
+    sun(e=5); camera((2.4, -7.0, 5.0), (0, 0, 4.2), 32)
 elif shot == "t4":
     town(3)
     blocky((0, 0, 0), rot_z=0, face="sad", **ME); battery((0, 0, 5.95), 0.06, 0.55)
@@ -108,7 +108,7 @@ elif shot == "t9":
     sun(e=4.5); camera((2.5, 8, 4.5), (0, -3, 3.0), 30)
 elif shot == "t10":
     park(); charger((1.8, 1.2, 0))
-    blocky((-0.6, 0, 0), rot_z=-20, face="happy", arm_r=-70, **ME); battery((-0.6, 0, 6.3), 0.6)
+    blocky((-0.6, 0, 0), rot_z=-20, face="happy", arm_r=-70, **ME); battery((-0.6, 0, 6.3), 0.12)
     cylz((0.6, 0.6, 2.6), 0.04, 1.6, mat("cable", (0.1, 0.1, 0.1)), 0, rot=(0, math.radians(70), 0))
     sun(e=4.5); camera((0.5, -8, 4.3), (0.3, 0.5, 3.4), 32)
 elif shot == "t11":

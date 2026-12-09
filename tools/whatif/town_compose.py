@@ -91,8 +91,8 @@ for f in range(NF):
     # spot the hidden banner
     if tt<3.0:
         a=ease(tt/0.3)*(1-ease((tt-2.6)/0.4))
-        d.rounded_rectangle([W/2-320,1040,W/2+320,1125],radius=26,fill=PINK+(int(235*a),),outline=K+(int(255*a),),width=5)
-        d.text((W/2,1083),"SPOT THE HIDDEN ?!",font=fMid,fill=WH+(int(255*a),),anchor="mm",stroke_width=5,stroke_fill=K+(int(255*a),))
+        d.rounded_rectangle([W/2-320,430,W/2+320,515],radius=26,fill=PINK+(int(235*a),),outline=K+(int(255*a),),width=5)
+        d.text((W/2,473),"SPOT THE HIDDEN ?!",font=fMid,fill=WH+(int(255*a),),anchor="mm",stroke_width=5,stroke_fill=K+(int(255*a),))
     # captions (safe zone, centre-lower)
     if starts[i]<=tt<=starts[i]+durs[i]+0.1:
         seg=None

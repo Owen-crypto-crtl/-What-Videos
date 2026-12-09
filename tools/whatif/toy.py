@@ -51,7 +51,7 @@ def sph(loc, r, m, parent=None, scale=(1, 1, 1)):
     if parent: o.parent = parent
     return o
 
-SKINS = {"brown": (0.36, 0.2, 0.12), "tan": (0.85, 0.6, 0.42), "light": (1.0, 0.8, 0.62), "dark": (0.18, 0.1, 0.06)}
+SKINS = {"brown": (0.36, 0.2, 0.12), "tan": (0.72, 0.46, 0.3), "light": (0.88, 0.62, 0.46), "dark": (0.18, 0.1, 0.06)}
 
 def blocky(loc=(0, 0, 0), rot_z=0, skin="brown", top=(1.0, 0.78, 0.05), pants=(0.12, 0.2, 0.45), shoes=(1, 1, 1),
            hair="fade", hair_col=(0.03, 0.02, 0.02), face="happy", arm_l=0, arm_r=0, leg_swing=0, hood=True, scale=1.0, swell=1.0, arm_out=0):
@@ -121,6 +121,13 @@ def blocky(loc=(0, 0, 0), rot_z=0, skin="brown", top=(1.0, 0.78, 0.05), pants=(0
             a = math.radians(200 + i * 10)
             x, y = math.cos(a) * 0.66, -math.sin(a) * 0.66 * -1
             cylz((x * 1.0, y + 0.05, 4.85), 0.07, 0.95, mH, 0.03, parent=root)
+    elif hair == "long":
+        cylz((0, 0.04, 5.27), 0.66, 0.25, mH, 0.12, parent=root)
+        box((0, 0.32, 4.45), (1.45, 0.45, 1.75), mH, 0.18, parent=root)
+        for sx in (-0.66, 0.66): box((sx, 0.0, 4.55), (0.2, 0.75, 1.45), mH, 0.08, parent=root)
+    elif hair == "bun":
+        cylz((0, 0.04, 5.27), 0.66, 0.22, mH, 0.1, parent=root)
+        sph((0, 0.35, 5.55), 0.38, mH, parent=root)
     elif hair == "blond":
         cylz((0, 0.04, 5.27), 0.66, 0.25, mH, 0.12, parent=root)
         box((0.15, -0.45, 5.22), (1.0, 0.35, 0.28), mH, 0.12, rot=(0, math.radians(-10), 0), parent=root)
