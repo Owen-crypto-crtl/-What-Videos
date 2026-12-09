@@ -54,7 +54,7 @@ def sph(loc, r, m, parent=None, scale=(1, 1, 1)):
 SKINS = {"brown": (0.36, 0.2, 0.12), "tan": (0.85, 0.6, 0.42), "light": (1.0, 0.8, 0.62), "dark": (0.18, 0.1, 0.06)}
 
 def blocky(loc=(0, 0, 0), rot_z=0, skin="brown", top=(1.0, 0.78, 0.05), pants=(0.12, 0.2, 0.45), shoes=(1, 1, 1),
-           hair="fade", hair_col=(0.03, 0.02, 0.02), face="happy", arm_l=0, arm_r=0, leg_swing=0, hood=True, scale=1.0):
+           hair="fade", hair_col=(0.03, 0.02, 0.02), face="happy", arm_l=0, arm_r=0, leg_swing=0, hood=True, scale=1.0, swell=1.0, arm_out=0):
     """Roblox-like character: rounded-cylinder head, box torso, box arms/legs. Faces -Y at rot_z=0. Height ~ 5 units * scale."""
     bpy.ops.object.empty_add(location=loc, rotation=(0, 0, math.radians(rot_z))); root = bpy.context.object
     root.scale = (scale, scale, scale)
@@ -65,10 +65,10 @@ def blocky(loc=(0, 0, 0), rot_z=0, skin="brown", top=(1.0, 0.78, 0.05), pants=(0
     for sx, sw in ((-1, leg_swing), (1, -leg_swing)):
         bpy.ops.object.empty_add(location=(sx * 0.5, 0, 2.0)); hip = bpy.context.object; hip.parent = root
         hip.rotation_euler = (math.radians(sw), 0, 0)
-        box((0, 0, -1.0), (0.95, 0.95, 2.0), mP, 0.08, parent=hip)
+        box((0, 0, -1.0), (0.95 * swell, 0.95 * swell, 2.0), mP, 0.08, parent=hip)
         box((0, -0.08, -1.95), (1.0, 1.15, 0.32), mSh, 0.1, parent=hip)
     # torso
-    box((0, 0, 3.0), (2.0, 1.0, 2.0), mT, 0.12, parent=root)
+    box((0, 0, 3.0), (2.0 * swell, 1.0 * swell, 2.0), mT, 0.12 * swell, parent=root)
     if hood:
         box((0, 0.45, 3.95), (1.5, 0.35, 0.35), mT, 0.12, parent=root)
         for sx in (-0.25, 0.25): cylz((sx, -0.52, 3.35), 0.04, 0.6, mat("string", (1, 1, 1)), 0, parent=root)
@@ -76,14 +76,17 @@ def blocky(loc=(0, 0, 0), rot_z=0, skin="brown", top=(1.0, 0.78, 0.05), pants=(0
     # arms (pivot at shoulder)
     for sx, ang in ((-1, arm_l), (1, arm_r)):
         bpy.ops.object.empty_add(location=(sx * 1.5, 0, 3.85)); sh = bpy.context.object; sh.parent = root
-        sh.rotation_euler = (math.radians(ang), 0, 0)
-        box((0, 0, -0.85), (0.95, 0.95, 1.75), mT, 0.1, parent=sh)
+        sh.rotation_euler = (math.radians(ang), sx * math.radians(arm_out), 0); sh.location.x = sx * (1.0 + 0.5 * swell)
+        box((0, 0, -0.85), (0.95 * swell, 0.95 * swell, 1.75), mT, 0.1, parent=sh)
         box((0, 0, -1.85), (0.85, 0.85, 0.35), mS, 0.12, parent=sh)
     # head: rounded cylinder (classic toy head)
-    head = cylz((0, 0, 4.65), 0.62, 1.15, mS, 0.18, parent=root)
+    head = cylz((0, 0, 4.65), 0.62 * (1 + 0.25 * (swell - 1)), 1.15, mS, 0.18, parent=root)
     # face decal pieces on front (-y)
-    fy = -0.6
-    if face in ("happy", "smile", "shock", "smug", "sad"):
+    fy = -0.6 * (1 + 0.25 * (swell - 1))
+    if face == "closed":
+        for sx in (-0.24, 0.24): box((sx, fy, 4.76), (0.24, 0.04, 0.045), mK, 0.02, parent=root)
+        box((0, fy, 4.47), (0.18, 0.04, 0.04), mK, 0.02, parent=root)
+    if face in ("happy", "smile", "shock", "smug", "sad", "puff"):
         for sx in (-0.24, 0.24):
             sph((sx, fy, 4.78), 0.13, mW, parent=root, scale=(1, 0.35, 1.25 if face == "shock" else 1.1))
             sph((sx, fy - 0.035, 4.76 if face != "sad" else 4.72), 0.07, mK, parent=root, scale=(1, 0.4, 1.2))
@@ -100,9 +103,12 @@ def blocky(loc=(0, 0, 0), rot_z=0, skin="brown", top=(1.0, 0.78, 0.05), pants=(0
             box((0.06, fy, 4.48), (0.32, 0.04, 0.06), mK, 0.02, rot=(0, math.radians(-12), 0), parent=root)
         elif face == "sad":
             box((0, fy, 4.45), (0.3, 0.04, 0.05), mK, 0.02, parent=root)
+        elif face == "puff":
+            box((0, fy, 4.46), (0.16, 0.04, 0.04), mK, 0.02, parent=root)
+            for sx in (-0.42, 0.42): sph((sx, fy + 0.08, 4.5), 0.2, mS, parent=root, scale=(1, 0.8, 0.9))
         for sx in (-0.24, 0.24):  # brows
             box((sx, fy - 0.01, 5.02), (0.26, 0.04, 0.05), mK, 0.02,
-                rot=(0, math.radians((-14 if sx < 0 else 14) if face in ("shock", "sad") else (8 if sx < 0 else -8) if face == "smug" else 0), 0), parent=root)
+                rot=(0, math.radians((-14 if sx < 0 else 14) if face in ("shock", "sad", "puff") else (8 if sx < 0 else -8) if face == "smug" else 0), 0), parent=root)
     # hair
     if hair == "fade":
         cylz((0, 0.04, 5.27), 0.64, 0.22, mH, 0.1, parent=root)
