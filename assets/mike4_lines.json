@@ -1,0 +1,70 @@
+{
+ "liam": {
+  "M1": [
+   "Cool. Have fun.",
+   0.35
+  ],
+  "M2": [
+   "...Girls' trip, huh?",
+   0.45
+  ],
+  "M3": [
+   "Mind if I sit?",
+   0.4
+  ],
+  "M4": [
+   "I got it.",
+   0.4
+  ],
+  "M5": [
+   "Yeah. Somebody had to.",
+   0.45
+  ],
+  "M6": [
+   "Enjoy your friend.",
+   0.5
+  ]
+ },
+ "heart": {
+  "J1": [
+   "Hey... so I'm going on a girls' trip this weekend.",
+   0.55
+  ],
+  "J2": [
+   "Mike?! Oh shit. He's... he's just a friend!",
+   0.9
+  ],
+  "J3": [
+   "Wait... YOU'RE paying?",
+   0.8
+  ],
+  "J4": [
+   "You don't even have a car.",
+   0.6
+  ]
+ },
+ "puck": {
+  "C1": [
+   "Relax, bro. I got this. Waiter! The bill.",
+   0.65
+  ],
+  "C2": [
+   "Declined?! What the fuck? Run it again!",
+   1.0
+  ],
+  "C3": [
+   "Bro... is that a Lamborghini?!",
+   0.9
+  ]
+ },
+ "adam": {
+  "W1": [
+   "Sir... your card's been declined.",
+   0.5
+  ],
+  "W2": [
+   "Declined. Again.",
+   0.5
+  ]
+ }
+}
