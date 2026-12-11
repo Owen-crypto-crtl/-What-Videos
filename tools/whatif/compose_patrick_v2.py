@@ -53,13 +53,29 @@ for i, k in enumerate(order):
         prev = max([p for p in known if p[0] < i], default=(0, 0.0)); nxt = min([p for p in known if p[0] > i], default=(len(order), wt[-1][2]))
         unit_start[k] = prev[1] + (nxt[1] - prev[1]) * (i - prev[0]) / max(1, nxt[0] - prev[0])
 unit_start[order[0]] = 0.0
-voice = sf.read(os.path.join(IN, 'voice_fable.flac'), dtype='float32')[0]
-vsr = sf.info(os.path.join(IN, 'voice_fable.flac')).samplerate
+CLEAN = os.environ.get('CLEAN') == '1'
+VF = os.path.join(IN, 'voice_clean.flac' if CLEAN else 'voice_fable.flac')
+voice = sf.read(VF, dtype='float32')[0]
+vsr = sf.info(VF).samplerate
 if voice.ndim > 1: voice = voice.mean(1)
 if vsr != SR:
     sf.write('/tmp/_v.wav', voice, vsr); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_v.wav', '-ar', str(SR), '/tmp/_v2.wav']); voice = sf.read('/tmp/_v2.wav', dtype='float32')[0]
 orig_len = sf.info(os.path.join(IN, 'vocals.flac')).duration
 scale = (len(voice) / SR) / orig_len      # voice conversion length drift
+FD = os.environ.get('FABLE_DIR')
+if FD:   # clean TTS parts in the Fable voice, each stretched onto Owen's timing for that phrase
+    scale = 1.0; parts = json.load(open(os.path.join(HERE, 'parts_fable.json')))
+    voice = np.zeros(int((orig_len + 2) * SR), np.float32)
+    for pt in parts:
+        f = os.path.join(FD, pt['key'] + '.wav')
+        if not os.path.exists(f): continue
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', str(SR), '-ac', '1', '/tmp/_p.wav'])
+        y = sf.read('/tmp/_p.wav', dtype='float32')[0]; tgt = max(0.25, pt['e'] - pt['s']); fac = max(0.75, min(1.5, (len(y) / SR) / tgt))
+        sf.write('/tmp/_p.wav', y, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_p.wav', '-filter:a', f'atempo={fac:.4f}', '/tmp/_p2.wav'])
+        y = sf.read('/tmp/_p2.wav', dtype='float32')[0]; i = int(pt['s'] * SR); voice[i:i + len(y)] += y[:len(voice) - i]
+    sf.write('/tmp/_vraw.wav', voice, SR)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_vraw.wav', '-af', 'highpass=f=80,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=2,deesser=i=0.3,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,alimiter=limit=0.9', '/tmp/_vpol.wav'])
+    voice = sf.read('/tmp/_vpol.wav', dtype='float32')[0]
 print('vc scale', round(scale, 4))
 T = max(wt[-1][2] * scale + 0.9, len(voice) / SR + 0.3)
 ends = {k: (unit_start[order[i + 1]] * scale if i + 1 < len(order) else T) for i, k in enumerate(order)}
@@ -82,9 +98,11 @@ for s0, e0 in raw_slots:
     if merged and s0 < merged[-1][1] + 0.05: merged[-1] = (merged[-1][0], max(merged[-1][1], e0))
     else: merged.append((s0, e0))
 pslots = [(s0 * scale, e0 * scale) for s0, e0 in merged]
+if CLEAN: pslots = [tuple(x) for x in json.load(open(os.path.join(IN, 'slots_clean.json')))]
 print('patrick slots', len(pslots))
-call = sf.read(os.path.join(REPO, 'assets/owen/patrick_call.flac'), dtype='float32')[0]
-csr = sf.info(os.path.join(REPO, 'assets/owen/patrick_call.flac')).samplerate
+CF = os.path.join(IN, 'patrick_call_clean.flac') if CLEAN else os.path.join(REPO, 'assets/owen/patrick_call.flac')
+call = sf.read(CF, dtype='float32')[0]
+csr = sf.info(CF).samplerate
 if call.ndim > 1: call = call.mean(1)
 if csr != SR:
     sf.write('/tmp/_c.wav', call, csr); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_c.wav', '-ar', str(SR), '/tmp/_c2.wav']); call = sf.read('/tmp/_c2.wav', dtype='float32')[0]
@@ -96,7 +114,7 @@ for s, e in pslots:
     a, b = max(0, int((s - 0.03) * SR)), int((e + 0.05) * SR); f = int(0.015 * SR)
     env = np.ones(b - a, np.float32); env[:f] = np.linspace(1, 0, f); env[f:] = 0
     vtrack[a:b] *= env; vtrack[b:b + f] *= np.linspace(0, 1, f)
-    nc = max(1, int(round((e - s) / 0.8)))
+    nc = 1 if CLEAN else max(1, int(round((e - s) / 0.8)))
     for c in range(nc):
         i = int((s + c * (e - s) / nc) * SR); seg = callg[:N - i]; ptrack[i:i + len(seg)] += seg
 mixv = vtrack + ptrack

@@ -1,0 +1,378 @@
+[
+{
+"unit": "N02",
+"text": "in this town, every time you say",
+"s": 0.62,
+"e": 2.58,
+"say": "In this town, every time you say...",
+"key": "F00"
+},
+{
+"unit": "N02",
+"text": "you get $1.",
+"s": 3.2,
+"e": 4.16,
+"say": "You get one dollar.",
+"key": "F01"
+},
+{
+"unit": "N03",
+"text": "You see, the money just falls from the sky.",
+"s": 6.06,
+"e": 7.98,
+"say": "You see, the money just falls from the sky.",
+"key": "F02"
+},
+{
+"unit": "N04",
+"text": "Grandma says it while knitting.",
+"s": 7.98,
+"e": 8.98,
+"say": "Grandma says it while knitting.",
+"key": "F03"
+},
+{
+"unit": "N05",
+"text": "She owns the yarn factory now.",
+"s": 11.9,
+"e": 13.72,
+"say": "She owns the yarn factory now.",
+"key": "F04"
+},
+{
+"unit": "N06",
+"text": "The mailman says it at every door.",
+"s": 13.72,
+"e": 15.22,
+"say": "The mailman says it at every door.",
+"key": "F05"
+},
+{
+"unit": "N07",
+"text": "Now he delivers by helicopter.",
+"s": 15.22,
+"e": 16.48,
+"say": "Now he delivers by helicopter.",
+"key": "F06"
+},
+{
+"unit": "N08",
+"text": "Kevin says it in his sleep.",
+"s": 16.48,
+"e": 17.76,
+"say": "Kevin says it in his sleep.",
+"key": "F07"
+},
+{
+"unit": "N09",
+"text": "He woke up under 2 meters of money.",
+"s": 17.86,
+"e": 19.36,
+"say": "He woke up under two meters of money.",
+"key": "F08"
+},
+{
+"unit": "N10",
+"text": "The mayor says it in every speech, 9 hours long.",
+"s": 19.36,
+"e": 22.0,
+"say": "The mayor says it in every speech, nine hours long.",
+"key": "F09"
+},
+{
+"unit": "N11",
+"text": "Me, I say it everywhere.",
+"s": 22.0,
+"e": 23.18,
+"say": "Me, I say it everywhere.",
+"key": "F10"
+},
+{
+"unit": "N12",
+"text": "In the shower,",
+"s": 23.18,
+"e": 23.78,
+"say": "In the shower.",
+"key": "F11"
+},
+{
+"unit": "N13",
+"text": "at dinner,",
+"s": 23.78,
+"e": 24.36,
+"say": "At dinner.",
+"key": "F12"
+},
+{
+"unit": "N14",
+"text": "on the toilet.",
+"s": 24.36,
+"e": 25.0,
+"say": "On the toilet.",
+"key": "F13"
+},
+{
+"unit": "N15",
+"text": "By Monday, the money was up to our knees.",
+"s": 25.0,
+"e": 26.8,
+"say": "By Monday, the money was up to our knees.",
+"key": "F14"
+},
+{
+"unit": "N16",
+"text": "By Friday, the school was gone.",
+"s": 26.8,
+"e": 28.36,
+"say": "By Friday, the school was gone.",
+"key": "F15"
+},
+{
+"unit": "N17",
+"text": "Just a mountain of dollars with a roof.",
+"s": 28.36,
+"e": 30.0,
+"say": "Just a mountain of dollars with a roof.",
+"key": "F16"
+},
+{
+"unit": "N18",
+"text": "Then I noticed something.",
+"s": 30.0,
+"e": 31.28,
+"say": "Then I noticed something.",
+"key": "F17"
+},
+{
+"unit": "N19",
+"text": "wasn't smiling anymore.",
+"s": 32.7,
+"e": 33.72,
+"say": "wasn't smiling anymore.",
+"key": "F18"
+},
+{
+"unit": "N20",
+"text": "Nobody ever asked where the money comes from.",
+"s": 33.72,
+"e": 35.7,
+"say": "Nobody ever asked where the money comes from.",
+"key": "F19"
+},
+{
+"unit": "N21",
+"text": "I followed the dollars up the hill to",
+"s": 35.7,
+"e": 37.34,
+"say": "I followed the dollars up the hill to...",
+"key": "F20"
+},
+{
+"unit": "N21",
+"text": "cave.",
+"s": 37.99,
+"e": 38.54,
+"say": "cave.",
+"key": "F21"
+},
+{
+"unit": "N22",
+"text": "No carrots, no bed, just one sad giant bunny.",
+"s": 38.54,
+"e": 41.52,
+"say": "No carrots, no bed, just one sad giant bunny.",
+"key": "F22"
+},
+{
+"unit": "N23",
+"text": "Every dollar we got, he had to pay.",
+"s": 41.52,
+"e": 43.18,
+"say": "Every dollar we got, he had to pay.",
+"key": "F23"
+},
+{
+"unit": "N24",
+"text": "He sold his carrots, his blanket, his favorite rock.",
+"s": 43.18,
+"e": 45.48,
+"say": "He sold his carrots, his blanket, his favorite rock.",
+"key": "F24"
+},
+{
+"unit": "N25",
+"text": "He looked at me.",
+"s": 45.48,
+"e": 46.56,
+"say": "He looked at me.",
+"key": "F25"
+},
+{
+"unit": "N25",
+"text": "$1 more fell on my head.",
+"s": 46.56,
+"e": 49.12,
+"say": "One more dollar fell on my head.",
+"key": "F26"
+},
+{
+"unit": "N26",
+"text": "He was my best friend, and we made him poor.",
+"s": 49.12,
+"e": 50.98,
+"say": "He was my best friend, and we made him poor.",
+"key": "F27"
+},
+{
+"unit": "N27",
+"text": "I ran back down.",
+"s": 50.98,
+"e": 51.76,
+"say": "I ran back down.",
+"key": "F28"
+},
+{
+"unit": "N28",
+"text": "Stop! Everybody, stop saying it!",
+"s": 51.76,
+"e": 53.48,
+"say": "Stop! Everybody, stop saying it!",
+"key": "F29"
+},
+{
+"unit": "N29",
+"text": "Nobody listened, not even the mayor.",
+"s": 53.62,
+"e": 54.86,
+"say": "Nobody listened, not even the mayor.",
+"key": "F30"
+},
+{
+"unit": "N30",
+"text": "So I did something nobody does here.",
+"s": 54.86,
+"e": 56.48,
+"say": "So I did something nobody does here.",
+"key": "F31"
+},
+{
+"unit": "N31",
+"text": "I gave $1 back. I threw it up the hill.",
+"s": 56.48,
+"e": 58.46,
+"say": "I gave one dollar back. I threw it up the hill.",
+"key": "F32"
+},
+{
+"unit": "N32",
+"text": "Then Grandma threw her yarn factory.",
+"s": 58.46,
+"e": 59.94,
+"say": "Then Grandma threw her yarn factory.",
+"key": "F33"
+},
+{
+"unit": "N33",
+"text": "The mailman threw his helicopter.",
+"s": 59.94,
+"e": 61.26,
+"say": "The mailman threw his helicopter.",
+"key": "F34"
+},
+{
+"unit": "N34",
+"text": "Kevin threw 2 meters of money.",
+"s": 61.26,
+"e": 62.78,
+"say": "Kevin threw two meters of money.",
+"key": "F35"
+},
+{
+"unit": "N35",
+"text": "A river of dollars rolled back up the hill into",
+"s": 62.78,
+"e": 65.6,
+"say": "A river of dollars rolled back up the hill, into...",
+"key": "F36"
+},
+{
+"unit": "N35",
+"text": "cave.",
+"s": 65.87,
+"e": 66.38,
+"say": "cave.",
+"key": "F37"
+},
+{
+"unit": "N36",
+"text": "That night,",
+"s": 66.38,
+"e": 67.66,
+"say": "That night...",
+"key": "F38"
+},
+{
+"unit": "N36",
+"text": "had carrots again, and a new blanket made of money.",
+"s": 68.32,
+"e": 70.78,
+"say": "had carrots again, and a new blanket made of money.",
+"key": "F39"
+},
+{
+"unit": "N37",
+"text": "Now we have a new rule.",
+"s": 70.78,
+"e": 71.84,
+"say": "Now we have a new rule.",
+"key": "F40"
+},
+{
+"unit": "N38",
+"text": "Every time you say",
+"s": 71.84,
+"e": 72.5,
+"say": "Every time you say...",
+"key": "F41"
+},
+{
+"unit": "N38",
+"text": "you give him $1.",
+"s": 73.4,
+"e": 74.1,
+"say": "You give him one dollar.",
+"key": "F42"
+},
+{
+"unit": "N39",
+"text": "Grandma is broke.",
+"s": 74.64,
+"e": 75.5,
+"say": "Grandma is broke.",
+"key": "F43"
+},
+{
+"unit": "N40",
+"text": "The mailman walks again.",
+"s": 75.5,
+"e": 76.76,
+"say": "The mailman walks again.",
+"key": "F44"
+},
+{
+"unit": "N41",
+"text": "He says his own name all day.",
+"s": 77.76,
+"e": 80.08,
+"say": "He says his own name all day.",
+"key": "F45"
+},
+{
+"unit": "N42",
+"text": "He's the richest bunny in the world.",
+"s": 82.36,
+"e": 84.9,
+"say": "He's the richest bunny in the world.",
+"key": "F46"
+}
+]
