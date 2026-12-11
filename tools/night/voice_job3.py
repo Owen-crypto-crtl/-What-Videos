@@ -19,6 +19,7 @@ try:
     m=ChatterboxTTS.from_pretrained(device=DEV)
     asr=pipeline('automatic-speech-recognition',model='openai/whisper-base.en' if DEV=='cpu' else 'openai/whisper-small.en',device=0 if DEV=='cuda' else -1)
     SEEDS=((3,0.0),(17,0.1),(42,0.15),(7,0.25)) if DEV=='cuda' else ((3,0.05),(17,0.2))
+    if len(sys.argv)>2: SEEDS=((5,0.0),(11,0.1),(23,0.15),(31,0.25))[:int(sys.argv[2])]
     def norm(s): return re.sub(r'[^a-z ]','',s.lower().replace('-',' ')).split()
     def wer(a,b):
         a,b=norm(a),norm(b); d=list(range(len(b)+1))
@@ -50,7 +51,7 @@ try:
         report[key]=dict(voice=v,text=text,**best)
         if n%8==0: note(f'V3 {n}/{len(jobs)}')
     json.dump(report,open(f'{out}/report.json','w'),indent=1)
-    subprocess.run(f'cd {out} && rm -f ../vj3.zip && zip -q ../vj3.zip N*.wav report.json',shell=True)
+    subprocess.run(f'cd {out} && rm -f ../vj3.zip && zip -q ../vj3.zip $(python3 -c "import json;print(' '.join(k+'.wav' for k in json.load(open('report.json'))))") report.json',shell=True)
     r=requests.post('https://tmpfiles.org/api/v1/upload',files={'file':open('/content/vj3.zip','rb')})
     note('V3URL '+r.json()['data']['url'])
 except Exception:
