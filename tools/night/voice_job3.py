@@ -11,7 +11,8 @@ try:
     from transformers import pipeline
     G='https://raw.githubusercontent.com/Owen-crypto-crtl/-What-Videos/main/'
     out='/content/vj3'; os.makedirs(out,exist_ok=True)
-    REF={'owen':'assets/voices/ref_owen_clean.wav','fable':'assets/voices/ref_fable.wav'}
+    REF={'owen':'assets/voices/ref_owen_clean.wav','fable':'assets/voices/ref_fable.wav','eric':'assets/voices/ref_mike_am_eric.wav'}
+    TGTS={'owen':(206,141,296),'eric':(165,110,245)}
     for k,f in REF.items(): open(f'{out}/ref_{k}.wav','wb').write(requests.get(G+f).content)
     jobs=requests.get(G+sys.argv[1]).json()
     DEV='cuda' if torch.cuda.is_available() else 'cpu'
@@ -41,10 +42,10 @@ try:
             f0,vf,_=librosa.pyin(yt,fmin=60,fmax=420,sr=sr,frame_length=1024); f0=f0[~np.isnan(f0)]
             if len(f0)>10:
                 md,a,b=np.median(f0),np.percentile(f0,10),np.percentile(f0,90)
-                pd=min(3,abs(md-TGT['med'])/40+abs(a-TGT['p10'])/45+abs(b-TGT['p90'])/55)
+                tm=TGTS.get(v,(206,141,296)); pd=min(3,abs(md-tm[0])/40+abs(a-tm[1])/45+abs(b-tm[2])/55)
             else: md=a=b=0; pd=3
             dur=len(yt)/sr; wps=len(norm(text))/max(dur,0.1)
-            score=-3*e-(0.6*pd if v=='owen' else 0)-(0.4*abs(wps-TGT['wps']) if tgt is None else 1.2*abs(dur/tgt-1))
+            score=-3*e-(0.6*pd if v in TGTS else 0)-(0.4*abs(wps-TGT['wps']) if tgt is None else 1.2*abs(dur/tgt-1))
             cand=dict(seed=seed,ex=round(ex+dx,2),wer=round(e,2),med=int(md),p10=int(a),p90=int(b),wps=round(wps,2),score=round(score,3),hyp=hyp)
             if best is None or score>best['score']:
                 best=cand; sf.write(f'{out}/_best.wav',yt,sr)
