@@ -80,7 +80,6 @@ for f in range(NF):
     for sx,sy,r in dust:
         y=(sy+tt*20*r)%H; d.ellipse([sx-r,y-r,sx+r,y+r],fill=(255,255,255,90))
     # HUD
-    im.paste(logo,(W//2-48,150),logo)
     cv=counter_val(tt)
     if cv is not None and LINES[i][4] is None:
         text_c(d,(W//2,330),f"0:{int(cv):02d}" if cv<60 else f"{int(cv)//60}:{int(cv)%60:02d}",fBig,sw=11)
@@ -97,12 +96,6 @@ for f in range(NF):
         a=ease((tt-s0)/0.3)
         d.rounded_rectangle([W/2-330,290,W/2+330,400],radius=26,fill=Y+(int(240*a),),outline=K,width=6)
         d.text((W/2,345),LINES[i][4],font=fBan,fill=K,anchor="mm")
-    if shot=="t11": d.text((330,1180),"?!",font=fSm,fill=Y+(170,),anchor="mm")
-    # spot the hidden banner
-    if tt<3.0:
-        a=ease(tt/0.3)*(1-ease((tt-2.6)/0.4))
-        d.rounded_rectangle([W/2-320,430,W/2+320,515],radius=26,fill=PINK+(int(235*a),),outline=K+(int(255*a),),width=5)
-        d.text((W/2,473),"SPOT THE HIDDEN ?!",font=fMid,fill=WH+(int(255*a),),anchor="mm",stroke_width=5,stroke_fill=K+(int(255*a),))
     # captions (safe zone, centre-lower)
     if starts[i]<=tt<=starts[i]+durs[i]+0.1:
         seg=None

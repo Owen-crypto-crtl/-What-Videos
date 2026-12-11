@@ -1,5 +1,5 @@
 # Mike "Girls' trip" compositor: moving clips (or stills with camera moves), one-word captions,
-# ?! logo, banners, hook + rewind, SFX + music bed with ducking. Output 1080x1920 @30fps.
+# banners (no logo / no hidden ?! — removed 11 Dec per Owen), hook + rewind, SFX + music bed with ducking. Output 1080x1920 @30fps.
 # Usage: python3 compose.py <voice_dir> <clip_dir> <out.mp4> [test]
 import json, math, os, random, subprocess, sys, glob
 import numpy as np, cv2, soundfile as sf
@@ -120,13 +120,6 @@ def overlay(fr, t, sh):
         tw = d.textlength(ban, font=fBan)
         d.rounded_rectangle((W / 2 - tw / 2 - 30, 560, W / 2 + tw / 2 + 30, 640), 18, fill=Y + (a,))
         d.text((W / 2, 600), ban, font=fBan, fill=K + (a,), anchor='mm')
-    if t < 3.0:
-        a = 255 if t < 2.6 else int(255 * (3.0 - t) / 0.4)
-        d.rounded_rectangle((250, 225, 830, 305), 22, fill=PINK + (a,))
-        d.text((W / 2, 265), 'SPOT THE HIDDEN ?!', font=cfont(50), fill=WH + (a,), anchor='mm')
-    if sh['id'] == 's4':   # hidden ?! on the restaurant window
-        d.text((905, 470), '?!', font=fTiny, fill=(255, 222, 0, 140), anchor='mm')
-    lay.alpha_composite(logo, (W // 2 - 48, 96))
     im.alpha_composite(lay)
     return cv2.cvtColor(np.array(im.convert('RGB')), cv2.COLOR_RGB2BGR)
 
