@@ -14,8 +14,11 @@ try:
     REF={'owen':'assets/voices/ref_owen_clean.wav'}
     for k,f in REF.items(): open(f'{out}/ref_{k}.wav','wb').write(requests.get(G+f).content)
     jobs=requests.get(G+sys.argv[1]).json()
-    m=ChatterboxTTS.from_pretrained(device='cuda')
-    asr=pipeline('automatic-speech-recognition',model='openai/whisper-small.en',device=0)
+    DEV='cuda' if torch.cuda.is_available() else 'cpu'
+    torch.set_num_threads(os.cpu_count() or 2)
+    m=ChatterboxTTS.from_pretrained(device=DEV)
+    asr=pipeline('automatic-speech-recognition',model='openai/whisper-base.en' if DEV=='cpu' else 'openai/whisper-small.en',device=0 if DEV=='cuda' else -1)
+    SEEDS=((3,0.0),(17,0.1),(42,0.15),(7,0.25)) if DEV=='cuda' else ((3,0.05),(17,0.2))
     def norm(s): return re.sub(r'[^a-z ]','',s.lower().replace('-',' ')).split()
     def wer(a,b):
         a,b=norm(a),norm(b); d=list(range(len(b)+1))
@@ -23,10 +26,10 @@ try:
             p=d[:]; d[0]=i
             for j,y in enumerate(b,1): d[j]=min(p[j]+1,d[j-1]+1,p[j-1]+(x!=y))
         return d[-1]/max(1,len(a))
-    report={}; note(f'V3 start {len(jobs)}')
+    report={}; note(f'V3 start {len(jobs)} on {DEV}')
     for n,(v,key,text,ex,cfg) in enumerate(jobs):
         best=None
-        for seed,dx in ((3,0.0),(17,0.1),(42,0.15),(7,0.25)):
+        for seed,dx in SEEDS:
             torch.manual_seed(seed)
             w=m.generate(text,audio_prompt_path=f'{out}/ref_{v}.wav',exaggeration=min(1.2,ex+dx),cfg_weight=cfg,temperature=0.8)
             y=w.squeeze().cpu().numpy(); sr=m.sr
