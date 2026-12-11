@@ -11,7 +11,7 @@ try:
     from transformers import pipeline
     G='https://raw.githubusercontent.com/Owen-crypto-crtl/-What-Videos/main/'
     out='/content/vj3'; os.makedirs(out,exist_ok=True)
-    REF={'owen':'assets/voices/ref_owen_clean.wav'}
+    REF={'owen':'assets/voices/ref_owen_clean.wav','fable':'assets/voices/ref_fable.wav'}
     for k,f in REF.items(): open(f'{out}/ref_{k}.wav','wb').write(requests.get(G+f).content)
     jobs=requests.get(G+sys.argv[1]).json()
     DEV='cuda' if torch.cuda.is_available() else 'cpu'
@@ -28,7 +28,8 @@ try:
             for j,y in enumerate(b,1): d[j]=min(p[j]+1,d[j-1]+1,p[j-1]+(x!=y))
         return d[-1]/max(1,len(a))
     report={}; note(f'V3 start {len(jobs)} on {DEV}')
-    for n,(v,key,text,ex,cfg) in enumerate(jobs):
+    for n,job in enumerate(jobs):
+        v,key,text,ex,cfg=job[:5]; tgt=job[5] if len(job)>5 else None
         best=None
         for seed,dx in SEEDS:
             torch.manual_seed(seed)
@@ -43,7 +44,7 @@ try:
                 pd=min(3,abs(md-TGT['med'])/40+abs(a-TGT['p10'])/45+abs(b-TGT['p90'])/55)
             else: md=a=b=0; pd=3
             dur=len(yt)/sr; wps=len(norm(text))/max(dur,0.1)
-            score=-3*e-0.6*pd-0.4*abs(wps-TGT['wps'])
+            score=-3*e-(0.6*pd if v=='owen' else 0)-(0.4*abs(wps-TGT['wps']) if tgt is None else 1.2*abs(dur/tgt-1))
             cand=dict(seed=seed,ex=round(ex+dx,2),wer=round(e,2),med=int(md),p10=int(a),p90=int(b),wps=round(wps,2),score=round(score,3),hyp=hyp)
             if best is None or score>best['score']:
                 best=cand; sf.write(f'{out}/_best.wav',yt,sr)
