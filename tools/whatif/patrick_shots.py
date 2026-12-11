@@ -294,12 +294,12 @@ def N05(dur):
 
 @shot
 def N06(dur):
-    H = house_front(porch=False); M = char((-7, -14, 0.1), **MAIL)
-    walk(M, [(-7, -14, 0.1), (0, -10, 0.1), (0, -3.2, 0.1)], speed=3.0, face_end=0)
+    H = house_front(porch=False); M = char((-2.5, -9.5, 0.1), **MAIL)
+    walk(M, [(-2.5, -9.5, 0.1), (0, -7.2, 0.1), (0, -3.3, 0.1)], speed=2.9, face_end=0)
     hinge = H['hinge']
     def f(t): hinge.rotation_euler.z = math.radians(-100) * ease((t - (dur - 0.8)) / 0.6)
     UPD.append(f)
-    c = cam_rig(24); cam_path(c, (-10, -20, 4), (-5, -14, 3.4), (-4, -11, 1.8), (0, -3, 2.2), dur)
+    c = cam_rig(26); cam_path(c, (-5.5, -15.5, 3.0), (-3.5, -12.5, 2.6), (-1.5, -8, 1.6), (0, -3, 1.9), dur)
 
 @shot
 def N07(dur):
@@ -655,4 +655,4 @@ def N42(dur):
     sc = [o for o in bpy.data.objects if o.name.startswith("sroof")]
     cr = cylz((0, 25, tz + 6.6), 0.75, 0.8, mat("gold", (1, 0.8, 0.2), 0.3, metal=1), 0.05)
     falling_money((0, 30), (30, 30), tz + 20, 120, 2.0, seed=42, floor=0)
-    c = cam_rig(26); cam_path(c, (1.5, 14, tz + 2.5), (4, 6, tz + 6), (0, 25, tz + 4), (0, 25, tz + 3.5), dur)
+    c = cam_rig(36); cam_path(c, (1.0, 15.5, tz + 1.5), (3.0, 11.5, tz + 4.0), (0, 25, tz + 3.6), (0, 25, tz + 3.4), dur)

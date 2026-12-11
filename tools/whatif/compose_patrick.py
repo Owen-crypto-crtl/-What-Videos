@@ -43,7 +43,7 @@ for k, parts in lines:
             f = os.path.join(VOX, f'{k}_{i}.wav') if VOX else ''
             if f and os.path.exists(f):
                 y = load_wav(f); ad = len(y) / SR
-                fac = max(0.8, min(1.3, ad / d)); a = stretch(y, fac); d = len(a) / SR
+                fac = max(0.8, min(1.6 if len(words(p)) <= 3 else 1.3, ad / d)); a = stretch(y, fac); d = len(a) / SR
             segs.append((u, d, 'T', p, a)); u += d + GAP; i += 1
     t = max(t + plan[k], u + 0.08)
     plan[k] = t - unit_start[k]
@@ -93,7 +93,7 @@ def frame_at(tt):
     loc = tt - unit_start[k]; fold = os.path.join(FR, k)
     files = sorted(os.listdir(fold)) if os.path.isdir(fold) else []
     if not files: return np.zeros((H, W, 3), np.uint8), k, loc
-    n = min(len(files) - 1, int(loc * FPS))
+    n = min(len(files) - 1, int(loc / plan[k] * len(files)))   # stretch the clip to fill the unit (no freezes)
     im = cv2.imread(os.path.join(fold, files[n]))
     im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4)
     bl = cv2.GaussianBlur(im, (0, 0), 2.0); im = cv2.addWeighted(im, 1.35, bl, -0.35, 0)
