@@ -52,7 +52,8 @@ try:
         report[key]=dict(voice=v,text=text,**best)
         if n%8==0: note(f'V3 {n}/{len(jobs)}')
     json.dump(report,open(f'{out}/report.json','w'),indent=1)
-    subprocess.run(f'cd {out} && rm -f ../vj3.zip && zip -q ../vj3.zip $(python3 -c "import json;print(' '.join(k+'.wav' for k in json.load(open('report.json'))))") report.json',shell=True)
+    zl=' '.join(k+'.wav' for k in report)
+    subprocess.run(f'cd {out} && rm -f ../vj3.zip && zip -q ../vj3.zip {zl} report.json',shell=True)
     r=requests.post('https://tmpfiles.org/api/v1/upload',files={'file':open('/content/vj3.zip','rb')})
     note('V3URL '+r.json()['data']['url'])
 except Exception:
