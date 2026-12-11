@@ -6,7 +6,7 @@ def note(m):
     except Exception: pass
 TGT=dict(med=206,p10=141,p90=296,wps=3.3)
 try:
-    import torch, torchaudio, numpy as np, librosa
+    import torch, numpy as np, librosa, soundfile as sf
     from chatterbox.tts import ChatterboxTTS
     from transformers import pipeline
     G='https://raw.githubusercontent.com/Owen-crypto-crtl/-What-Videos/main/'
@@ -45,7 +45,7 @@ try:
             score=-3*e-0.6*pd-0.4*abs(wps-TGT['wps'])
             cand=dict(seed=seed,ex=round(ex+dx,2),wer=round(e,2),med=int(md),p10=int(a),p90=int(b),wps=round(wps,2),score=round(score,3),hyp=hyp)
             if best is None or score>best['score']:
-                best=cand; torchaudio.save(f'{out}/_best.wav',torch.tensor(yt).unsqueeze(0),sr)
+                best=cand; sf.write(f'{out}/_best.wav',yt,sr)
         subprocess.run(f'ffmpeg -v error -y -i {out}/_best.wav -c:a pcm_s16le {out}/{key}.wav',shell=True)
         report[key]=dict(voice=v,text=text,**best)
         if n%8==0: note(f'V3 {n}/{len(jobs)}')
