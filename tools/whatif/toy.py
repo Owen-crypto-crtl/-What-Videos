@@ -1,5 +1,6 @@
 # What?! Toy-3D kit: Roblox-like blocky characters (our own design) + bright town. Import into scene scripts.
 import bpy, math, random
+BEVSEG, CYLV, SPHS = 2, 24, 16
 from mathutils import Vector
 
 def reset():
@@ -32,21 +33,21 @@ def box(loc, size, m, bevel=0.06, rot=(0, 0, 0), parent=None):
     bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot); o = bpy.context.object
     o.scale = (size[0] / 2, size[1] / 2, size[2] / 2); bpy.ops.object.transform_apply(scale=True)
     if bevel:
-        md = o.modifiers.new("b", 'BEVEL'); md.width = bevel; md.segments = 4
+        md = o.modifiers.new("b", 'BEVEL'); md.width = bevel; md.segments = BEVSEG
     o.data.materials.append(m); bpy.ops.object.shade_smooth()
     if parent: o.parent = parent
     return o
 
 def cylz(loc, r, d, m, bevel=0.12, parent=None, rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d, location=loc, rotation=rot, vertices=48); o = bpy.context.object
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d, location=loc, rotation=rot, vertices=CYLV); o = bpy.context.object
     if bevel:
-        md = o.modifiers.new("b", 'BEVEL'); md.width = bevel; md.segments = 6
+        md = o.modifiers.new("b", 'BEVEL'); md.width = bevel; md.segments = BEVSEG + 1
     o.data.materials.append(m); bpy.ops.object.shade_smooth()
     if parent: o.parent = parent
     return o
 
 def sph(loc, r, m, parent=None, scale=(1, 1, 1)):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=32, ring_count=16); o = bpy.context.object
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=SPHS, ring_count=SPHS // 2); o = bpy.context.object
     o.scale = scale; o.data.materials.append(m); bpy.ops.object.shade_smooth()
     if parent: o.parent = parent
     return o
