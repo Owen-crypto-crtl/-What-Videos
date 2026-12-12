@@ -1,0 +1,16 @@
+{
+"banner": "EVERY LAUGH = -$1",
+"banner_secs": 3.4,
+"src_fps": 24,
+"pad_gain": 0.07,
+"sfx": {
+"L00": "pops,end:ching",
+"L01": "pops",
+"L02": "siren",
+"L04": "slide",
+"L09": "end:ching",
+"L10": "pops",
+"L11": "pops",
+"L13": "pops,end:trombone"
+}
+}

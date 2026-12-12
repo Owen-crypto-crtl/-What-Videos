@@ -4,7 +4,7 @@ key, dur, out = args[0], float(args[1]), args[2]
 res = (int(args[3]), int(args[4])) if len(args) > 4 else (540, 960); spp = int(args[5]) if len(args) > 5 else 5
 frame = float(args[6]) if len(args) > 6 else None
 import kit2; kit2.FPS = int(os.environ.get('FPS', '24'))
-from patrick_shots import SHOTS
+import importlib; SHOTS = importlib.import_module(os.environ.get('SHOTMOD', 'patrick_shots')).SHOTS
 import bpy
 t = time.time(); s = kit2.setup(res, spp, kit2.FPS); SHOTS[key](dur); print('BUILD', key, round(time.time() - t, 1))
 os.makedirs(out, exist_ok=True)
