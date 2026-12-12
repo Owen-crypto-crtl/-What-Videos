@@ -159,7 +159,7 @@ def P09(dur):   # he bought the whole town — SOLD over the town
 
 @shot
 def P10(dur):   # He's two now — baby grandpa with top hat and glasses
-    B = nursery()
+    B = nursery(baby=dict(skin="light", top=(0.95, 0.95, 1), pants=(0.95, 0.95, 1), hair="fade", hair_col=(0.85, 0.85, 0.88), face="happy", hood=False, glasses=True, scale=0.38))
     cylz((0, 1.6, 3.58), 0.35, 0.05, mat("hatk", (0.03, 0.03, 0.03), 0.4), 0.01); cylz((0, 1.6, 3.88), 0.25, 0.55, mat("hatk", (0.03, 0.03, 0.03), 0.4), 0.01)
     text3d("AGE 2", (0, 3.8, 4.8), 0.9, (1, 0.85, 0.1))
     c = cam_rig(38); cam_path(c, (0.6, -5.0, 2.9), (0.2, -4.0, 2.85), (0, 1.6, 2.75), (0, 1.6, 2.8), dur, shake=0.015)

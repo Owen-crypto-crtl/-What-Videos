@@ -1,0 +1,16 @@
+{
+"banner": "MONEY = YOUR AGE",
+"banner_secs": 3.4,
+"src_fps": 24,
+"pad_gain": 0.07,
+"sfx": {
+"P01": "end:ching",
+"P02": "end:ching",
+"P03": "end:trombone",
+"P04": "slide",
+"P07": "end:ching",
+"P09": "end:ching",
+"P10": "slide",
+"P11": "end:trombone"
+}
+}

@@ -199,14 +199,14 @@ def L09(dur):   # $400,000 saved — narrator smug next to stacks of cash
     text3d("$400,000", (-1.2, 2.2, 5.0), 1.0, (0.1, 0.75, 0.2))
     c = cam_rig(22); cam_path(c, (1.5, -8.5, 2.2), (0.5, -7.0, 2.8), (0, 2, 2.4), (-0.4, 2, 3.0), dur, shake=0.015)
 
-def nursery(dog=False, bubbles=False, cake=False):
+def nursery(dog=False, bubbles=False, cake=False, baby=None):
     room(w=12, d=10, h=7, wall=(0.7, 0.85, 1.0))
     # high chair
     box((0, 1.5, 1.4), (1.6, 1.6, 0.2), mat("hc", (1, 1, 1), 0.5), 0.05)
     for x in (-0.65, 0.65):
         for y in (0.85, 2.15): cylz((x, y, 0.7), 0.06, 1.4, mat("hc", (1, 1, 1), 0.5), 0)
     box((0, 0.6, 1.8), (1.8, 0.4, 0.12), mat("tray", (1, 0.8, 0.2), 0.5), 0.04)
-    B = char((0, 1.6, 1.5), rot_z=0, **BABY); B['s'] = 0.38
+    B = char((0, 1.6, 1.5), rot_z=0, **(baby or BABY)); B['s'] = 0.38
     bill_burst(lambda: (B['root'].location.x, B['root'].location.y - 0.3, B['root'].location.z + 1.6), t0=0.15, rate=4, up=3.2, spread=2.4, seed=7, n=24, scale=0.5)
     laugh(B, 0.0, 1.0, belly=False)
     def armsf(t): pose(B, arm_l=-150 + 30 * math.sin(t * 10), arm_r=-150 - 30 * math.sin(t * 10))

@@ -76,7 +76,10 @@ def overlay(im, tt):
         d.text((W / 2, y), txt, font=fBan, fill=(0, 0, 0, int(255 * k)), anchor="mm")
     if ch:
         words = [w[2].upper() for w in ch]; full = ' '.join(words)
-        pop = min(1.0, (tt - ch[0][0]) / 0.08); f = fCap if pop >= 1 else ImageFont.truetype(FB, int(92 * (0.85 + 0.15 * pop)))
+        pop = min(1.0, (tt - ch[0][0]) / 0.08); fs = 92 * (0.85 + 0.15 * pop)
+        wfull = d.textlength(full, font=fCap)
+        if wfull > W - 90: fs *= (W - 90) / wfull                     # shrink long chunks to fit the width
+        f = fCap if abs(fs - 92) < 0.5 else ImageFont.truetype(FB, int(fs))
         x = W / 2 - d.textlength(full, font=f) / 2; y = int(H * 0.66)
         for (a, b, w), wu in zip(ch, words):
             wl = d.textlength(wu, font=f); col = YEL if a <= tt < b + 0.05 else WHT
