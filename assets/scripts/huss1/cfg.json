@@ -1,0 +1,13 @@
+{
+"banner": "EVERYONE PARTIES\u2026 EXCEPT ME",
+"banner_secs": 3.0,
+"src_fps": 24,
+"music": "phonk",
+"bpm": 145,
+"music_level": 0.34,
+"sfx": {
+"H1_05": "breath",
+"H1_08": "breath",
+"H1_06": "end:ching"
+}
+}

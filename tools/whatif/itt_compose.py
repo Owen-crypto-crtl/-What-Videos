@@ -42,6 +42,8 @@ def caption_at(tt):
     for i, ch in enumerate(CHUNKS):
         end = CHUNKS[i + 1][0][0] if i + 1 < len(CHUNKS) else ch[-1][1] + 0.4
         end = min(end, ch[-1][1] + 0.5)
+        for sh in TL:                                    # never let a caption linger over the next shot
+            if sh['start'] <= ch[0][0] < sh['start'] + sh['dur']: end = min(end, sh['start'] + sh['dur'] - 0.02)
         if ch[0][0] <= tt < end: return ch
     return None
 
@@ -71,9 +73,11 @@ def overlay(im, tt):
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     if ban:
         k = min(1, tt / 0.18); txt = cfg['banner']
-        bw = d.textlength(txt, font=fBan) + 70; y = 300
+        fB = fBan
+        if d.textlength(txt, font=fB) + 70 > W - 60: fB = ImageFont.truetype(FB, int(60 * (W - 130) / d.textlength(txt, font=fB)))
+        bw = d.textlength(txt, font=fB) + 70; y = 300
         d.rounded_rectangle((W / 2 - bw / 2, y - 55, W / 2 + bw / 2, y + 55), 26, fill=(255, 214, 10, int(255 * k)))
-        d.text((W / 2, y), txt, font=fBan, fill=(0, 0, 0, int(255 * k)), anchor="mm")
+        d.text((W / 2, y), txt, font=fB, fill=(0, 0, 0, int(255 * k)), anchor="mm")
     if ch:
         words = [w[2].upper() for w in ch]; full = ' '.join(words)
         pop = min(1.0, (tt - ch[0][0]) / 0.08); fs = 92 * (0.85 + 0.15 * pop)
@@ -138,6 +142,10 @@ for i, s in enumerate(TL):
         name = name.strip()
         if not name: continue
         if name == 'pops': add(sfx, pops(s['dur']), s['start'], 1.0)
+        elif name == 'breath':        # our own synthesized 'huss' breath on every word of the line
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import music
+            for (a, b, w) in WORDS:
+                if s['vo_at'] <= a < s['vo_at'] + s['vo_dur']: add(sfx, music.huss(1.6).astype(np.float32), a + 0.02, 1.0)
         elif name.startswith('end:'): add(sfx, FX[name[4:]](), s['vo_at'] + s['vo_dur'] - 0.05, 1.0)
         else: add(sfx, FX[name](), s['start'] + 0.05, 1.0)
 
@@ -151,7 +159,16 @@ while k * seg < TOTAL:
     add(pad, (x * shape).astype(np.float32), k * seg - 1.0); k += 1
 pad = np.convolve(pad, np.ones(40) / 40, 'same').astype(np.float32); pad /= max(1e-6, np.abs(pad).max())
 venv = np.convolve(np.abs(voice), np.ones(2205) / 2205, 'same'); duck = 1 - 0.6 * np.clip(venv * 14, 0, 1)
-mix = voice + pad * cfg.get('pad_gain', 0.07) * duck + sfx * 0.6
+if cfg.get('music'):          # 13 Dec: Owen wants a clearly audible beat (original, synthesized: tools/whatif/music.py)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import music
+    trk = music.TRACKS[cfg['music']](TOTAL + 0.5, cfg.get('bpm')) if cfg.get('bpm') else music.TRACKS[cfg['music']](TOTAL + 0.5)
+    bed = np.zeros(N, np.float32); bed[:min(N, len(trk))] = trk[:N]
+    vr = np.sqrt((voice[np.abs(voice) > 0.02] ** 2).mean()) if (np.abs(voice) > 0.02).any() else 0.1
+    br = np.sqrt((bed ** 2).mean()) + 1e-9
+    duck2 = 1 - 0.45 * np.clip(venv * 14, 0, 1)                  # dip under the narrator, full level in gaps
+    mix = voice + bed / br * vr * cfg.get('music_level', 0.32) * duck2 + sfx * 0.6
+else:
+    mix = voice + pad * cfg.get('pad_gain', 0.07) * duck + sfx * 0.6
 mix = mix[:int((TOTAL + 0.05) * SR)]
 sf.write('/tmp/itt_mix.wav', mix / max(1e-6, np.abs(mix).max()) * 0.9, SR)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/itt_mix.wav', '-af', 'loudnorm=I=-14:TP=-1.0', '-ar', '44100', '/tmp/itt_mix_n.wav'], check=True)
