@@ -1,0 +1,13 @@
+{
+"banner": "EVERYONE SLEEPS IN\u2026 EXCEPT GRANDMA",
+"banner_secs": 3.2,
+"src_fps": 24,
+"music": "phonk",
+"bpm": 140,
+"music_level": 0.34,
+"sfx": {
+"H2_02": "breath",
+"H2_08": "breath",
+"H2_06": "end:ching"
+}
+}
