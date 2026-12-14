@@ -69,7 +69,8 @@ def stroke_text(d, xy, txt, font, fill, sw=9): d.text(xy, txt, font=font, fill=f
 
 def overlay(im, tt):
     ch = caption_at(tt); ban = tt < cfg.get('banner_secs', 3.4)
-    if not ch and not ban: return im
+    endt = cfg.get('end_text') and tt > TOTAL - 1.5
+    if not ch and not ban and not endt: return im
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     if ban:
         k = min(1, tt / 0.18); txt = cfg['banner']
@@ -78,6 +79,9 @@ def overlay(im, tt):
         bw = d.textlength(txt, font=fB) + 70; y = 300
         d.rounded_rectangle((W / 2 - bw / 2, y - 55, W / 2 + bw / 2, y + 55), 26, fill=(255, 214, 10, int(255 * k)))
         d.text((W / 2, y), txt, font=fB, fill=(0, 0, 0, int(255 * k)), anchor="mm")
+    if endt:                                   # 14 Dec test: small follow prompt in the last 1.5 s
+        k = min(1, (tt - (TOTAL - 1.5)) / 0.25); fE = ImageFont.truetype(FB, 54)
+        d.text((W / 2, 330), cfg['end_text'], font=fE, fill=(255, 214, 10, int(255 * k)), anchor="mm", stroke_width=7, stroke_fill=(0, 0, 0, int(255 * k)))
     if ch:
         words = [w[2].upper() for w in ch]; full = ' '.join(words)
         pop = min(1.0, (tt - ch[0][0]) / 0.08); fs = 92 * (0.85 + 0.15 * pop)
@@ -133,7 +137,10 @@ def pops(d, rate=6):
         i = int((k + rng.uniform(0, 0.6)) / rate * SR); m = int(0.03 * SR)
         if i + m < n: x[i:i + m] += (rng.standard_normal(m) * env(m, 0.0005, 0.006)).astype(np.float32) * 0.18
     return x
-FX = dict(ching=ching, siren=siren, slide=slide, trombone=trombone)
+def boom():
+    n = int(1.6 * SR); tt = np.arange(n) / SR
+    return (np.sin(2 * np.pi * (35 + 45 * np.exp(-tt * 5)) * tt) * np.exp(-tt * 2.2) * 0.6 + rng.standard_normal(n) * np.exp(-tt * 30) * 0.08).astype(np.float32)
+FX = dict(ching=ching, siren=siren, slide=slide, trombone=trombone, boom=boom)
 
 for i, s in enumerate(TL):
     add(voice, s['vo'], s['vo_at'])

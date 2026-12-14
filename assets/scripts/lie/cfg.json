@@ -1,0 +1,15 @@
+{
+"banner": "1 LIE = 1 INCH SHORTER",
+"banner_secs": 3.2,
+"src_fps": 24,
+"music": "bouncy",
+"bpm": 118,
+"music_level": 0.32,
+"end_text": "NEW TOWN EVERY DAY",
+"sfx": {
+"LI_01": "slide",
+"LI_02": "pops",
+"LI_07": "slide",
+"LI_08": "end:ching"
+}
+}
