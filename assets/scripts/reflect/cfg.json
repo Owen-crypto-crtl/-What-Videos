@@ -1,0 +1,13 @@
+{
+"banner": "3 AM = YOUR REFLECTION IS FREE",
+"banner_secs": 3.4,
+"src_fps": 24,
+"music": "dark",
+"bpm": 72,
+"music_level": 0.3,
+"end_text": "NEW TOWN EVERY DAY",
+"sfx": {
+"RF_00": "boom",
+"RF_07": "boom"
+}
+}
