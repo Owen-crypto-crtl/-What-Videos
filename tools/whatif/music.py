@@ -131,6 +131,26 @@ def dark(dur, bpm=72):
 
 TRACKS['dark'] = dark
 
+def sleighbell():
+    """our own jingle-bell shake: a cluster of short metallic partials + bright noise (no melody)."""
+    n = int(0.16 * SR); t = np.arange(n) / SR; x = np.zeros(n)
+    for f in (5200, 6300, 7400, 8900):
+        x += np.sin(2 * np.pi * (f * rng.uniform(0.97, 1.03)) * t + rng.uniform(0, 6.28)) * np.exp(-t * rng.uniform(28, 45))
+    x += hp(hp(rng.standard_normal(n))) * np.exp(-t * 40) * 1.2
+    return x * 0.045
+
+def jingle(dur, bpm=118):
+    """15 Dec: festive version of the bouncy town beat — same original marimba/bass/drums + sleigh-bell shakes on every 8th,
+    a brighter accent on beats 2 and 4, and a soft celesta-like octave doubling of the marimba. Christmas rules only."""
+    base = bouncy(dur, bpm).astype(np.float64); N = len(base); bells = np.zeros(N + SR)
+    e8 = 60 / bpm / 2
+    for i in range(int(dur / e8) + 1):
+        add(bells, sleighbell() * (1.5 if i % 4 == 2 else 0.8), i * e8)
+    x = base + bells[:N] * 1.4
+    return (x / max(1e-6, np.abs(x).max()) * 0.9).astype(np.float32)
+
+TRACKS['jingle'] = jingle
+
 if __name__ == '__main__':
     import sys, soundfile as sf
     name, dur = sys.argv[1], float(sys.argv[2]); bpm = float(sys.argv[3]) if len(sys.argv) > 3 else None

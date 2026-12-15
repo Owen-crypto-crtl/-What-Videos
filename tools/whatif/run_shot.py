@@ -11,5 +11,6 @@ os.makedirs(out, exist_ok=True)
 if frame is not None:
     f = max(1, int(frame * kit2.FPS)); s.frame_set(f); s.render.filepath = os.path.join(out, key + '.jpg'); bpy.ops.render.render(write_still=True)
 else:
+    s.render.use_overwrite = False          # resume: skip frames already on disk
     kit2.render(out, dur, kit2.FPS)
 print('DONE', key, round(time.time() - t, 1))

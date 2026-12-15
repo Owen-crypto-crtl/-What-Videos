@@ -1,0 +1,11 @@
+{
+"banner": "SNOW ONLY FALLS ON GOOD PEOPLE",
+"banner_secs": 3.4,
+"src_fps": 24,
+"music": "jingle",
+"bpm": 118,
+"music_level": 0.32,
+"end_text": "NEW TOWN EVERY DAY",
+"flash": {"shot": "SN_08", "from": 0.4, "secs": 1.1, "rew": 0.45},
+"sfx": {"SN_04": "slide", "SN_06": "ching@1.9", "SN_07": "ching@2.0", "SN_08": "end:trombone"}
+}

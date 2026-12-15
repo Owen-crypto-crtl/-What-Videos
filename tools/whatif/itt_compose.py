@@ -73,7 +73,7 @@ def overlay(im, tt):
     if not ch and not ban and not endt: return im
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     if ban:
-        k = min(1, tt / 0.18); txt = cfg['banner']
+        k = 1.0; txt = cfg["banner"]                    # full banner from frame 1 (it is the thumbnail)
         fB = fBan
         if d.textlength(txt, font=fB) + 70 > W - 60: fB = ImageFont.truetype(FB, int(60 * (W - 130) / d.textlength(txt, font=fB)))
         bw = d.textlength(txt, font=fB) + 70; y = 300
@@ -95,12 +95,38 @@ def overlay(im, tt):
     base = Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGR2RGB)).convert('RGBA'); base.alpha_composite(lay)
     return cv2.cvtColor(np.array(base.convert('RGB')), cv2.COLOR_RGB2BGR)
 
+FLASH = cfg.get('flash')          # 15 Dec test: flash-forward cold open (ending first), then a VHS rewind into the story
+F_SECS = FLASH['secs'] if FLASH else 0.0; F_REW = FLASH.get('rew', 0.45) if FLASH else 0.0
+if FLASH and FLASH['shot'] not in FR: FR[FLASH['shot']] = sorted(glob.glob(f"{WD}/fr/{FLASH['shot']}/f_*.jpg"))
+
+def vhs(im, u):
+    out = im.copy(); r = np.random.default_rng(int(u * 1000))
+    y = 0
+    while y < H:
+        h = int(r.integers(20, 140)); dx = int(r.integers(-28, 29)); out[y:y + h] = np.roll(out[y:y + h], dx, axis=1); y += h
+    b, g, rr = cv2.split(out); out = cv2.merge([np.roll(b, 7, axis=1), g, np.roll(rr, -7, axis=1)])
+    out[::4] = (out[::4] * 0.72).astype(np.uint8)
+    hsv = cv2.cvtColor(out, cv2.COLOR_BGR2HSV); hsv[..., 1] = (hsv[..., 1] * 0.7).astype(np.uint8)
+    out = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
+    for k in range(2):                                                    # rewind icon (two left-pointing triangles)
+        x0 = 80 + k * 62; cv2.fillPoly(out, [np.array([[x0 + 60, 150], [x0 + 60, 230], [x0, 190]], np.int32)], (255, 255, 255), cv2.LINE_AA)
+    return out
+
 def render(tt):
+    if FLASH and tt < F_SECS:                                             # the ending, shown first
+        fs = FR[FLASH['shot']]; local = FLASH.get('from', 0.0) + tt
+        im = src_frame(FLASH['shot'], local); return overlay(zoom(im, 1.06 + 0.03 * tt / F_SECS), tt)
+    if FLASH and tt < F_SECS + F_REW:                                     # fast rewind back through every shot
+        u = (tt - F_SECS) / F_REW; seq = [FLASH['shot']] + [s['shot'] for s in reversed(TL)]
+        k = min(len(seq) - 1, int(u * len(seq))); frac = u * len(seq) - k
+        sh = seq[k]; d = next((s['dur'] for s in TL if s['shot'] == sh), 1.0)
+        im = src_frame(sh, max(0.0, d * (1 - frac) - 0.05)); return overlay(vhs(zoom(im, 1.04), u), tt)
     for i, s in enumerate(TL):
         if s['start'] <= tt < s['start'] + s['dur'] or i == len(TL) - 1:
             local = tt - s['start']; im = src_frame(s['shot'], local)
             u = local / s['dur']; z = 1.0 + 0.05 * u                       # slow push on every shot
             if local < 0.12: z += 0.06 * (1 - local / 0.12)                # punch-in on the cut
+            if FLASH and i == 0 and 0 <= tt - F_SECS - F_REW < 0.12: z += 0.06 * (1 - (tt - F_SECS - F_REW) / 0.12)
             return overlay(zoom(im, z), tt)
 
 # ---------- audio ----------
@@ -140,8 +166,15 @@ def pops(d, rate=6):
 def boom():
     n = int(1.6 * SR); tt = np.arange(n) / SR
     return (np.sin(2 * np.pi * (35 + 45 * np.exp(-tt * 5)) * tt) * np.exp(-tt * 2.2) * 0.6 + rng.standard_normal(n) * np.exp(-tt * 30) * 0.08).astype(np.float32)
-FX = dict(ching=ching, siren=siren, slide=slide, trombone=trombone, boom=boom)
+def rewind(d=0.5):
+    n = int(d * SR); tt = np.arange(n) / SR; u = tt / d
+    f = 700 + 2600 * u ** 1.5 + 500 * np.sin(2 * np.pi * 38 * tt)       # tape warble sweeping up
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 19 * tt)))
+    x = x * 0.11 + np.convolve(rng.standard_normal(n), np.ones(6) / 6, 'same') * 0.05
+    return (x * np.minimum(1, tt / 0.03) * np.minimum(1, (d - tt) / 0.05)).astype(np.float32)
+FX = dict(ching=ching, siren=siren, slide=slide, trombone=trombone, boom=boom, rewind=rewind)
 
+if FLASH: add(sfx, rewind(F_REW + 0.05), F_SECS - 0.02, 1.2)
 for i, s in enumerate(TL):
     add(voice, s['vo'], s['vo_at'])
     if i: add(sfx, whoosh(), s['start'] - 0.15, 0.6)
@@ -154,6 +187,7 @@ for i, s in enumerate(TL):
             for (a, b, w) in WORDS:
                 if s['vo_at'] <= a < s['vo_at'] + s['vo_dur']: add(sfx, music.huss(1.6).astype(np.float32), a + 0.02, 1.0)
         elif name.startswith('end:'): add(sfx, FX[name[4:]](), s['vo_at'] + s['vo_dur'] - 0.05, 1.0)
+        elif '@' in name: nm, off = name.split('@'); add(sfx, FX[nm](), s['start'] + float(off), 1.0)     # fx@seconds-into-shot
         else: add(sfx, FX[name](), s['start'] + 0.05, 1.0)
 
 # soft pad (no rhythm, slow crossfades)

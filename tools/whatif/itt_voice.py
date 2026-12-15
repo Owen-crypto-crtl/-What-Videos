@@ -1,0 +1,33 @@
+# In This Town — narrator voice for a workdir (Kokoro bm_fable, offline).
+# usage: python3 itt_voice.py <workdir> [voice] [lang]
+# reads  lines.json {key: text}, optional speeds.json {key: speed}, pads.json {key: extra seconds after the line},
+#        optional voice.json {"voice", "lang", "speed" (default line speed), "speed_mult" (applied to speeds.json), "semitones"}
+# 15 Dec (Owen's cousin: voice sounds AI + boring): livelier default = bm_fable at 1.12x, +1.5 semitones (ffmpeg rubberband).
+# writes vo/<key>.wav, durs.json, plan.json [{shot, line, dur}] (shot = line key; dur = voice + 0.3 s + pad)
+import json, os, sys, subprocess
+import numpy as np, soundfile as sf
+from kokoro_onnx import Kokoro
+
+WD = sys.argv[1]; VOICE = sys.argv[2] if len(sys.argv) > 2 else 'bm_fable'; LANG = sys.argv[3] if len(sys.argv) > 3 else 'en-gb'
+TTS = '/home/claude/tts'
+lines = json.load(open(f'{WD}/lines.json'))
+speeds = json.load(open(f'{WD}/speeds.json')) if os.path.exists(f'{WD}/speeds.json') else {}
+pads = json.load(open(f'{WD}/pads.json')) if os.path.exists(f'{WD}/pads.json') else {}
+vc = json.load(open(f'{WD}/voice.json')) if os.path.exists(f'{WD}/voice.json') else {}
+VOICE = vc.get('voice', VOICE); LANG = vc.get('lang', LANG); SEMI = vc.get('semitones', 0); MULT = vc.get('speed_mult', 1.0)
+k = Kokoro(f'{TTS}/kokoro.onnx', f'{TTS}/voices.bin')
+os.makedirs(f'{WD}/vo', exist_ok=True); durs = {}; plan = []
+for key, text in lines.items():
+    sp = speeds[key] * MULT if key in speeds else vc.get('speed', 1.03)
+    a, sr = k.create(text.replace('…', '...'), voice=VOICE, speed=sp, lang=LANG)
+    if SEMI:
+        sf.write('/tmp/_v.wav', a, sr)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_v.wav', '-af', f'rubberband=pitch={2 ** (SEMI / 12):.5f}:pitchq=quality', '/tmp/_v2.wav'], check=True)
+        a, sr = sf.read('/tmp/_v2.wav', dtype='float32')
+    i = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, i[0] - 240): i[-1] + 1200]
+    a = (a / max(1e-6, np.abs(a).max()) * 0.82).astype(np.float32)
+    sf.write(f'{WD}/vo/{key}.wav', a, sr); d = round(len(a) / sr, 2); durs[key] = d
+    plan.append(dict(shot=key, line=key, dur=round(d + 0.3 + pads.get(key, 0.0), 2)))
+json.dump(durs, open(f'{WD}/durs.json', 'w'))
+json.dump(plan, open(f'{WD}/plan.json', 'w'), indent=0)
+print(durs); print('total', round(sum(p['dur'] for p in plan), 2))
