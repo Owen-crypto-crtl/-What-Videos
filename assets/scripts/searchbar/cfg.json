@@ -1,0 +1,11 @@
+{
+"banner": "EVERYONE SEES YOUR LAST SEARCH",
+"banner_secs": 3.4,
+"src_fps": 24,
+"music": "phonk",
+"bpm": 140,
+"music_level": 0.3,
+"end_text": "NEW TOWN EVERY DAY",
+"flash": {"shot": "SB_07", "from": 0.2, "secs": 1.1, "rew": 0.45},
+"sfx": {"SB_04": "pops", "SB_06": "boom@2.02", "SB_07": "end:trombone"}
+}
