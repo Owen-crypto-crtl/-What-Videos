@@ -1,0 +1,11 @@
+{
+"banner": "EVERYONE PLAYS GTA 6 (EXCEPT ME)",
+"banner_secs": 3.4,
+"src_fps": 24,
+"music": "phonk",
+"bpm": 142,
+"music_level": 0.3,
+"end_text": "NEW TOWN EVERY DAY",
+"flash": {"shot": "GT_08", "from": 0.5, "secs": 1.1, "rew": 0.45},
+"sfx": {"GT_01": "slide", "GT_04": "pops", "GT_06": "boom", "GT_08": "end:ching"}
+}
