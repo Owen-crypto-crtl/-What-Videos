@@ -1,0 +1,24 @@
+{
+"banner": "SANTA CHECKS YOUR SCREEN TIME",
+"banner_secs": 3.4,
+"src_fps": 24,
+"music": "jingle",
+"bpm": 118,
+"music_level": 0.3,
+"end_text": "NEW TOWN EVERY DAY",
+"labels": {
+"ST_08": "DAY 1",
+"ST_09": "DAY 4",
+"ST_10": "DAY 10",
+"ST_11": "CHRISTMAS EVE",
+"ST_13": "CHRISTMAS MORNING"
+},
+"sfx": {
+"ST_06": "slide",
+"ST_12": "ching",
+"ST_13": "boom@1.6",
+"ST_15": "pops",
+"ST_16": "end:trombone",
+"ST_18": "end:ching"
+}
+}

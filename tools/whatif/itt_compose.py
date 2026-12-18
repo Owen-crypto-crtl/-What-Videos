@@ -70,7 +70,11 @@ def stroke_text(d, xy, txt, font, fill, sw=9): d.text(xy, txt, font=font, fill=f
 def overlay(im, tt):
     ch = caption_at(tt); ban = tt < cfg.get('banner_secs', 3.4)
     endt = cfg.get('end_text') and tt > TOTAL - 1.5
-    if not ch and not ban and not endt: return im
+    lab = None                                  # 18 Dec: per-shot labels ("DAY 1") in the banner spot
+    if not ban and cfg.get('labels'):
+        for s_ in TL:
+            if s_['start'] <= tt < s_['start'] + s_['dur']: lab = cfg['labels'].get(s_['shot']); break
+    if not ch and not ban and not endt and not lab: return im
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     if ban:
         k = 1.0; txt = cfg["banner"]                    # full banner from frame 1 (it is the thumbnail)
@@ -79,6 +83,11 @@ def overlay(im, tt):
         bw = d.textlength(txt, font=fB) + 70; y = 300
         d.rounded_rectangle((W / 2 - bw / 2, y - 55, W / 2 + bw / 2, y + 55), 26, fill=(255, 214, 10, int(255 * k)))
         d.text((W / 2, y), txt, font=fB, fill=(0, 0, 0, int(255 * k)), anchor="mm")
+    if lab:
+        k = min(1.0, (tt - next(s_['start'] for s_ in TL if cfg['labels'].get(s_['shot']) == lab)) / 0.12)
+        bw = d.textlength(lab, font=fBan) + 70; y = 300
+        d.rounded_rectangle((W / 2 - bw / 2 * k, y - 55, W / 2 + bw / 2 * k, y + 55), 26, fill=(255, 255, 255, 255))
+        if k > 0.6: d.text((W / 2, y), lab, font=fBan, fill=(0, 0, 0, 255), anchor="mm")
     if endt:                                   # 14 Dec test: small follow prompt in the last 1.5 s
         k = min(1, (tt - (TOTAL - 1.5)) / 0.25); fE = ImageFont.truetype(FB, 54)
         d.text((W / 2, 330), cfg['end_text'], font=fE, fill=(255, 214, 10, int(255 * k)), anchor="mm", stroke_width=7, stroke_fill=(0, 0, 0, int(255 * k)))
