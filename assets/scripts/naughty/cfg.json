@@ -1,0 +1,14 @@
+{
+"banner": "SANTA'S NAUGHTY LIST IS PUBLIC",
+"banner_secs": 3.4,
+"src_fps": 24,
+"music": "jingle",
+"bpm": 118,
+"music_level": 0.3,
+"end_text": "NEW TOWN EVERY DAY",
+"sfx": {
+"NL_03": "slide",
+"NL_04": "boom@0.9",
+"NL_05": "end:trombone"
+}
+}
