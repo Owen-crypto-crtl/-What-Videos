@@ -13,6 +13,7 @@ TTS = '/home/claude/tts'
 lines = json.load(open(f'{WD}/lines.json'))
 speeds = json.load(open(f'{WD}/speeds.json')) if os.path.exists(f'{WD}/speeds.json') else {}
 tts = json.load(open(f'{WD}/tts.json')) if os.path.exists(f'{WD}/tts.json') else {}   # spoken text overrides (captions keep lines.json)
+cast = json.load(open(f'{WD}/voices.json')) if os.path.exists(f'{WD}/voices.json') else {}   # 19 Dec: per-line character voices {key: {voice, lang, speed, semitones}}
 pads = json.load(open(f'{WD}/pads.json')) if os.path.exists(f'{WD}/pads.json') else {}
 vc = json.load(open(f'{WD}/voice.json')) if os.path.exists(f'{WD}/voice.json') else {}
 VOICE = vc.get('voice', VOICE); LANG = vc.get('lang', LANG); SEMI = vc.get('semitones', 0); MULT = vc.get('speed_mult', 1.0)
@@ -20,10 +21,11 @@ k = Kokoro(f'{TTS}/kokoro.onnx', f'{TTS}/voices.bin')
 os.makedirs(f'{WD}/vo', exist_ok=True); durs = {}; plan = []
 for key, text in lines.items():
     sp = speeds[key] * MULT if key in speeds else vc.get('speed', 1.03)
-    a, sr = k.create(tts.get(key, text).replace('…', '...'), voice=VOICE, speed=sp, lang=LANG)
-    if SEMI:
+    cv = cast.get(key, {}); v_, l_, semi = cv.get('voice', VOICE), cv.get('lang', LANG), cv.get('semitones', SEMI); sp = cv.get('speed', sp)
+    a, sr = k.create(tts.get(key, text).replace('…', '...'), voice=v_, speed=sp, lang=l_)
+    if semi:
         sf.write('/tmp/_v.wav', a, sr)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_v.wav', '-af', f'rubberband=pitch={2 ** (SEMI / 12):.5f}:pitchq=quality', '/tmp/_v2.wav'], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_v.wav', '-af', f'rubberband=pitch={2 ** (semi / 12):.5f}:pitchq=quality', '/tmp/_v2.wav'], check=True)
         a, sr = sf.read('/tmp/_v2.wav', dtype='float32')
     i = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, i[0] - 240): i[-1] + 1200]
     a = (a / max(1e-6, np.abs(a).max()) * 0.82).astype(np.float32)

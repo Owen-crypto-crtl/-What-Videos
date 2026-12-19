@@ -1,0 +1,11 @@
+{
+"banner": "YOU ONLY GET 10,000 WORDS",
+"banner_secs": 3.4,
+"src_fps": 24,
+"music": "bouncy",
+"bpm": 118,
+"music_level": 0.3,
+"end_text": "NEW TOWN EVERY DAY",
+"labels": {"WD_06": "DAY 1", "WD_07": "DAY 2", "WD_08": "DAY 3", "WD_09": "DANCE NIGHT"},
+"sfx": {"WD_01": "slide", "WD_07": "boom@0.9", "WD_11": "ching@2.3", "WD_12": "slide", "WD_14": "pops", "WD_15": "ching@0.25", "WD_16": "boom@0.1", "WD_17": "end:ching"}
+}
