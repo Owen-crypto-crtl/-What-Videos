@@ -1,0 +1,13 @@
+{
+"banner": "GRANDMA GOT BANNED FROM THE GYM",
+"banner_secs": 3.2,
+"src_fps": 24,
+"music": "phonk",
+"bpm": 140,
+"music_level": 0.34,
+"sfx": {
+"H3_04": "breath",
+"H3_08": "breath",
+"H3_07": "end:ching"
+}
+}

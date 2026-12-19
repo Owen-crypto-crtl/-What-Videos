@@ -1,0 +1,17 @@
+{
+ "banner": "MORE FRIENDS = TALLER",
+ "banner_secs": 3.4,
+ "src_fps": 24,
+ "music": "bouncy",
+ "bpm": 112,
+ "music_level": 0.28,
+ "labels": {
+  "F_05": "TUESDAY",
+  "F_06": "FRIDAY"
+ },
+ "sfx": {
+  "F_05": "pops",
+  "F_07": "ching",
+  "F_08": "end:ching"
+ }
+}
