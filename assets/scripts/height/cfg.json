@@ -1,0 +1,17 @@
+{
+"banner": "YOUR HEIGHT = YOUR BANK BALANCE",
+"banner_secs": 3.2,
+"src_fps": 24,
+"music": "bouncy",
+"bpm": 120,
+"music_level": 0.32,
+"labels": {
+"HB_03": "MON \u2192 FRI"
+},
+"sfx": {
+"HB_01": "ching",
+"HB_03": "pops",
+"HB_05": "trombone",
+"HB_06": "ching"
+}
+}
