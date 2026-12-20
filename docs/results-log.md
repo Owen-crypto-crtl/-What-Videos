@@ -63,3 +63,19 @@ Every daily run:
 | 18 Dec | **Format v2:** 60–90 s mini-story. Rule spoken at 0 s → 3–5 funny townspeople → "but me" → the WANT → a 3-step plan with DAY labels → the whole town watching → flip ending. Based on the viral In This Town videos, which are 1–3 min stories (36.7M, 13.9M, 8M views) | judge on Santa (19 Dec): views at 24 h, likes, and Viewed vs swiped if Owen sends it | ? |
 | 19 Dec | Other characters speak in their own voices (Grandma, Mia) instead of the narrator voicing everyone — to cut the "same AI voice" feel. Tool: `voices.json` in the workdir, read by `itt_voice.py` | judge on 10,000 Words (20 Dec) | ? |
 | 20 Dec | No new Short built: queue full to 22 Dec (the growth chat has 2 more built). Built the weekly long-form compilation instead (tools/whatif/compilation.py). Weekly review is in creative-playbook.md | — | — |
+
+## 20 Dec: Claude Code session takes over (one Claude runs the channel now)
+- Merged the growth-chat branch into main. words_shots.py and assets/scripts/words were kept.
+- Fixed queue spacing. Friends was due 23.5 h after Huss 3, so it would have failed. Moved it to 19:00 and Naughty List to 19:30.
+- Booked compilation Vol. 1 (regularVideo) for 25 Dec at 20:00.
+- Daily loop is now trig_01PK2UgV7xwUj84hq5oCVBie, 08:17 SAST. The old claude.ai daily task was already off.
+
+| When (SAST) | Video | Buffer post |
+|---|---|---|
+| 20 Dec 17:30 | You Only Get 10,000 Words | 6b26a60cc7a6e541bdd102be |
+| 21 Dec 18:00 | Santa Screen Time v2 (46 s) | 6b26f250cdca2b4c2a3b9e85 |
+| 22 Dec 18:30 | Grandma Banned From The Gym (Huss 3) | 6b276c23544619e160e687c4 |
+| 23 Dec 19:00 | More Friends = Taller | 6b279aaec7a6e541bd22e6b5 |
+| 24 Dec 19:30 | Who Is Number One on Santa's Naughty List? | 6b27a65fba690c34a136bcde |
+| 25 Dec 20:00 | Compilation Vol. 1 (9:15, long-form) | 6b27b016c7a6e541bd2a9397 |
+| 26 Dec 20:30+ | free (Huss 4 "Grandma vs Santa", Boxing Day, script ready) | |
