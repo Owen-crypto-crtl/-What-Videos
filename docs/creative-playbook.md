@@ -85,3 +85,7 @@ Owen, 18 Dec: "we must persist but just make the videos go viral through researc
 
 ## Hard rules (never break)
 No Part 2s (see the note at the top) · no other creators' audio or melodies (except meme clips Owen sends himself) · no swears in titles/descriptions · general audience, not Made for Kids · every video unique · no bought views/subs · Mike on hold · every Buffer post due ≥24 h 30 min after the previous one.
+
+## Owen's decisions (20 Dec)
+- Numbered parts/series are allowed. Do whatever grows the channel. Don't ask Owen creative questions; only ask about things only he can do (accounts, money, verification).
+- "Papa Frits" = the "papas fritas con salchichitas" meme trend, like Patrick. The meme audio only goes in if Owen sends the clip. The trend idea itself can be used in our own words.
