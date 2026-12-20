@@ -1,0 +1,65 @@
+# What?! — Results log & daily improvements (the "pipeline doc's Results log")
+
+> **20 Dec 2026, 12:34 SAST: Claude Code is taking over the channel** (Owen's decision). The full handoff is in `HANDOFF.md` in the repo Owen-crypto-crtl/-What-Videos (also in this project as `claude/claude-code-handoff.md`). This claude.ai chat's daily build task has been turned off. From now on, Claude Code makes, posts and logs the videos; keep this log up to date in the repo at `docs/results-log.md`.
+
+
+Owen, 13 Dec: "look at the results everyday and make the channel better each day."
+Owen, 18 Dec: "we must persist but just make the videos go viral through research on how to." The research and **Format v2** (60–90 s, 7-beat story) are in `creative-playbook.md`.
+Every daily run:
+1. Log the numbers below.
+2. Judge yesterday's test.
+3. Log today's change.
+
+**Key number:** Studio "Viewed vs swiped away", target 70%+. Ours was ~51–56% when last seen. Owen was asked on 18 Dec to screenshot it.
+
+**Where numbers come from:**
+- YouTube Studio via Chrome, when Owen's laptop is awake. It gives stayed % and subs.
+- Otherwise Buffer metrics (`list_posts` with includeMetrics) give views, likes and comments. Buffer refreshes them about once a day and has no stayed % or subs.
+
+## ⚠️ Posting limit: Buffer lets 1 YouTube post through per ROLLING 24 hours
+- Found 20 Dec: Santa (due 19 Dec 18:00) failed with "daily posting limit reached" because Search Bar went out 23 h 53 min earlier (Buffer sent it 7 min late). Buffer sends posts 0–7 min after their due time.
+- **Rule:** every post must be due at least 24 h 30 min after the previous one. Alternate times (17:30, 18:00, 18:30…) rather than the same time every day.
+- **Two chats share this Buffer** (this project and Owen's growth chat / Claude Code session 016bUTnrAiswnmggjmcws87w, branch `claude/confident-gates-s5f2bo`). Run `list_posts` before booking any day.
+- The real fix is connecting YouTube directly (Composio toolkit `youtube`, or the YouTube API).
+
+**Queue (20 Dec):**
+| Slot (SAST) | Video | Booked by | Buffer post |
+|---|---|---|---|
+| 20 Dec 17:30 | You Only Get 10,000 Words (Format v2 #2, 54.8 s) | this project (moved from 18:00 for spacing) | 6b26a60cc7a6e541bdd102be |
+| 21 Dec 18:00 | Santa Screen Time v2 (46 s cold-open cut) | growth chat | 6b26f250cdca2b4c2a3b9e85 |
+| 22 Dec 18:30 | Grandma (104) Got Banned From The Gym (Huss 3, 26 s) | growth chat (moved from 18:00 for spacing) | 6b276c23544619e160e687c4 |
+| 23–24 Dec | probably More Friends = Taller and Naughty List (built by the growth chat, not booked yet) | growth chat | — |
+| 25 Dec ~19:00 | Weekly compilation Vol. 1 (9:15, 16:9, regularVideo), built and pushed (`videos/InThisTown_Compilation_Vol1.mp4`), NOT scheduled yet | this project | — |
+| (19 Dec) | Santa v1 (64.6 s) failed, never posted; replaced by Santa v2 | | 6b25aff6025ce1998cbd73e2 (error) |
+
+## Results log
+| Date posted | Video | Len | Views (when checked) | Likes | Notes |
+|---|---|---|---|---|---|
+| 10 Dec 18:00 | Battery | 68 s | 1,725 | 18 | 56% stayed |
+| 11 Dec 23:08 | Patrick | 88 s | 1,057 | 15 | 60% stayed |
+| 12 Dec 19:30 | Laugh Tax | 40 s | 1,052 | 12 | 55% stayed, 4 comments |
+| 13 Dec 00:00 | Pay With Your Age | 37 s | 1,363 | 14 | 52% stayed |
+| 13 Dec 22:07 | Huss: Except Me | 22 s | 1,441 | 12 | trend + phonk |
+| 14 Dec 00:10 | Huss: Grandma | 28 s | 1,444 | 20 | best like rate |
+| 14 Dec 22:15 | The Lie Inch | 28 s | 1,283 | 15 | end text |
+| 15 Dec 00:20 | 3 A.M. Reflections | 31 s | 1,381 | 17 | horror, end text |
+| 16 Dec 00:25 | Snow Only Falls on Good People | 28.6 s | 1,122 | 7 | flash-forward open: worse, dropped |
+| 17 Dec 18:05 | Everyone Plays GTA 6 Except Me | 25.6 s | 1,181 (day 2) | 12 | trend title. youtube.com/shorts/wGJV0qvesfM |
+| 18 Dec 18:06 | Your Last Search Floats Above You | 26 s | 1,005 (~13 h) | 9 | youtube.com/shorts/benu-WwNvbQ |
+| 19 Dec 18:00 | Santa Checks Your Screen Time | 64.6 s | — | — | **FAILED to post** (rolling 24 h limit); replaced by the growth chat's 46 s v2 on 21 Dec |
+| 20 Dec 17:30 | You Only Get 10,000 Words | 54.8 s | — | — | Format v2 #2 + character voices (Grandma bf_emma, Mia af_heart) |
+
+**Pattern:** every video so far stalls at ~0.9–1.7k views. That is the seed-audience test. Not enough people choose to view or keep watching, so YouTube stops pushing.
+
+## Daily improvements
+| Day | Change tested | Result | Keep? |
+|---|---|---|---|
+| 12 Dec | Length cut to 37–41 s | ~41–42% viewed vs ~28% | ✅ |
+| 13 Dec | Trend (Huss) + our phonk + 22–28 s | best views (~1.44k), best likes | ✅ trends + beats |
+| 14 Dec | "NEW TOWN EVERY DAY" end text | views unchanged; subs not measured | ✅ (harmless) |
+| 15 Dec | Flash-forward cold open + VHS rewind | Snow: 892 views/6 likes on day 1 (worst) | ❌ dropped |
+| 15 Dec (Owen) | Livelier narrator (bm_fable 1.12×, +1.5 st) | no clear lift | keep until Chatterbox (needs huggingface.co allowed) |
+| 16 Dec | Title = the exact trend phrase (GTA 6) | 1,181 by day 2, the normal range | neutral |
+| 18 Dec | **Format v2:** 60–90 s mini-story. Rule spoken at 0 s → 3–5 funny townspeople → "but me" → the WANT → a 3-step plan with DAY labels → the whole town watching → flip ending. Based on the viral In This Town videos, which are 1–3 min stories (36.7M, 13.9M, 8M views) | judge on Santa (19 Dec): views at 24 h, likes, and Viewed vs swiped if Owen sends it | ? |
+| 19 Dec | Other characters speak in their own voices (Grandma, Mia) instead of the narrator voicing everyone — to cut the "same AI voice" feel. Tool: `voices.json` in the workdir, read by `itt_voice.py` | judge on 10,000 Words (20 Dec) | ? |
+| 20 Dec | No new Short built: queue full to 22 Dec (the growth chat has 2 more built). Built the weekly long-form compilation instead (tools/whatif/compilation.py). Weekly review is in creative-playbook.md | — | — |
