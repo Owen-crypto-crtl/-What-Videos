@@ -52,11 +52,19 @@ A creator's TikTok about *starting a Claude Shorts channel* got 14.5K likes and 
 ## Posting calendar (YouTube via Buffer, 1 post per day max)
 Two Claude sessions share this Buffer (this one and the Hustle project). **Check the queue before booking a day.**
 
-| Date | Video | Booked by |
+| Date (18:00 SAST) | Video | Booked by |
 |---|---|---|
 | 20 Dec | 41 Words | Hustle project |
-| 21 Dec | Santa Screen Time v2 (18:00 SAST) | this session |
-| 22 Dec → | open: Lie Inch re-cut, Grandma vs Huss 1 | |
+| 21 Dec | Santa Screen Time v2 (46 s, cold open) | this session |
+| 22 Dec | Huss Huss Huss 3: Grandma Got Banned From The Gym (26 s) | this session |
+| 23 Dec | More Friends = Taller (25 s, emotional) | this session |
+| 24 Dec | Santa's Naughty List Is Public (18 s) | this session |
+| 25 Dec → | open | |
+
+## Making videos in this cloud session
+Blender (`pip install bpy`) and the Kokoro voice (model files from the kokoro-onnx GitHub releases, into /home/claude/tts) both install here.
+One command builds a whole episode, resuming if interrupted: `tools/whatif/itt_build.sh <workdir> <shot_module> <out.mp4>`.
+About 25 minutes per 25-second video on 4 CPUs.
 
 ## Waiting on Owen
 - [ ] Connect **TikTok** to Buffer (the plan allows 3 channels; only YouTube is connected).
