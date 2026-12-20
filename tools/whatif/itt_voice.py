@@ -9,7 +9,7 @@ import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
 WD = sys.argv[1]; VOICE = sys.argv[2] if len(sys.argv) > 2 else 'bm_fable'; LANG = sys.argv[3] if len(sys.argv) > 3 else 'en-gb'
-TTS = '/home/claude/tts'
+TTS = os.environ.get('TTS_DIR', '/home/claude/tts')   # folder holding kokoro.onnx + voices.bin
 lines = json.load(open(f'{WD}/lines.json'))
 speeds = json.load(open(f'{WD}/speeds.json')) if os.path.exists(f'{WD}/speeds.json') else {}
 tts = json.load(open(f'{WD}/tts.json')) if os.path.exists(f'{WD}/tts.json') else {}   # spoken text overrides (captions keep lines.json)
