@@ -1,1 +1,6 @@
 __pycache__/
+assets/scripts/*/fr/
+assets/scripts/*/test/
+assets/scripts/*/vo/
+assets/scripts/*/log_*.txt
+assets/scripts/*/build.log
