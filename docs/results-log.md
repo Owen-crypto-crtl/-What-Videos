@@ -79,3 +79,8 @@ Every daily run:
 | 24 Dec 19:30 | Who Is Number One on Santa's Naughty List? | 6b27a65fba690c34a136bcde |
 | 25 Dec 20:00 | Compilation Vol. 1 (9:15, long-form) | 6b27b016c7a6e541bd2a9397 |
 | 26 Dec 20:30+ | free (Huss 4 "Grandma vs Santa", Boxing Day, script ready) | |
+
+## 20 Dec: YouTube connected through Composio (youtube_trica-distal, channel UCW0-d8zNhJRzfAu1WaMgnKA)
+- Daily stats come from YOUTUBE_QUERY_ANALYTICS: ids channel==MINE, dimensions video, sort -views, maxResults ≤200. Metrics: views, averageViewPercentage, subscribersGained, likes, comments.
+- Composio can also list comments and upload directly. That removes Buffer's 1-post-a-day limit if needed.
+- Subs gained per video (1–19 Dec): Battery 6, L75W1S3CgXw 5, Laugh Tax 3, the rest 0–2.
