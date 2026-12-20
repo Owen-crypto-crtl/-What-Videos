@@ -111,3 +111,9 @@ The long-video A/B (Words 55 s, Santa 46 s) still posts, as a final check.
   - Never swears in titles, descriptions, thumbnails or on-screen text.
   - Test: one bleep gag at the twist in the next video; compare stayed %.
 - 20 Dec (later), OWEN'S FINAL RULE: **NO swear words at all**, bleeped or not, on YouTube, TikTok and Instagram. Humour comes from writing: deadpan lines, overreactions, savage Grandma, absurd escalation. (This replaces the bleep rule above.) Checked: no posted video has swearing.
+
+## Owen, 20 Dec: who decides what
+- All three channels (YouTube, TikTok @whatstories4u, Instagram @whatstories4u) are Claude's to run day to day: scripts, videos, titles, captions, posting times, tests, replies. No need to ask.
+- If there's a "gap in the market" in short-form that would get us to monetisation faster, Claude should spot it and pitch it.
+- **Ask Owen first** before changing how a channel works as a whole: name, bio, profile picture, banner, or switching to a different type of content or series.
+- TikTok and Instagram bios are Owen's own ("Subscribe on YouTube for a daily dose of What?! videos 🔔"). Keep them.
