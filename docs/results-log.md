@@ -107,3 +107,12 @@ Records to beat: **2,935 views in a day** (13 Dec), **6 subs in a day** (10 Dec)
 
 Ladder: the target goes up about 20% each week we hit it. Week of 21 Dec: 3,000 views and 8 subs a day. Week of 28 Dec: 3,600 and 10. Then 4,300 and 12. A miss means writing down why, and the next video changes one thing.
 Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix is posting every day with no gaps, and more series parts so people come back.
+
+## 20 Dec: TikTok connected in Buffer (channel 6b283fed01be4a856c8e3dbf, @whatstories4u)
+- TikTok goes out at 01:30 SAST (6:30 p.m. New York), when the US evening scroll peaks. Starting with our best YouTube videos:
+  - 21 Dec: Huss: Grandma (6b2841fbf2c012c1b77f650a)
+  - 22 Dec: Huss: Except Me (6b2841fe776224d708042e1c)
+  - 23 Dec: Pay With Your Age (6b284201776224d708042e65)
+- Buffer's free queue is now full (10 posts). Add one TikTok each time a post goes out.
+- Instagram isn't connected yet; Owen is stuck on the login (the Instagram app hijacks the link). Try again from a computer.
+- YouTube Data API through Composio hit its daily quota on 20 Dec (video details failed). Analytics still works. Keep Data API calls few (comments, uploads).
