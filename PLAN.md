@@ -60,17 +60,31 @@ The goal is income, and views come first. The route, fastest first:
 4. **Same videos, more platforms, for free.** TikTok (Creator Rewards: 10k followers, 60 s+ videos, an 18+ account holder) and Instagram Reels. Videos over 60 s qualify for TikTok rewards, so the 55–65 s Format v2 videos double as TikTok earners.
 5. **Watch from day one:** subs gained per video. Subs are the gate for every tier, so every video asks one comment question and the end card says "NEW TOWN EVERY DAY".
 
-## Posting calendar (YouTube via Buffer, 1 post per day max)
-Two Claude sessions share this Buffer (this one and the Hustle project). **Check the queue before booking a day.**
+## Fast track to the rewards program (from our own data, 20 Dec)
+What the analytics say (1–20 Dec): 70% of views are from the USA, 95% come from the Shorts feed, viewers are mostly adults 25–44 (58%) with teens at 24%. Our three best days came from videos that went out near midnight SA time.
 
-| Date (18:00 SAST) | Video | Booked by |
+1. **Post when America is awake.** New slot: 22:00–23:30 SAST = 3–4:30 p.m. New York, 12–1:30 p.m. LA. The 18:00 SAST slot landed at 11 a.m. in New York and is dropped. Buffer only allows one YouTube post per rolling 24 h, so each post sits 15 min after the last one; the slot drifts later and gets reset to 22:00 once a week with a day of no posting or a direct upload.
+2. **One Short every day, no gaps.** Consistency feeds the Shorts feed. Two a day once direct upload through Composio works.
+3. **Retention rules on every video** (`.claude/youtube/retention-notes.md`): the craziest moment plus hook text in frame 1, nothing slow between 0:03 and 0:10, 20–30 s long, a twist every 8–10 s, a loop ending.
+4. **Series that bring people back.** Huss Huss Huss gets a new part every 3–4 days, and every part asks "who should Grandma fight next? Best comment = next part". Then we actually use the best comment.
+5. **Subs are the gate.** Every video asks one comment question; reply to comments within the first hours; pin the best one.
+6. **Watch hours on the side.** A compilation of all towns every Sunday (long-form, counts toward 4,000 h).
+7. **Holiday timing.** Christmas and Boxing Day videos are booked for those days; New Year towns next.
+8. **Cross-post the same files** to TikTok and Instagram Reels as soon as Owen connects them in Buffer.
+9. **Targets.** 500 subs → early tier (fan funding). 1,000 subs + 10M Shorts views in 90 days, or 4,000 long-form hours → ad money. Check the rules again before applying.
+
+## Posting calendar (YouTube via Buffer, SAST)
+| Date | Time | Video |
 |---|---|---|
-| 20 Dec | 41 Words | Hustle project |
-| 21 Dec | Santa Screen Time v2 (46 s, cold open) | this session |
-| 22 Dec | Huss Huss Huss 3: Grandma Got Banned From The Gym (26 s) | this session |
-| 23 Dec | More Friends = Taller (25 s, emotional) | this session |
-| 24 Dec | Santa's Naughty List Is Public (18 s) | this session |
-| 25 Dec → | open | |
+| 20 Dec | 17:31 (sent) | 41 Words |
+| 21 Dec | 22:00 | Santa Screen Time v2 |
+| 22 Dec | 22:15 | Huss Huss Huss 3: Grandma Banned From The Gym |
+| 23 Dec | 22:30 | More Friends = Taller |
+| 24 Dec | 22:45 | Santa's Naughty List |
+| 25 Dec | 23:00 | Compilation: Every Story So Far (long-form) |
+| 26 Dec | 23:15 | Huss Huss Huss 4: Grandma vs Santa (Boxing Day) |
+| 27 Dec | 23:30 | Your Height Is Your Bank Balance |
+| 28 Dec → | open | next: New Year towns, Huss 5 |
 
 ## Making videos in this cloud session
 Blender (`pip install bpy`) and the Kokoro voice (model files from the kokoro-onnx GitHub releases, into /home/claude/tts) both install here.
