@@ -49,6 +49,17 @@ A creator's TikTok about *starting a Claude Shorts channel* got 14.5K likes and 
 
 **Clip pack (Day 1):** `assets/tiktok/broll_montage.mp4` (17 s, 11 of your best moments) and `assets/tiktok/stats_card.mp4` (4 s).
 
+## The money plan (this is a hustle)
+The goal is income, and views come first. The route, fastest first:
+
+1. **Early tier (fan funding).** 500 subs, 3 public uploads in 90 days, and either 3M Shorts views in 90 days or 3,000 long-form hours. This unlocks Super Thanks, memberships and Shopping. No ad money yet. It's the first milestone, and it proves the channel can earn.
+2. **Full YPP (ad revenue share).** 1,000 subs plus either 10M Shorts views in 90 days or 4,000 long-form hours. The handoff research says this rises to 20M / 8,000 h for new applicants from 1 Feb 2027, so check before applying.
+   - The long-form route is the realistic one for us. A 9-min compilation that keeps people ~4 min each needs about 60k views for 4,000 h. Shorts views barely count toward hours.
+   - So: a compilation every Sunday, each Short ends with "full stories on the channel", and once a hit Short exists it gets a 1–3 min long version.
+3. **Owen is under 18.** AdSense and the YPP application need a parent or guardian's account. Line that up before 1,000 subs so the money isn't stuck.
+4. **Same videos, more platforms, for free.** TikTok (Creator Rewards: 10k followers, 60 s+ videos, an 18+ account holder) and Instagram Reels. Videos over 60 s qualify for TikTok rewards, so the 55–65 s Format v2 videos double as TikTok earners.
+5. **Watch from day one:** subs gained per video. Subs are the gate for every tier, so every video asks one comment question and the end card says "NEW TOWN EVERY DAY".
+
 ## Posting calendar (YouTube via Buffer, 1 post per day max)
 Two Claude sessions share this Buffer (this one and the Hustle project). **Check the queue before booking a day.**
 

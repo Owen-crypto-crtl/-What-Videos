@@ -1,0 +1,16 @@
+{
+"banner": "BOXING DAY MEANS ACTUAL BOXING",
+"banner_secs": 3.0,
+"src_fps": 24,
+"music": "phonk",
+"bpm": 140,
+"music_level": 0.34,
+"labels": {"H4_04": "ROUND 1"},
+"sfx": {
+"H4_00": "boom@0.5",
+"H4_03": "breath",
+"H4_05": "boom@0.3",
+"H4_07": "breath",
+"H4_06": "end:ching"
+}
+}
