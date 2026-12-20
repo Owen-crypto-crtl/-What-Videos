@@ -27,3 +27,4 @@ Also installed 20 Dec 2026 (copied from the official repos, each with its upstre
 - grill-me + grilling (mattpocock/skills, MIT)
 - frontend-design (anthropics/skills, its own LICENSE.txt)
 - hyperframes (heygen-com/hyperframes, Apache-2.0)
+- humanizer (blader/humanizer), skill-creator (anthropics/skills), caveman (JuliusBrussee/caveman, core skill only), marketing skills x40 (coreyhaines31/marketingskills). Each has its upstream license where the repo provides one.
