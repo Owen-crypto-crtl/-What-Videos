@@ -110,3 +110,4 @@ The long-video A/B (Words 55 s, Santa 46 s) still posts, as a final check.
   - Never unbleeped F-word or worse: it limits ads and the audience is about 9–16.
   - Never swears in titles, descriptions, thumbnails or on-screen text.
   - Test: one bleep gag at the twist in the next video; compare stayed %.
+- 20 Dec (later), OWEN'S FINAL RULE: **NO swear words at all**, bleeped or not, on YouTube, TikTok and Instagram. Humour comes from writing: deadpan lines, overreactions, savage Grandma, absurd escalation. (This replaces the bleep rule above.) Checked: no posted video has swearing.
