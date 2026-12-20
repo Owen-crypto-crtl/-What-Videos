@@ -1,5 +1,8 @@
 # What?! — Results log & daily improvements (the "pipeline doc's Results log")
 
+> **20 Dec 2026, 12:34 SAST: Claude Code is taking over the channel** (Owen's decision). The full handoff is in `HANDOFF.md` in the repo Owen-crypto-crtl/-What-Videos (also in this project as `claude/claude-code-handoff.md`). This claude.ai chat's daily build task has been turned off. From now on, Claude Code makes, posts and logs the videos; keep this log up to date in the repo at `docs/results-log.md`.
+
+
 Owen, 13 Dec: "look at the results everyday and make the channel better each day."
 Owen, 18 Dec: "we must persist but just make the videos go viral through research on how to." The research and **Format v2** (60–90 s, 7-beat story) are in `creative-playbook.md`.
 Every daily run:
