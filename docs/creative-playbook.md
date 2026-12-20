@@ -98,3 +98,5 @@ No Part 2s (see the note at the top) · no other creators' audio or melodies (ex
 This replaces Format v2's "60–90 s". **New default: 20–30 s.** Frame 1 = the craziest moment plus hook text. No cut-aways or lists from 0:03 to 0:10. One twist every 8–10 s.
 The long-video A/B (Words 55 s, Santa 46 s) still posts, as a final check.
 - 20 Dec: Owen said I can get meme sounds myself. Decision: no ripped meme audio (Content ID claims plus the YPP "reused content" check). Our characters say the meme line in our own TTS voices, timed like the meme. Royalty-free or "free to use" clips are OK.
+- 20 Dec: from Owen: the "YT Shorts Meta" plan is now **YouTube + Instagram + TikTok**, all with the same look (assets/brand/BRAND.md). Every Short gets posted to all three once IG and TT are connected in Buffer.
+- 20 Dec, TikTok from Owen (@willfrancis24, "8 connectors for creators"): vidIQ, TokScript, Descript, ElevenLabs, Canva, Buffer, Kit, Chatfuel. We already have Buffer, Canva and YouTube analytics; the rest are paid add-ons or not needed now.
