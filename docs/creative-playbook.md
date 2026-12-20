@@ -89,3 +89,7 @@ No Part 2s (see the note at the top) · no other creators' audio or melodies (ex
 ## Owen's decisions (20 Dec)
 - Numbered parts/series are allowed. Do whatever grows the channel. Don't ask Owen creative questions; only ask about things only he can do (accounts, money, verification).
 - "Papa Frits" = the "papas fritas con salchichitas" meme trend, like Patrick. The meme audio only goes in if Owen sends the clip. The trend idea itself can be used in our own words.
+- 20 Dec, TikTok from Owen (@vibecodingiseasy, 79k plays): "faceless YouTube with Claude video skills" (awesome-claude-video-skills, explainroo, awesome-opus videos).
+  - Takeaways we already follow: voice first, then time each picture to its words (plan.json); a look of our own.
+  - Its warning matches our rule: YouTube won't pay for copies of one template. Same video with new words = "inauthentic content" = no monetisation. Keep every town visually different, and vary voices and sets.
+  - Those skills make 2D explainers and motion graphics. Our Blender 3D story pipeline stays; nothing to switch to.
