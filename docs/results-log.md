@@ -86,3 +86,24 @@ Every daily run:
 - Subs gained per video (1–19 Dec): Battery 6, L75W1S3CgXw 5, Laugh Tax 3, the rest 0–2.
 - 20 Dec 17:31: 10,000 Words posted OK.
 - Booked: Huss 4 "Grandma vs Santa" on 26 Dec 20:30 (6b27d272c7a6e541bd387869); "Height = Bank Balance" (20 s, first video built to the retention rules) on 27 Dec 21:00 (6b282e80544619e160328940).
+
+## Daily scoreboard (Owen, 20 Dec: "don't settle, shoot higher every day")
+Rule: each day's target is above the best recent day. Analytics run about 3 days behind, so each row gets filled in when the data arrives.
+Records to beat: **2,935 views in a day** (13 Dec), **6 subs in a day** (10 Dec), **117% average view percentage** (15 Dec; viewers rewatching).
+
+| Day | Views | Subs | Avg view % | Likes | Target (views / subs) | Hit? |
+|---|---|---|---|---|---|---|
+| 8 Dec | 720 | 2 | 52 | 4 | — | — |
+| 9 Dec | 1,232 | 5 | 48 | 14 | — | — |
+| 10 Dec | 1,746 | 6 | 42 | 19 | — | — |
+| 11 Dec | 920 | 2 | 44 | 12 | — | — |
+| 12 Dec | 2,488 | 3 | 67 | 26 | — | — |
+| 13 Dec | 2,935 | 2 | 61 | 31 | — | — |
+| 14 Dec | 2,661 | 2 | 75 | 30 | — | — |
+| 15 Dec | 923 | 2 | 118 | 12 | — | — |
+| 16 Dec | 240 | 1 | 63 | 4 | — | — |
+| 17 Dec | 1,209 | 2 | 78 | 11 | — | — |
+| 21 Dec → | | | | | 3,000 / 8 | |
+
+Ladder: the target goes up about 20% each week we hit it. Week of 21 Dec: 3,000 views and 8 subs a day. Week of 28 Dec: 3,600 and 10. Then 4,300 and 12. A miss means writing down why, and the next video changes one thing.
+Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix is posting every day with no gaps, and more series parts so people come back.
