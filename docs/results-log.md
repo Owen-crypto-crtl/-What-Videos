@@ -84,3 +84,5 @@ Every daily run:
 - Daily stats come from YOUTUBE_QUERY_ANALYTICS: ids channel==MINE, dimensions video, sort -views, maxResults ≤200. Metrics: views, averageViewPercentage, subscribersGained, likes, comments.
 - Composio can also list comments and upload directly. That removes Buffer's 1-post-a-day limit if needed.
 - Subs gained per video (1–19 Dec): Battery 6, L75W1S3CgXw 5, Laugh Tax 3, the rest 0–2.
+- 20 Dec 17:31: 10,000 Words posted OK.
+- Booked: Huss 4 "Grandma vs Santa" on 26 Dec 20:30 (6b27d272c7a6e541bd387869); "Height = Bank Balance" (20 s, first video built to the retention rules) on 27 Dec 21:00 (6b282e80544619e160328940).
