@@ -14,7 +14,7 @@ SHOTS = {}
 def shot(fn): SHOTS[fn.__name__] = fn; return fn
 
 GLOVE = (0.85, 0.08, 0.1)
-FLY_T = 1.6
+FLY_T = 0.7
 
 def gloves(P, col=GLOVE):
     m = mat("glove%d" % int(col[2] * 100), col, 0.45)
@@ -96,26 +96,33 @@ def H4_01(dur):   # "And this year, Grandma's opponent... was Santa." — Santa 
     c = cam_rig(24); cam_path(c, (0.2, -12.0, 5.0), (-0.1, -10.6, 4.9), (0, -2.6, 3.6), (0, -2.6, 3.7), dur, shake=0.015)
 
 @shot
-def H4_02(dur):   # "He gave her coal. Again." — Christmas morning: Grandma glares at a stocking with a lump of coal
-    living_room()
-    wall_y = 4.9
-    sk = empty((0.9, wall_y - 0.3, 3.2))
-    red = mat("stocking", (0.8, 0.08, 0.1), 0.7); wh = mat("cuff", (1, 1, 1), 0.8)
-    box((0, 0, 0), (0.9, 0.4, 1.6), red, 0.15, parent=sk); box((0.35, 0, -0.75), (1.0, 0.4, 0.5), red, 0.15, parent=sk)
-    box((0, 0, 0.9), (1.05, 0.45, 0.35), wh, 0.1, parent=sk)
-    box((0, -0.15, 1.3), (0.8, 0.5, 0.7), mat("coal", (0.05, 0.05, 0.06), 0.9), 0.2, parent=sk)
-    G = char((-1.2, wall_y - 2.8, 0.1), rot_z=200, **dict(GRANNY, face="puff"))
+def H4_02(dur):   # "He gave her coal. Again." — in the ring: Santa holds up a lump of coal and taunts her
+    z = ring(crowd=False)
+    Sn = santa((1.3, -2.6, z), rot_z=-40, face="smug"); gloves(Sn, (0.95, 0.95, 0.95))
+    coal = mat("coal", (0.05, 0.05, 0.06), 0.9)
+    box((0, -0.2, -2.55), (0.75, 0.65, 0.65), coal, 0.22, parent=Sn['shs'][0])
+    G = boxer_gran((-1.6, -2.6, z), rot_z=40, face="puff")
     def f(t):
-        pose(G, arm_l=-20, arm_r=-25)
-        sk.rotation_euler.y = 0.04 * math.sin(t * 2)
+        pose(Sn, arm_l=-150 + 10 * math.sin(t * 6), arm_r=-60 + 15 * math.sin(t * 9))
+        pose(G, arm_l=-95, arm_r=-95)
+        G['root'].location.z = z + 0.03 * abs(math.sin(t * 25))     # shaking with rage
     UPD.append(f)
-    badge("AGAIN?!", (0.9, wall_y - 0.4, 5.3), 0.5, (1, 0.35, 0.3))
-    c = cam_rig(24); cam_path(c, (-2.6, -4.2, 3.0), (-2.2, -3.4, 3.0), (0.2, wall_y, 3.6), (0.4, wall_y, 3.7), dur, shake=0.01)
+    badge("AGAIN?!", (-1.6, -2.4, 6.0), 0.5, (1, 0.35, 0.3))
+    c = cam_rig(26); cam_path(c, (0.6, -11.0, 5.0), (0.2, -9.8, 4.8), (0, -2.6, 4.0), (0, -2.6, 4.1), dur, shake=0.015)
 
 @shot
-def H4_03(dur):   # Huss. Huss. Huss. — training montage: van press with gloves on
-    sleepy_street(0.85); G, V = van_press(); gloves(G); mailman((2.3, -3.4, 0.1), rot_z=-25)
-    c = cam_rig(24); lift_cam(c, dur)
+def H4_03(dur):   # Huss. Huss. Huss. — Grandma slams her gloves together, the ring shakes, Santa gulps
+    z = ring(crowd=False)
+    G = boxer_gran((-1.2, -2.8, z), rot_z=20, face="smug")
+    Sn = santa((2.0, -1.4, z), rot_z=-60, face="shock"); gloves(Sn, (0.95, 0.95, 0.95))
+    def f(t):
+        ph = (t * 1.9) % 1.0
+        k = 1.0 - min(1.0, ph * 5)          # impact at the start of each beat
+        pose(G, arm_l=-95 - 25 * k, arm_r=-95 - 25 * k)
+        Sn['root'].location.z = z + 0.08 * k
+        pose(Sn, arm_l=-150, arm_r=-150)
+    UPD.append(f)
+    c = cam_rig(24); cam_path(c, (-0.4, -10.5, 4.4), (-0.2, -9.2, 4.3), (0.2, -2.2, 3.6), (0.2, -2.2, 3.7), dur, shake=0.05)
 
 @shot
 def H4_04(dur):   # "Round one. The whole town was watching." — wide: crowd around the ring, fighters squared up
