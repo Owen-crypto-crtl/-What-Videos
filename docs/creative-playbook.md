@@ -104,3 +104,9 @@ The long-video A/B (Words 55 s, Santa 46 s) still posts, as a final check.
   - We already have a real browser here: Chromium plus Playwright, preinstalled.
   - HyperFrames makes 2D HTML videos; our 3D pipeline beats it for In This Town.
   - Nothing to install for now. Possible later: HyperFrames for 2D thumbnails or an animated end card.
+- 20 Dec: Owen wants more humour and swearing. Rule:
+  - BLEEPED strong swears as a gag: bleep tone plus caption "F#@K".
+  - Mild swears (damn, hell, "what the—") can be spoken.
+  - Never unbleeped F-word or worse: it limits ads and the audience is about 9–16.
+  - Never swears in titles, descriptions, thumbnails or on-screen text.
+  - Test: one bleep gag at the twist in the next video; compare stayed %.
