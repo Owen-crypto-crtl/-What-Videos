@@ -100,3 +100,7 @@ The long-video A/B (Words 55 s, Santa 46 s) still posts, as a final check.
 - 20 Dec: Owen said I can get meme sounds myself. Decision: no ripped meme audio (Content ID claims plus the YPP "reused content" check). Our characters say the meme line in our own TTS voices, timed like the meme. Royalty-free or "free to use" clips are OK.
 - 20 Dec: from Owen: the "YT Shorts Meta" plan is now **YouTube + Instagram + TikTok**, all with the same look (assets/brand/BRAND.md). Every Short gets posted to all three once IG and TT are connected in Buffer.
 - 20 Dec, TikTok from Owen (@willfrancis24, "8 connectors for creators"): vidIQ, TokScript, Descript, ElevenLabs, Canva, Buffer, Kit, Chatfuel. We already have Buffer, Canva and YouTube analytics; the rest are paid add-ons or not needed now.
+- 20 Dec, TikTok from Owen (@nocode.joshua, the 5 most-installed Claude skills): Frontend Design, Grill Me, HyperFrames, Agent Browser, Find Skills.
+  - We already have a real browser here: Chromium plus Playwright, preinstalled.
+  - HyperFrames makes 2D HTML videos; our 3D pipeline beats it for In This Town.
+  - Nothing to install for now. Possible later: HyperFrames for 2D thumbnails or an animated end card.
