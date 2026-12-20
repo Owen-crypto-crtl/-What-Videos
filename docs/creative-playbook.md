@@ -93,3 +93,7 @@ No Part 2s (see the note at the top) · no other creators' audio or melodies (ex
   - Takeaways we already follow: voice first, then time each picture to its words (plan.json); a look of our own.
   - Its warning matches our rule: YouTube won't pay for copies of one template. Same video with new words = "inauthentic content" = no monetisation. Keep every town visually different, and vary voices and sets.
   - Those skills make 2D explainers and motion graphics. Our Blender 3D story pipeline stays; nothing to switch to.
+
+## 20 Dec: Studio retention data (see .claude/youtube/retention-notes.md)
+This replaces Format v2's "60–90 s". **New default: 20–30 s.** Frame 1 = the craziest moment plus hook text. No cut-aways or lists from 0:03 to 0:10. One twist every 8–10 s.
+The long-video A/B (Words 55 s, Santa 46 s) still posts, as a final check.
