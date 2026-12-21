@@ -116,3 +116,13 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Buffer's free queue is now full (10 posts). Add one TikTok each time a post goes out.
 - Instagram isn't connected yet; Owen is stuck on the login (the Instagram app hijacks the link). Try again from a computer.
 - YouTube Data API through Composio hit its daily quota on 20 Dec (video details failed). Analytics still works. Keep Data API calls few (comments, uploads).
+
+## 21 Dec: Instagram connected (Buffer channel 6b28bfab01be4a856c962fd6, @whatstories4u, business)
+- The 10-post limit is per channel, not shared across channels.
+- Instagram Reels go out at 19:00 SAST (noon New York, Instagram's US lunchtime peak):
+  - 21 Dec: Huss Grandma
+  - 22 Dec: Except Me
+  - 23 Dec: Pay With Your Age
+  - 24 Dec: 3 A.M. Reflections
+- TikTok goes out at 01:30 SAST. 24 Dec: 3 A.M. Reflections (6b28bd7b544619e16062f9db). First TikTok sent 21 Dec 01:31: tiktok.com/@whatstories4u/video/7721532526661045510
+- Daily loop: keep YouTube, TikTok and Instagram each 3+ days ahead. Every new YouTube Short also goes to TikTok and Instagram.
