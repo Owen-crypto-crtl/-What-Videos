@@ -117,3 +117,12 @@ The long-video A/B (Words 55 s, Santa 46 s) still posts, as a final check.
 - If there's a "gap in the market" in short-form that would get us to monetisation faster, Claude should spot it and pitch it.
 - **Ask Owen first** before changing how a channel works as a whole: name, bio, profile picture, banner, or switching to a different type of content or series.
 - TikTok and Instagram bios are Owen's own ("Subscribe on YouTube for a daily dose of What?! videos 🔔"). Keep them.
+
+## Owen, 21 Dec: voice = B (Chatterbox clone), with MORE emotion
+- New default narrator: the Chatterbox clone from ref.wav (venv /home/claude/cbx).
+- "Add more emotion and vary the tone, high to low where it fits":
+  - Each line in lines.json gets an `emo` level: calm 0.35, normal 0.6, hyped 0.9, shock 1.1. That maps to Chatterbox `exaggeration`.
+  - Drop cfg_weight to about 0.3 on hyped and shock lines so delivery is faster and punchier.
+  - Every script needs a deliberate rise and fall: a quiet, low setup line before a big loud twist; whisper-low for creepy beats; shouting energy at the payoff.
+  - Never the same level three lines in a row.
+- Applies from the next video built.
