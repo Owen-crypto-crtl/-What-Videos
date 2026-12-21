@@ -64,7 +64,7 @@ The objective is money: YPP and Creator Rewards.
 - **Don't install skills or plugins** unless a video needs them.
 
 ## Reports
-- **Every morning:** 2 lines (numbers vs target, today's change).
+- **Daily:** no message to Owen. Log everything in `docs/results-log.md`.
 - **Every Sunday:** a short update in `docs/reports/YYYY-MM-DD.md`, also sent to Owen:
   - views and followers on all 3 apps;
   - best and worst video;
