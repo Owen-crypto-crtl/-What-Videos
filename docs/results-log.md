@@ -142,3 +142,7 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
   | 28 Dec | 01:00 | Height |
   - These still land on the right US days: the compilation goes out on Christmas Day afternoon in the US, and Grandma vs Santa on Boxing Day.
 - Error check: the only failed post is Santa v1 (19 Dec, "daily limit"). It was replaced by Santa v2, due tonight, so there's nothing to repost.
+
+## 21 Dec: usage savers on
+- Caveman mode is on for chat replies. Docs and commits stay in plain English.
+- Context Mode plugin 2.2.23 is installed (user scope) and `doctor` passes. Node 24.24.0 is in /opt/node24, symlinked at /root/.local/bin/node, which comes before node22 on PATH. The environment setup script now does both. Its hooks load at the next session start or worker restart.
