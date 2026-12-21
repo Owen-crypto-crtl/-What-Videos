@@ -4,3 +4,5 @@ assets/scripts/*/test/
 assets/scripts/*/vo/
 assets/scripts/*/log_*.txt
 assets/scripts/*/build.log
+assets/scripts/*/vo_cb/
+assets/scripts/*/voice.log
