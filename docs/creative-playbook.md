@@ -126,3 +126,10 @@ The long-video A/B (Words 55 s, Santa 46 s) still posts, as a final check.
   - Every script needs a deliberate rise and fall: a quiet, low setup line before a big loud twist; whisper-low for creepy beats; shouting energy at the payoff.
   - Never the same level three lines in a row.
 - Applies from the next video built.
+
+## Owen, 21 Dec: standing orders
+- Keep improving every part over time: scripts, hooks, voice, visuals, titles, captions, thumbnails, posting times, series and cross-posting. Change whatever the numbers say needs changing; the big changes listed above still need his OK.
+- Privacy: don't look up or use Owen's personal information (contacts, phone numbers, emails, other accounts). If something personal is needed, ask him. Personal details that show up in tool output by accident are ignored and never written down.
+- Reports:
+  - every morning, 2 lines (numbers against target, plus today's change);
+  - every Sunday, a full "where we're at" report (all 3 channels: views, subs and followers, best and worst video, progress to 500 / 1,000 subs and the YPP bars, what changed, next week's plan), saved in docs/reports/ and sent to Owen.
