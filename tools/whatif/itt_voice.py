@@ -18,11 +18,18 @@ pads = json.load(open(f'{WD}/pads.json')) if os.path.exists(f'{WD}/pads.json') e
 vc = json.load(open(f'{WD}/voice.json')) if os.path.exists(f'{WD}/voice.json') else {}
 VOICE = vc.get('voice', VOICE); LANG = vc.get('lang', LANG); SEMI = vc.get('semitones', 0); MULT = vc.get('speed_mult', 1.0)
 k = Kokoro(f'{TTS}/kokoro.onnx', f'{TTS}/voices.bin')
+CB = vc.get('engine') == 'chatterbox'   # 21 Dec: voice B. Narrator lines come from vo_cb/ (made by cbx_voice.py); cast lines stay Kokoro.
+if CB:
+    subprocess.run(['/home/claude/cbx/venv/bin/python', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cbx_voice.py'), WD], check=True)
 os.makedirs(f'{WD}/vo', exist_ok=True); durs = {}; plan = []
 for key, text in lines.items():
     sp = speeds[key] * MULT if key in speeds else vc.get('speed', 1.03)
     cv = cast.get(key, {}); v_, l_, semi = cv.get('voice', VOICE), cv.get('lang', LANG), cv.get('semitones', SEMI); sp = cv.get('speed', sp)
-    a, sr = k.create(tts.get(key, text).replace('…', '...'), voice=v_, speed=sp, lang=l_)
+    if CB and key not in cast:
+        a, sr = sf.read(f'{WD}/vo_cb/{key}.wav', dtype='float32'); semi = 0
+        if a.ndim > 1: a = a.mean(axis=1)
+    else:
+        a, sr = k.create(tts.get(key, text).replace('…', '...'), voice=v_, speed=sp, lang=l_)
     if semi:
         sf.write('/tmp/_v.wav', a, sr)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_v.wav', '-af', f'rubberband=pitch={2 ** (semi / 12):.5f}:pitchq=quality', '/tmp/_v2.wav'], check=True)

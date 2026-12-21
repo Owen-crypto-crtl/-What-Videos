@@ -103,6 +103,7 @@ Records to beat: **2,935 views in a day** (13 Dec), **6 subs in a day** (10 Dec)
 | 15 Dec | 923 | 2 | 118 | 12 | — | — |
 | 16 Dec | 240 | 1 | 63 | 4 | — | — |
 | 17 Dec | 1,209 | 2 | 78 | 11 | — | — |
+| 18 Dec | 1,017 | 1 | 84 | 10 | — | — |
 | 21 Dec → | | | | | 3,000 / 8 | |
 
 Ladder: the target goes up about 20% each week we hit it. Week of 21 Dec: 3,000 views and 8 subs a day. Week of 28 Dec: 3,600 and 10. Then 4,300 and 12. A miss means writing down why, and the next video changes one thing.
@@ -146,3 +147,13 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 ## 21 Dec: usage savers on
 - Caveman mode is on for chat replies. Docs and commits stay in plain English.
 - Context Mode plugin 2.2.23 is installed (user scope) and `doctor` passes. Node 24.24.0 is in /opt/node24, symlinked at /root/.local/bin/node, which comes before node22 on PATH. The environment setup script now does both. Its hooks load at the next session start or worker restart.
+
+## 21 Dec daily run
+- Errors: none new.
+- YouTube data runs to 18 Dec: 1,017 views, 1 sub. All-time: 16,091 views, 28 subs gained, 8 lost (net ~20), 64 h watched.
+- Queues:
+  - YouTube is booked to 28 Dec.
+  - TikTok and Instagram are now booked to 27 Dec, re-using existing videos: Santa v2 on 25 Dec, Grandma vs Santa on Boxing Day, Grandma Gym on 27 Dec.
+- Pipeline: voice B is wired in. Set `"engine": "chatterbox"` in voice.json and add emo.json {key: calm|normal|hyped|shock}. tools/whatif/cbx_voice.py runs in the cbx venv; cast lines stay on Kokoro.
+- Lesson: parallel Buffer calls die when the worker restarts. Make posts one at a time.
+- Today's test: a new opening frame on the next build (Grandma mid-action in frame 1, plus a hook text question).
