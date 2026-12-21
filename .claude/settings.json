@@ -1,10 +1,33 @@
 {
   "extraKnownMarketplaces": {
     "context-mode": {
-      "source": { "source": "github", "repo": "mksglu/context-mode" }
+      "source": {
+        "source": "github",
+        "repo": "mksglu/context-mode"
+      }
     }
   },
   "enabledPlugins": {
     "context-mode@context-mode": true
+  },
+  "permissions": {
+    "allow": [
+      "mcp__Buffer",
+      "mcp__Composio",
+      "mcp__plugin_context-mode_context-mode",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git status:*)",
+      "Bash(git pull:*)",
+      "Bash(python3:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(./itt_build.sh:*)",
+      "Bash(./stills.sh:*)",
+      "Bash(sleep:*)",
+      "Bash(tail:*)",
+      "Bash(cat:*)",
+      "Bash(ls:*)"
+    ]
   }
 }
