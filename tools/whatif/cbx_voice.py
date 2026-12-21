@@ -8,7 +8,7 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
 import torch, torchaudio
 from chatterbox.tts import ChatterboxTTS
 WD = sys.argv[1]
-REF = os.environ.get('CBX_REF', '/home/claude/cbx/ref.wav')
+REF = os.environ.get('CBX_REF') or next((p for p in ('/home/claude/cbx/ref.wav', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/voices/narrator_ref.wav')) if os.path.exists(p)))
 LEVELS = {'calm': 0.35, 'normal': 0.6, 'hyped': 0.9, 'shock': 1.1}
 lines = json.load(open(f'{WD}/lines.json'))
 tts = json.load(open(f'{WD}/tts.json')) if os.path.exists(f'{WD}/tts.json') else {}
