@@ -56,6 +56,16 @@ The objective is money: YPP and Creator Rewards.
 - **TikTok Creator Rewards:** 10k followers and 60 s+ videos; the account holder must be 18+, so a parent is needed.
 - **Every month,** look for the next big opportunity (a new series, trend, format or platform feature) and pitch it to Owen in the Sunday update.
 
+## When "In This Town" fades (Owen, 21 Dec)
+- **Watch for the fade.** Every week, check the trend: new In This Town uploads and their views on YouTube, TikTok and Instagram; what's excelling in our niche (animated weird or what-if stories); and what similar channels do. Signs it's fading:
+  - our views keep dropping for 2+ weeks with no change on our side;
+  - big channels stop posting the format;
+  - the trend's own top videos get far fewer views than before.
+- **Our brand is "What?!": random, weird, funny stories.** In This Town is the current wrapper, not the brand. Characters (Grandma, the red-hoodie kid, Mia) and the look carry over to any format.
+- **Don't drift far from the beaten track.** The next format should be a close neighbour of what's working now, e.g. "What if…", "POV: you…", "Rich vs poor…", "Every time you X…" weird-rule stories, the Grandma series, whatever trend is rising in short animated stories. Test it inside the normal posting (1 in 5 videos) before switching.
+- **Tell Owen before changing content type.** Pitch it in the Sunday update with the numbers: what's rising, how our test did, and the plan. Posting a few test videos in a nearby format is fine; switching the channel's main content needs his OK.
+- **No stupid moves:** don't chase a trend that doesn't fit What?!, don't do misleading clickbait, and don't copy anyone's video.
+
 ## Who decides
 - Claude runs all 3 channels day to day (scripts, videos, titles, captions, times, tests, replies) without asking.
 - **Ask Owen first** before changing a channel as a whole: name, bio, profile picture, banner, or a switch to a different type of content.
