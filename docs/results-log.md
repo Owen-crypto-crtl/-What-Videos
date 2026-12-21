@@ -126,3 +126,19 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
   - 24 Dec: 3 A.M. Reflections
 - TikTok goes out at 01:30 SAST. 24 Dec: 3 A.M. Reflections (6b28bd7b544619e16062f9db). First TikTok sent 21 Dec 01:31: tiktok.com/@whatstories4u/video/7721532526661045510
 - Daily loop: keep YouTube, TikTok and Instagram each 3+ days ahead. Every new YouTube Short also goes to TikTok and Instagram.
+
+## 21 Dec: Owen steps away. Claude runs all 3 channels (orders now in docs/creative-playbook.md)
+- Playbook rewritten into one current rule set. The old notes moved to docs/playbook-history.md ("No Part 2s" and "60–90 s" removed).
+- **Posting-time lock removed.** Why: 12–14 Dec were best because they had 2 posts a day each, not because of the hour. Times get tested over 2+ weeks before any lock.
+- YouTube queue re-spaced to 24 h 30 min gaps (SAST):
+  | Date | Time | Video |
+  |---|---|---|
+  | 21 Dec | 22:00 | Santa |
+  | 22 Dec | 22:30 | Huss 3 |
+  | 23 Dec | 23:00 | Friends |
+  | 24 Dec | 23:30 | Naughty |
+  | 26 Dec | 00:00 | Compilation |
+  | 27 Dec | 00:30 | Grandma vs Santa |
+  | 28 Dec | 01:00 | Height |
+  - These still land on the right US days: the compilation goes out on Christmas Day afternoon in the US, and Grandma vs Santa on Boxing Day.
+- Error check: the only failed post is Santa v1 (19 Dec, "daily limit"). It was replaced by Santa v2, due tonight, so there's nothing to repost.
