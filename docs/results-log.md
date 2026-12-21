@@ -157,3 +157,7 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Pipeline: voice B is wired in. Set `"engine": "chatterbox"` in voice.json and add emo.json {key: calm|normal|hyped|shock}. tools/whatif/cbx_voice.py runs in the cbx venv; cast lines stay on Kokoro.
 - Lesson: parallel Buffer calls die when the worker restarts. Make posts one at a time.
 - Today's test: a new opening frame on the next build (Grandma mid-action in frame 1, plus a hook text question).
+- Built "Grandma's New Year's Resolution Came True" (23.8 s). It's the first video on voice B with per-line emotion. Today's test is the new opening frame: Grandma rocketing through fireworks, with the hook text "GRANDMA'S RESOLUTION CAME TRUE".
+  - Booked: YouTube 29 Dec 01:30 (6b28e46982eed0c95ffbf6b5), TikTok 28 Dec 01:30, Instagram 28 Dec 19:00.
+  - Judge on stayed % vs the older openings.
+- Queues now: YouTube to 29 Dec, TikTok and Instagram to 28 Dec.
