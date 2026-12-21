@@ -3,7 +3,7 @@
 Every skill installed in this repo (`.claude/skills/`), sorted by what it's for.
 To use one, type `/name` (for example `/yt-title`) or just ask for the job in plain words.
 
-✅ = useful for the What?! channel · 💤 = probably not needed (possible to delete)
+✅ = active, useful for the What?! channel · 💤 = parked in `parked-skills/` (off, not deleted)
 
 ## Writing style and usage
 
@@ -72,8 +72,9 @@ Channel notes these skills read live in `.claude/youtube/` (channel, voice, rete
 
 ## Business and marketing (mostly for selling software or products)
 
-These are good skills, but they're built for companies selling an app or service.
-None of them are needed to run a Shorts channel. Keep them if you plan to sell something later.
+Good skills, but built for companies selling an app or service. Parked on 21 Dec 2026:
+they sit in `parked-skills/` and don't load. To turn one back on, ask Claude to
+"unpark emails" (moves it back into `.claude/skills/`).
 
 | Skill | What it does | |
 |---|---|---|
@@ -130,7 +131,7 @@ These come with Claude and can't be deleted from here:
 
 ## Count
 
-- ✅ Keep: 31
-- 💤 Could delete: 43 (41 business skills, copywriting, and the grill-me duplicate)
+- ✅ Active: 31 (all 12 YouTube skills included)
+- 💤 Parked: 43 (41 business skills, copywriting, and the grill-me duplicate)
 
-Nothing has been deleted. Say which 💤 ones to remove and Claude will delete them.
+Nothing deleted. Parked skills are in `parked-skills/`.
