@@ -161,3 +161,8 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
   - Booked: YouTube 29 Dec 01:30 (6b28e46982eed0c95ffbf6b5), TikTok 28 Dec 01:30, Instagram 28 Dec 19:00.
   - Judge on stayed % vs the older openings.
 - Queues now: YouTube to 29 Dec, TikTok and Instagram to 28 Dec.
+
+### 21 Dec — usage fix
+- Old daily run fired into the huge main chat (whole history re-sent each turn = "messages" usage). Disabled trig_01PK2UgV7xwUj84hq5oCVBie.
+- New daily run trig_01NMgaHvrCrGVe3ZbuSzvmAs starts a fresh small session each day (08:17 SAST). Env setup script installs the pipeline.
+- It needs the Buffer and Composio connectors added by Owen (the tool can't attach them).
