@@ -126,7 +126,7 @@ def NY_03(dur):   # "And Grandma? She wished to be… unstoppable." — slow pus
     night_street(seed=11)
     G = gran((4.0, -1.5, 0.1), rot_z=0, face="smug")
     UPD.append(lambda t: pose(G, arm_l=-20 - 4 * math.sin(t * 2), arm_r=-20 + 4 * math.sin(t * 2)))
-    c = cam_rig(30); cam_path(c, (4.3, -11.0, 4.0), (4.1, -7.5, 4.2), (4.0, -1.5, 4.2), (4.0, -1.5, 4.5), dur, shake=0.005)
+    c = cam_rig(30); cam_path(c, (4.3, -11.0, 3.2), (4.1, -7.5, 3.3), (4.0, -1.5, 2.6), (4.0, -1.5, 2.8), dur, shake=0.005)
 
 @shot
 def NY_04(dur):   # "Three. Two. One." — midnight: fireworks explode, Grandma's aura switches on
