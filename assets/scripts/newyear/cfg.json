@@ -1,0 +1,10 @@
+{
+"banner": "GRANDMA'S RESOLUTION CAME TRUE",
+"banner_secs": 2.5,
+"src_fps": 24,
+"music": "bouncy",
+"bpm": 128,
+"music_level": 0.32,
+"labels": {"NY_04": "3… 2… 1…", "NY_06": "WHAT'S YOUR RESOLUTION?"},
+"sfx": {"NY_00": "boom@0.3", "NY_04": "boom@1.2", "NY_05": "slide", "NY_06": "end:ching"}
+}
