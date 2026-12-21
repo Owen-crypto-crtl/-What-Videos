@@ -133,3 +133,9 @@ The long-video A/B (Words 55 s, Santa 46 s) still posts, as a final check.
 - Reports:
   - every morning, 2 lines (numbers against target, plus today's change);
   - every Sunday, a full "where we're at" report (all 3 channels: views, subs and followers, best and worst video, progress to 500 / 1,000 subs and the YPP bars, what changed, next week's plan), saved in docs/reports/ and sent to Owen.
+- **Don't break what works (Owen, 21 Dec).** Once something is clearly a sweet spot (it beat the alternatives in 2+ tests, or is the channel's best on the scoreboard), mark it LOCKED in the list below and stop testing it. Only test the things that aren't locked. Unlock something only if it clearly stops working for a week.
+
+### LOCKED (proven, don't change)
+- Posting to the US audience: YouTube at 22:00–23:30 SAST (proven: the midnight posts gave our 3 best days). Lock the TikTok and Instagram times once their data is in.
+- Narrator voice B (Chatterbox), picked by Owen.
+- No swearing.
