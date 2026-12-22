@@ -66,6 +66,12 @@ The objective is money: YPP and Creator Rewards.
 - **Tell Owen before changing content type.** Pitch it in the Sunday update with the numbers: what's rising, how our test did, and the plan. Posting a few test videos in a nearby format is fine; switching the channel's main content needs his OK.
 - **No stupid moves:** don't chase a trend that doesn't fit What?!, don't do misleading clickbait, and don't copy anyone's video.
 
+## Local SA videos (Owen, 22 Dec)
+- Some videos should be local South African (SA): places, slang and situations everyone here knows, like the mall parking, the minibus taxi, load shedding, the braai, the queue at Home Affairs. Proof: @acoctagon taxi F1 (539k views) and @oomsnor mall parking (59k views).
+- Mix them in with the global videos, roughly 1 in 3, not on a fixed schedule. Vary the style (setting, slang level, Grandma or not), then compare stayed %, views and shares in the results log until a formula shows up. Then lock it.
+- Voice B speaks English with light SA slang. Zulu, Afrikaans and Xhosa versions wait for real recorded voices (no good free voice for those languages).
+- No stereotypes that mock a group. Keep it warm: we laugh with SA, not at anyone.
+
 ## Who decides
 - Claude runs all 3 channels day to day (scripts, videos, titles, captions, times, tests, replies) without asking.
 - **Ask Owen first** before changing a channel as a whole: name, bio, profile picture, banner, or a switch to a different type of content.
