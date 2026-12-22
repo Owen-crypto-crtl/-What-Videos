@@ -171,3 +171,5 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - @acoctagon "What if a Taxi entered a Formula 1 championship": 539k views, 168k likes, 31k shares, 59 s, SA animated, #southafrica #festive.
 - Lesson: local SA hooks (minibus taxi culture) plus the "What if X entered Y" format go viral. Shares are 6% of views (very high).
 - Test idea (own story, not a copy): "Grandma drives a taxi" Huss episode or "In this town, taxis never stop". Short, Grandma in the first second, SA flavour.
+- @oomsnor "Kry parkering by die mall" (Afrikaans, 29 s): 58.9k views, 2.2k shares. Second proof: everyday SA situations go viral.
+- Owen wants Zulu / Afrikaans / Xhosa videos (each its own idea, compare later). Blocker: no free TTS voice for zu/xh/af (MMS models not public, Chatterbox has none). Plan: Owen or a friend who agrees records the lines; until then, English voice B with SA settings and slang (mall parking, taxi, load shedding, braai).
