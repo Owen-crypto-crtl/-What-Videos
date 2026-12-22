@@ -183,3 +183,9 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
   - Afrikaans: Ouma braais everything, InThisTown_OumaBraai_Afrikaans.mp4
 - Risk: the Zulu and Xhosa wording is AI-written. Watch the comments for corrections and fix the wording in the next ones.
 - Plan: post across all 3 apps. Compare stayed %, views, shares and comments per language against English. Mix about 1 in 3 local videos until a formula shows.
+
+### 22 Dec: dance-format note (from Owen)
+- @studgang.tv "In this town, everyone dances to WASSUP" (AI, 17 s): 808k views, 112k likes, 16.7k shares, 2k comments. The account has 78.6k followers. The dance song looks like their own sound.
+- The format: the AI voice states the rule, then the dance song cuts the voice off and the whole town dances. It's short (17 s), so it gets lots of rewatches.
+- Our version, with no one else's audio: an original "Huss Huss Huss" dance drop (music.py) with the whole town dancing in sync, Grandma leading. If people reuse our sound, that's free growth.
+- Searching TikTok for more examples needs a paid tool (GetAnyAPI, about $0.0006 per search), so waiting for Owen's OK.
