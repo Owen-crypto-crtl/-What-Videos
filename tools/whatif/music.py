@@ -108,7 +108,35 @@ def bouncy(dur, bpm=118):
         add(mus, pluck_bass(root), t0); add(mus, pluck_bass(root + 7), t0 + 3 * e8); add(mus, pluck_bass(root), t0 + 4 * e8); add(mus, pluck_bass(root + 12 if bar % 2 else root + 7), t0 + 6 * e8)
     x = np.tanh((mus + drums) * 1.3); return (x / max(1e-6, np.abs(x).max()) * 0.9)[:int(dur * SR)].astype(np.float32)
 
-TRACKS = dict(phonk=phonk, bouncy=bouncy)
+# 22 Dec: our own amapiano-style groove for the local SA videos (log drum bass, soft keys, shakers). All synthesized.
+def log_drum(m, d=0.45):
+    n = int(d * SR); t = np.arange(n) / SR; f = mtof(m) * (1 + 0.6 * np.exp(-t * 40))     # quick pitch drop = the "log" knock
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.25 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    return np.tanh(x * 2.2) * env(n, 0.002, d * 0.55) * 0.5
+def keys(ms, d=0.9):
+    n = int(d * SR); t = np.arange(n) / SR; x = np.zeros(n)
+    for m in ms: f = mtof(m); x += np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t) * np.exp(-t * 6)
+    return x / len(ms) * env(n, 0.01, d * 0.6) * 0.3
+def amapiano(dur, bpm=112):
+    N = int((dur + 1) * SR); mus = np.zeros(N); drums = np.zeros(N)
+    st = 60 / bpm / 4
+    prog = [(45, [57, 60, 64, 67]), (50, [57, 62, 65, 69]), (43, [55, 59, 62, 65]), (48, [55, 59, 64, 67])]   # Am7 Dm7 G7 Cmaj7
+    logA = [0, -1, -1, 0, -1, -1, 7, -1, -1, -1, 0, -1, 12, -1, 10, -1]
+    logB = [0, -1, -1, 0, -1, -1, 3, -1, 5, -1, -1, 7, -1, -1, 12, -1]
+    bars = int(dur / (16 * st)) + 2
+    for bar in range(bars):
+        root, ch = prog[bar % 4]; t0 = bar * 16 * st; lg = logA if bar % 2 == 0 else logB
+        add(mus, keys(ch, 6 * st), t0 + 2 * st); add(mus, keys(ch, 4 * st) * 0.7, t0 + 10 * st)
+        for s in range(16):
+            tt = t0 + s * st
+            add(drums, shaker() * (1.2 if s % 2 else 0.5), tt)
+            if s % 4 == 0: add(drums, kick(0.0) * 0.5, tt)
+            if s % 4 == 2: add(drums, hat(True) * 0.6, tt)
+            if s in (4, 12): add(drums, snap() * 0.8, tt)
+            if bar > 0 and lg[s] >= 0: add(mus, log_drum(root - 12 + lg[s] + 12), tt)
+    x = np.tanh((mus + drums) * 1.3); return (x / max(1e-6, np.abs(x).max()) * 0.9)[:int(dur * SR)].astype(np.float32)
+
+TRACKS = dict(phonk=phonk, bouncy=bouncy, amapiano=amapiano)
 
 def dark(dur, bpm=72):
     """eerie night track: low drone, slow minor music-box bells, soft low hits — evolves over 8 bars, no tight loop."""

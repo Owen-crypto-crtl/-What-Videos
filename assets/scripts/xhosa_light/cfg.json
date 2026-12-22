@@ -1,0 +1,9 @@
+{
+"banner": "GRANDMA GLOWS IN LOAD SHEDDING",
+"banner_secs": 2.5,
+"src_fps": 24,
+"music": "amapiano",
+"bpm": 108,
+"music_level": 0.3,
+"sfx": {"XL_00": "boom@0.2", "XL_03": "end:ching", "XL_04": "boom@0.8", "XL_05": "end:ching"}
+}

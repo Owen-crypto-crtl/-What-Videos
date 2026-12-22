@@ -19,8 +19,11 @@ vc = json.load(open(f'{WD}/voice.json')) if os.path.exists(f'{WD}/voice.json') e
 VOICE = vc.get('voice', VOICE); LANG = vc.get('lang', LANG); SEMI = vc.get('semitones', 0); MULT = vc.get('speed_mult', 1.0)
 k = Kokoro(f'{TTS}/kokoro.onnx', f'{TTS}/voices.bin')
 CB = vc.get('engine') == 'chatterbox'   # 21 Dec: voice B. Narrator lines come from vo_cb/ (made by cbx_voice.py); cast lines stay Kokoro.
+F5 = vc.get('engine') == 'f5'           # 22 Dec: voice B in Afrikaans / Zulu / Xhosa (f5_voice.py, Sema Afro TTS)
 if CB:
     subprocess.run(['/home/claude/cbx/venv/bin/python', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cbx_voice.py'), WD], check=True)
+if F5:
+    subprocess.run(['/home/claude/f5/venv/bin/python', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'f5_voice.py'), WD], check=True); CB = True
 os.makedirs(f'{WD}/vo', exist_ok=True); durs = {}; plan = []
 for key, text in lines.items():
     sp = speeds[key] * MULT if key in speeds else vc.get('speed', 1.03)

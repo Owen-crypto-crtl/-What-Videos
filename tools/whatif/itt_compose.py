@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 WD, OUT = sys.argv[1], sys.argv[2]
 plan = json.load(open(f'{WD}/plan.json')); LINES = json.load(open(f'{WD}/lines.json')); cfg = json.load(open(f'{WD}/cfg.json'))
+if os.path.exists(f'{WD}/subs.json'): LINES.update(json.load(open(f'{WD}/subs.json')))   # 22 Dec: English subtitles over non-English voice
 W, H, FPS, SR = 1080, 1920, 30, 44100
 SRC_FPS = cfg.get('src_fps', 24)
 FB = "/usr/share/fonts/opentype/inter/Inter-Black.otf"

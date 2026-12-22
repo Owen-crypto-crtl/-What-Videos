@@ -6,3 +6,7 @@ assets/scripts/*/log_*.txt
 assets/scripts/*/build.log
 assets/scripts/*/vo_cb/
 assets/scripts/*/voice.log
+assets/scripts/*/fr/
+assets/scripts/*/vo/
+assets/scripts/*/build.log
+assets/scripts/*/log_*.txt

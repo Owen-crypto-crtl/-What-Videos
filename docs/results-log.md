@@ -173,3 +173,13 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Test idea (own story, not a copy): "Grandma drives a taxi" Huss episode or "In this town, taxis never stop". Short, Grandma in the first second, SA flavour.
 - @oomsnor "Kry parkering by die mall" (Afrikaans, 29 s): 58.9k views, 2.2k shares. Second proof: everyday SA situations go viral.
 - Owen wants Zulu / Afrikaans / Xhosa videos (each its own idea, compare later). Blocker: no free TTS voice for zu/xh/af (MMS models not public, Chatterbox has none). Plan: Owen or a friend who agrees records the lines; until then, English voice B with SA settings and slang (mall parking, taxi, load shedding, braai).
+
+### 22 Dec: local SA language run (Owen: "make the Afrikaans, Zulu and Xhosa voices")
+- Voice: Sema Afro TTS (travis-moore/sema-tts-afro, Apache-2.0, F5-TTS) clones voice B into isiZulu, isiXhosa and Afrikaans. Script: tools/whatif/f5_voice.py. Install: copy the cbx venv to /home/claude/f5/venv, then `pip install f5-tts==1.1.22`. Set voice.json {"engine":"f5"}. Ref transcript: assets/voices/narrator_ref.txt. Speed is about 3 min per line on CPU.
+- English subtitles come from subs.json. Music: our own amapiano-style groove (music.amapiano).
+- Three different ideas:
+  - Zulu: Gogo's taxi, videos/InThisTown_GogoTaxi_Zulu.mp4
+  - Xhosa: Makhulu glows in load shedding, InThisTown_LoadShedding_Xhosa.mp4
+  - Afrikaans: Ouma braais everything, InThisTown_OumaBraai_Afrikaans.mp4
+- Risk: the Zulu and Xhosa wording is AI-written. Watch the comments for corrections and fix the wording in the next ones.
+- Plan: post across all 3 apps. Compare stayed %, views, shares and comments per language against English. Mix about 1 in 3 local videos until a formula shows.
