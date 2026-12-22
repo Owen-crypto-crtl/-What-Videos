@@ -189,3 +189,18 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - The format: the AI voice states the rule, then the dance song cuts the voice off and the whole town dances. It's short (17 s), so it gets lots of rewatches.
 - Our version, with no one else's audio: an original "Huss Huss Huss" dance drop (music.py) with the whole town dancing in sync, Grandma leading. If people reuse our sound, that's free growth.
 - Searching TikTok for more examples needs a paid tool (GetAnyAPI, about $0.0006 per search), so waiting for Owen's OK.
+- TikTok search (6 searches through GetAnyAPI, about $0.004, Owen approved). Top "In this town" and dance hits from the past 30 days:
+  - vortexoxy "In this town you have to dance to save your butt": 758k views, 152k likes, 46k shares, 98 s.
+  - gxku05 "if it doesn't like your dance, it eats you": 711k views, 8 s.
+  - sanjistories5 "In this town everyone listens to Ariana Grande": 324k views, 18.5k shares.
+  - studgang "everyone dances to WASSUP": 808k views, 17 s.
+  - Roblox-style "In this town" stories of 100–130 s also reach 0.4–1.1M views.
+  - SA: #amapianodancechallenge2026 is active.
+- Lessons:
+  - Dance plus STAKES ("dance or else") gets the most shares.
+  - "Everyone listens to <famous artist>" rides fandoms, but uses their songs, so we skip it (copyright and reused-content risk).
+  - Very short loops (8–17 s) and long stories (100 s) both work.
+- Next videos, all with our own audio:
+  1. "In this town, if you stop dancing, Grandma catches you." The rule is spoken, our own Huss drop cuts it off, and the whole town dances while Grandma hunts anyone who stops. 15–20 s.
+  2. An 8–10 s ultra-short loop: "In this town, everyone dances when Grandma sneezes."
+  3. Local SA: "In this town, the log drum controls your legs" (amapiano).
