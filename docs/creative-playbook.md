@@ -96,4 +96,4 @@ Something gets locked once it has clearly won (beat the alternatives in 2+ tests
 - Grandma as the recurring star.
 
 ## NEVER
-Spend money, buy followers or views, use follow-for-follow, fake our location, use other creators' audio or clips, swear (in videos or text), use Owen's personal information, or make Made-for-Kids posts.
+Spend money, buy followers or views, use follow-for-follow, fake our location, use other creators' clips, bake other people's songs into our files (22 Dec, Owen: trending dance songs ARE allowed, but only added through each app's own licensed sound library: Instagram via Buffer audio, TikTok in-app; YouTube gets our own drop because a baked-in song gets Content ID claimed and pays the song owner, not us), swear (in videos or text), use Owen's personal information, or make Made-for-Kids posts.
