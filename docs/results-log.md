@@ -204,3 +204,9 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
   1. "In this town, if you stop dancing, Grandma catches you." The rule is spoken, our own Huss drop cuts it off, and the whole town dances while Grandma hunts anyone who stops. 15–20 s.
   2. An 8–10 s ultra-short loop: "In this town, everyone dances when Grandma sneezes."
   3. Local SA: "In this town, the log drum controls your legs" (amapiano).
+
+### 23 Dec: series note (from Owen)
+- @maria.blockalupe "Part 4 | We on the run foo…" (Roblox-style animated "in my hood" story): 8.3M views, 1.3M likes, 85k shares, 13k comments, 120 s. The account has 531k followers.
+- Lesson: ONE recurring main character in an ongoing story with numbered parts and a cliffhanger at the end of every part. Viewers follow the account to see the next part, so a series grows followers better than one-off videos.
+- For us: Grandma (Huss Huss Huss) becomes an ongoing story, "Grandma on the run Part 1, 2, 3…". Each part is 60–120 s with a cliffhanger and "Part N" on frame 1. Test it alongside the short videos.
+- Also 23 Dec: the container restarted and killed the voice and render jobs. Restarted with /home/claude/f5/chain.sh (voices, then the 3 builds, then a commit). It resumes where it left off.
