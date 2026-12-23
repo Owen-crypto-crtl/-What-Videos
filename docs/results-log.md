@@ -210,3 +210,10 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Lesson: ONE recurring main character in an ongoing story with numbered parts and a cliffhanger at the end of every part. Viewers follow the account to see the next part, so a series grows followers better than one-off videos.
 - For us: Grandma (Huss Huss Huss) becomes an ongoing story, "Grandma on the run Part 1, 2, 3…". Each part is 60–120 s with a cliffhanger and "Part N" on frame 1. Test it alongside the short videos.
 - Also 23 Dec: the container restarted and killed the voice and render jobs. Restarted with /home/claude/f5/chain.sh (voices, then the 3 builds, then a commit). It resumes where it left off.
+
+### 23 Dec: "Everyone has to dance" (from Owen)
+- @talesbyyoshi "In this town, everyone has to dance!": 14.3M views, 2.2M likes, 1.1M shares (7.7% of views!), 70 s. This is the strongest proof yet for our exact format plus dance.
+- Built our own version FIRST, ahead of the language videos: tools/whatif/dn_shots.py and assets/scripts/dance.
+  - The town is frozen, the narrator gets cut off by a beat DROP at 2.0 s (new cfg "drop_at" in itt_compose), then the whole town dances.
+  - Stakes: stop dancing and Grandma finds you. Kevin's shoe ending. Loop.
+  - YouTube gets our own Huss phonk. IG/TT get a licensed trending song once Owen connects it.

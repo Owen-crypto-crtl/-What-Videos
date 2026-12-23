@@ -1,0 +1,11 @@
+{
+"banner": "EVERYONE HAS TO DANCE",
+"banner_secs": 1.9,
+"src_fps": 24,
+"music": "phonk",
+"bpm": 128,
+"music_level": 0.6,
+"drop_at": 2.0,
+"labels": {"DN_06": "WOULD YOU SURVIVE?"},
+"sfx": {"DN_03": "boom@0.1", "DN_05": "trombone", "DN_06": "end:ching"}
+}

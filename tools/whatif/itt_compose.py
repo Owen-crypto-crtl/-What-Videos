@@ -217,6 +217,12 @@ if cfg.get('music'):          # 13 Dec: Owen wants a clearly audible beat (origi
     vr = np.sqrt((voice[np.abs(voice) > 0.02] ** 2).mean()) if (np.abs(voice) > 0.02).any() else 0.1
     br = np.sqrt((bed ** 2).mean()) + 1e-9
     duck2 = 1 - 0.45 * np.clip(venv * 14, 0, 1)                  # dip under the narrator, full level in gaps
+    if cfg.get('drop_at') is not None:                            # 23 Dec: beat DROP — near-silent bed, then it slams in and cuts the narrator off
+        da = int((TL[0]['start'] + cfg['drop_at']) * SR); gate = np.ones(N, np.float32); gate[:da] = 0.0
+        bed = bed * gate; duck2 = np.where(np.arange(N) >= da, np.maximum(duck2, 0.85), duck2)
+        voice[da:da + int(0.04 * SR)] *= np.linspace(1, 0, len(voice[da:da + int(0.04 * SR)]))
+        cut = TL[0]; end = int((cut['vo_at'] + cut['vo_dur']) * SR); voice[da + int(0.04 * SR):min(end, N)] = 0
+        add(sfx, FX['boom'](), da / SR, 1.4)
     mix = voice + bed / br * vr * cfg.get('music_level', 0.32) * duck2 + sfx * 0.6
 else:
     mix = voice + pad * cfg.get('pad_gain', 0.07) * duck + sfx * 0.6
