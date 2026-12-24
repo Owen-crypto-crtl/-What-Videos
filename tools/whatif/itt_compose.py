@@ -210,9 +210,15 @@ while k * seg < TOTAL:
     add(pad, (x * shape).astype(np.float32), k * seg - 1.0); k += 1
 pad = np.convolve(pad, np.ones(40) / 40, 'same').astype(np.float32); pad /= max(1e-6, np.abs(pad).max())
 venv = np.convolve(np.abs(voice), np.ones(2205) / 2205, 'same'); duck = 1 - 0.6 * np.clip(venv * 14, 0, 1)
-if cfg.get('music'):          # 13 Dec: Owen wants a clearly audible beat (original, synthesized: tools/whatif/music.py)
+if cfg.get('music') or cfg.get('music_file'):          # 13 Dec: Owen wants a clearly audible beat (original, synthesized: tools/whatif/music.py)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import music
-    trk = music.TRACKS[cfg['music']](TOTAL + 0.5, cfg.get('bpm')) if cfg.get('bpm') else music.TRACKS[cfg['music']](TOTAL + 0.5)
+    if cfg.get('music_file'):      # 24 Dec: licensed track from assets/music (credit needed, see CREDITS.md); it starts at the drop if there is one
+        mf = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/music', cfg['music_file'])
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(cfg.get('music_ss', 0)), '-i', mf, '-t', str(TOTAL + 5), '-af', f"atempo={cfg.get('music_tempo', 1.0)}", '-ac', '1', '-ar', str(SR), '/tmp/itt_bed.wav'], check=True)
+        trk = sf.read('/tmp/itt_bed.wav', dtype='float32')[0]
+        if cfg.get('drop_at') is not None: trk = np.concatenate([np.zeros(int(cfg['drop_at'] * SR), np.float32), trk])
+    else:
+        trk = music.TRACKS[cfg['music']](TOTAL + 0.5, cfg.get('bpm')) if cfg.get('bpm') else music.TRACKS[cfg['music']](TOTAL + 0.5)
     bed = np.zeros(N, np.float32); bed[:min(N, len(trk))] = trk[:N]
     vr = np.sqrt((voice[np.abs(voice) > 0.02] ** 2).mean()) if (np.abs(voice) > 0.02).any() else 0.1
     br = np.sqrt((bed ** 2).mean()) + 1e-9

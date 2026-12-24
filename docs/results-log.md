@@ -229,3 +229,4 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Test of the day: frozen town, then a beat drop at 2.0 s. Judge on stayed %, shares and rewatches.
 - Waiting on a harness-tracked background task kept the machine alive for the whole render; setsid jobs alone died.
 - Next builds, one at a time: Zulu taxi, Xhosa load shedding, Afrikaans braai.
+- 24 Dec: Owen asked for the background music other creators use. Added 4 Kevin MacLeod tracks (CC BY 4.0, credit required) in assets/music. The dance video was re-mixed with Monkeys Spinning Monkeys (videos/InThisTown_EveryoneDances_v2.mp4) and swapped into the 3 booked posts.

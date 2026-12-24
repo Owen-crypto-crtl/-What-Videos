@@ -1,9 +1,15 @@
 {
-"banner": "OUMA BRAAIS EVERYTHING",
-"banner_secs": 2.5,
-"src_fps": 24,
-"music": "amapiano",
-"bpm": 114,
-"music_level": 0.32,
-"sfx": {"AB_00": "boom@0.2", "AB_01": "boom@0.9", "AB_03": "boom@0.3", "AB_05": "end:ching"}
+ "banner": "OUMA BRAAIS EVERYTHING",
+ "banner_secs": 2.5,
+ "src_fps": 24,
+ "music": "amapiano",
+ "bpm": 114,
+ "music_level": 0.32,
+ "sfx": {
+  "AB_00": "boom@0.2",
+  "AB_01": "boom@0.9",
+  "AB_03": "boom@0.3",
+  "AB_05": "end:ching"
+ },
+ "music_file": "MonkeysSpinningMonkeys.mp3"
 }

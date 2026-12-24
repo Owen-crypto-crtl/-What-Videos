@@ -1,9 +1,16 @@
 {
-"banner": "GOGO'S TAXI NEVER STOPS",
-"banner_secs": 2.5,
-"src_fps": 24,
-"music": "amapiano",
-"bpm": 112,
-"music_level": 0.34,
-"sfx": {"ZT_00": "boom@0.2", "ZT_01": "slide", "ZT_02": "boom@0.9", "ZT_04": "slide", "ZT_05": "end:ching"}
+ "banner": "GOGO'S TAXI NEVER STOPS",
+ "banner_secs": 2.5,
+ "src_fps": 24,
+ "music": "amapiano",
+ "bpm": 112,
+ "music_level": 0.34,
+ "sfx": {
+  "ZT_00": "boom@0.2",
+  "ZT_01": "slide",
+  "ZT_02": "boom@0.9",
+  "ZT_04": "slide",
+  "ZT_05": "end:ching"
+ },
+ "music_file": "FluffingaDuck.mp3"
 }
