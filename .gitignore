@@ -10,3 +10,5 @@ assets/scripts/*/fr/
 assets/scripts/*/vo/
 assets/scripts/*/build.log
 assets/scripts/*/log_*.txt
+assets/scripts/*/plog_*.txt
+assets/scripts/*/plan.json

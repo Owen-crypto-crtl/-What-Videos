@@ -72,6 +72,11 @@ The objective is money: YPP and Creator Rewards.
 - Voice B speaks English with light SA slang. Zulu, Afrikaans and Xhosa versions wait for real recorded voices (no good free voice for those languages).
 - No stereotypes that mock a group. Keep it warm: we laugh with SA, not at anyone.
 
+## Rendering without losing work (24 Dec)
+- The cloud machine shuts down when the session goes idle, and that kills background jobs. Stay in the turn until the video is built, committed and pushed. Never end a turn on "it's rendering in the background".
+- Start tools/whatif/itt_build.sh, wait for plan.json, then run tools/whatif/render_par.sh <wd> <shot_module>. It renders the scenes 3 at a time from the end. Everything resumes from the frames already on disk.
+- Build ONE video at a time.
+
 ## Who decides
 - Claude runs all 3 channels day to day (scripts, videos, titles, captions, times, tests, replies) without asking.
 - **Ask Owen first** before changing a channel as a whole: name, bio, profile picture, banner, or a switch to a different type of content.
