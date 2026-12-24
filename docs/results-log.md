@@ -222,3 +222,10 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - YouTube (data to 21 Dec): 15 Dec 923, 16 Dec 240, 17 Dec 1,193, 18 Dec 1,017, 19 Dec 20, 20 Dec 930, 21 Dec 1,173 views (3 subs). Steady at about 1k/day; not viral yet. Record is still 2,935 (13 Dec).
 - TikTok @whatstories4u: 3 followers, 30 likes, 4 videos.
 - The container restarted again and killed the builds. Restarted dance.sh and chain.sh (both resume).
+
+### 24 Dec: "Everyone Has To Dance" built, checked and booked (19.3 s, asset 6b2d0a286d3bd61a11274c64)
+- TikTok 25 Dec 19:00 (6b2d5ffa17c09749fe104505), YouTube 26 Dec 00:00 (6b2d535b7d6a8c0c2280e3be), Instagram 26 Dec 12:00. All SAST.
+- The compilation moved to YouTube 30 Dec 02:00.
+- Test of the day: frozen town, then a beat drop at 2.0 s. Judge on stayed %, shares and rewatches.
+- Waiting on a harness-tracked background task kept the machine alive for the whole render; setsid jobs alone died.
+- Next builds, one at a time: Zulu taxi, Xhosa load shedding, Afrikaans braai.
