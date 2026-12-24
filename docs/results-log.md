@@ -217,3 +217,8 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
   - The town is frozen, the narrator gets cut off by a beat DROP at 2.0 s (new cfg "drop_at" in itt_compose), then the whole town dances.
   - Stakes: stop dancing and Grandma finds you. Kevin's shoe ending. Loop.
   - YouTube gets our own Huss phonk. IG/TT get a licensed trending song once Owen connects it.
+
+### 24 Dec check
+- YouTube (data to 21 Dec): 15 Dec 923, 16 Dec 240, 17 Dec 1,193, 18 Dec 1,017, 19 Dec 20, 20 Dec 930, 21 Dec 1,173 views (3 subs). Steady at about 1k/day; not viral yet. Record is still 2,935 (13 Dec).
+- TikTok @whatstories4u: 3 followers, 30 likes, 4 videos.
+- The container restarted again and killed the builds. Restarted dance.sh and chain.sh (both resume).
