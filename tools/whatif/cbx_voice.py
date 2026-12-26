@@ -5,7 +5,7 @@
 # writes <workdir>/vo_cb/<key>.wav ; itt_voice.py picks them up when voice.json has "engine": "chatterbox".
 import json, os, sys
 os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
-import torch, torchaudio
+import numpy as np, soundfile as sf, torch, voice_fx
 from chatterbox.tts import ChatterboxTTS
 WD = sys.argv[1]
 REF = os.environ.get('CBX_REF') or next((p for p in ('/home/claude/cbx/ref.wav', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/voices/narrator_ref.wav')) if os.path.exists(p)))
@@ -23,6 +23,15 @@ for key, text in lines.items():
         continue
     lv = emo.get(key, 'normal'); ex = LEVELS.get(lv, lv) if isinstance(lv, str) else float(lv)
     cfg = 0.3 if ex >= 0.85 else 0.5
-    wav = m.generate(tts.get(key, text).replace('…', '...'), audio_prompt_path=REF, exaggeration=ex, cfg_weight=cfg)
-    torchaudio.save(out, wav, m.sr)
-    print(key, ex, cfg, flush=True)
+    # 26 Dec: 3 takes with rising energy; keep the liveliest one that isn't rushed or rambling, then widen its tone (voice_fx.py)
+    takes = []
+    for i in range(int(os.environ.get('TAKES', 3))):
+        torch.manual_seed(7 + 13 * i)
+        w = m.generate(tts.get(key, text).replace('…', '...'), audio_prompt_path=REF, exaggeration=ex + 0.12 * i, cfg_weight=cfg)
+        a = w.squeeze().numpy(); on = np.where(np.abs(a) > 0.01)[0]
+        if len(on): a = a[on[0]:on[-1] + int(0.05 * m.sr)]; takes.append((voice_fx.spread(a, m.sr), len(a) / m.sr, a))
+    n = len(tts.get(key, text)); lo, hi = n / 20, n / 11 + 0.45      # natural length for this many letters: longer = stutter/ramble, shorter = swallowed words
+    ok = [t for t in takes if lo <= t[1] <= hi] or [min(takes, key=lambda t: abs(t[1] - (lo + hi) / 2))]
+    best = max(ok, key=lambda t: min(t[0], 14)); a = voice_fx.express(best[2], m.sr, lv if lv in voice_fx.STYLE else 'normal')
+    sf.write(out, a, m.sr)
+    print(key, lv, 'takes', [(round(t[0], 1), round(t[1], 2)) for t in takes], '-> spread', round(voice_fx.spread(a, m.sr), 1), flush=True)

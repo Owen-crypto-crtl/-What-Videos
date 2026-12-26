@@ -24,6 +24,7 @@ if CB:
     subprocess.run(['/home/claude/cbx/venv/bin/python', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cbx_voice.py'), WD], check=True)
 if F5:
     subprocess.run(['/home/claude/f5/venv/bin/python', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'f5_voice.py'), WD], check=True); CB = True
+GAIN = {'calm': 0.85, 'hyped': 1.08, 'shock': 1.15}; EMO = json.load(open(f'{WD}/emo.json')) if os.path.exists(f'{WD}/emo.json') else {}
 os.makedirs(f'{WD}/vo', exist_ok=True); durs = {}; plan = []
 for key, text in lines.items():
     sp = speeds[key] * MULT if key in speeds else vc.get('speed', 1.03)
@@ -38,7 +39,7 @@ for key, text in lines.items():
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_v.wav', '-af', f'rubberband=pitch={2 ** (semi / 12):.5f}:pitchq=quality', '/tmp/_v2.wav'], check=True)
         a, sr = sf.read('/tmp/_v2.wav', dtype='float32')
     i = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, i[0] - 240): i[-1] + 1200]
-    a = (a / max(1e-6, np.abs(a).max()) * 0.82).astype(np.float32)
+    a = (a / max(1e-6, np.abs(a).max()) * min(0.98, 0.82 * GAIN.get(EMO.get(key), 1.0) if CB else 0.82)).astype(np.float32)   # calm lines quieter, shock lines louder
     sf.write(f'{WD}/vo/{key}.wav', a, sr); d = round(len(a) / sr, 2); durs[key] = d
     plan.append(dict(shot=key, line=key, dur=round(d + 0.3 + pads.get(key, 0.0), 2)))
 json.dump(durs, open(f'{WD}/durs.json', 'w'))
