@@ -104,7 +104,14 @@ Records to beat: **2,935 views in a day** (13 Dec), **6 subs in a day** (10 Dec)
 | 16 Dec | 240 | 1 | 63 | 4 | — | — |
 | 17 Dec | 1,209 | 2 | 78 | 11 | — | — |
 | 18 Dec | 1,017 | 1 | 84 | 10 | — | — |
-| 21 Dec → | | | | | 3,000 / 8 | |
+| 19 Dec | 20 | 0 | 29 | 0 | — | no post that day (Buffer limit) |
+| 20 Dec | 925 | 1 | 63 | 10 | — | — |
+| 21 Dec | 1,170 | 3 | 65 | 10 | 3,000 / 8 | no |
+| 22 Dec | 1,149 | 2 | 62 | 9 | 3,000 / 8 | no |
+| 23 Dec | 1,057 | 3 | 152 | 7 | 3,000 / 8 | no |
+| 24 Dec | 1,251 | 0 | 89 | 0 | 3,000 / 8 | no |
+| 25 Dec | 837 | 3 | 100 | 6 | 3,000 / 8 | no (data may still grow) |
+| 26 Dec → | fill in when YouTube Analytics has it (~3 days late) | | | | 3,000 / 8 | |
 
 Ladder: the target goes up about 20% each week we hit it. Week of 21 Dec: 3,000 views and 8 subs a day. Week of 28 Dec: 3,600 and 10. Then 4,300 and 12. A miss means writing down why, and the next video changes one thing.
 Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix is posting every day with no gaps, and more series parts so people come back.
@@ -244,3 +251,14 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Test: Zulu vs Xhosa vs Afrikaans, a different idea each. Compare views, likes and shares once all three have had 3 days on each app.
 - Not checked by native speakers. Whisper matched the Afrikaans lines roughly; "kar ook" runs together.
 - Next build: "Grandma on the run" Part 1, needed for TikTok on 30 Dec and Instagram on 31 Dec.
+
+## 27 Dec (night): Owen's new standing orders
+- Orders saved in docs/creative-playbook.md, Part 1. They replace anything older that conflicts.
+- New files: data/videos.csv (37 posts backfilled), tools/db.py, docs/experiments.md, docs/learnings.md.
+- Scoreboard restarted; 19-25 Dec filled in (it had stopped at 18 Dec).
+- **The daily task had been failing.** Its fresh sessions had no Buffer, no Composio and no push access to this repo.
+- **YouTube time reset** to the 18:00-22:00 window. Queue: Height 28 Dec 01:00, Gogo Taxi 29 Dec 18:00, Compilation 30 Dec 18:30, New Year 31 Dec 19:00, Load Shedding 1 Jan 19:30, Ouma Braai 2 Jan 20:00.
+- **TikTok** is now at 19:00 instead of 01:30, so both sides of EXP-001 go out at the same hour. Queue: Load Shedding 28 Dec, Ouma Braai 29 Dec, Height 30 Dec, New Year 31 Dec, Laugh Tax 1 Jan.
+- **Instagram** at 19:00. Queue: Gogo Taxi 28 Dec, Load Shedding 29 Dec, Ouma Braai 30 Dec, New Year 31 Dec, Height 1 Jan, Laugh Tax 2 Jan.
+- Still unused on TikTok and Instagram: Lie Inch, Snow, GTA 6, Search Bar, 10,000 Words, More Friends, Naughty List (only near Christmas).
+- YouTube Data API quota was used up tonight, so comments and direct uploads were not possible. Analytics still works.
