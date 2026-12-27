@@ -230,3 +230,10 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Waiting on a harness-tracked background task kept the machine alive for the whole render; setsid jobs alone died.
 - Next builds, one at a time: Zulu taxi, Xhosa load shedding, Afrikaans braai.
 - 24 Dec: Owen asked for the background music other creators use. Added 4 Kevin MacLeod tracks (CC BY 4.0, credit required) in assets/music. The dance video was re-mixed with Monkeys Spinning Monkeys (videos/InThisTown_EveryoneDances_v2.mp4) and swapped into the 3 booked posts.
+
+### 27 Dec check
+- CORRECTION to 24 Dec: only Instagram got the dance v2 (new music). The TikTok and YouTube swaps never ran, so those two went out with our own beat.
+- Voice: cbx_voice.py records 3 takes per line and keeps the liveliest of natural length; voice_fx.py widens the tone per emotion. New Year v3 (6b311523f18b2803f4dbaa3e) is in all 3 booked posts.
+- Zulu taxi (6b2fac9a7a06cb8c398161cf): TikTok 27 Dec 19:00, Instagram 28 Dec 12:00, YouTube 31 Dec 02:30 SAST. Zulu wording not yet checked by a native speaker.
+- LENGTH TEST DONE: 15–25 s default, longer only for series parts. Views were about 1,000 at every length. Details in docs/reports/2026-12-27.md.
+- Main problem now: 0 shares on YouTube. Next test: a "send this to..." ending.
