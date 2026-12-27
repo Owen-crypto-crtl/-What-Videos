@@ -237,3 +237,10 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Zulu taxi (6b2fac9a7a06cb8c398161cf): TikTok 27 Dec 19:00, Instagram 28 Dec 12:00, YouTube 31 Dec 02:30 SAST. Zulu wording not yet checked by a native speaker.
 - LENGTH TEST DONE: 15–25 s default, longer only for series parts. Views were about 1,000 at every length. Details in docs/reports/2026-12-27.md.
 - Main problem now: 0 shares on YouTube. Next test: a "send this to..." ending.
+
+## 27 Dec (evening)
+- Xhosa load shedding (20.4 s, Sneaky Snitch) booked: TikTok 28 Dec 19:00, Instagram 29 Dec 19:00, YouTube 1 Jan 03:00.
+- Afrikaans braai (18 s, Monkeys Spinning Monkeys) booked: TikTok 29 Dec 19:00, Instagram 30 Dec 19:00, YouTube 2 Jan 03:30.
+- Test: Zulu vs Xhosa vs Afrikaans, a different idea each. Compare views, likes and shares once all three have had 3 days on each app.
+- Not checked by native speakers. Whisper matched the Afrikaans lines roughly; "kar ook" runs together.
+- Next build: "Grandma on the run" Part 1, needed for TikTok on 30 Dec and Instagram on 31 Dec.
