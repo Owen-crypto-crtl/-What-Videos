@@ -13,3 +13,4 @@ assets/scripts/*/log_*.txt
 assets/scripts/*/plog_*.txt
 assets/scripts/*/plan.json
 assets/scripts/*/durs.json
+assets/scripts/*/vo_new/
