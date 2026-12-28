@@ -1,4 +1,4 @@
-# Grandma on the Run, Part 1 (POV series test, EXP-005). Script only, not built yet.
+# Grandma on the Run, Part 1 (POV series test, EXP-005). Built 28 Dec: tools/whatif/run1_shots.py, videos/GrandmaOnTheRun_Part1.mp4.
 Our own story. Learned from the POV style of @vidana.simulation, but no plot, lines or characters are taken from it.
 **Look:** first person. You are the grandchild: only your hands, knees and phone are seen. Night, blue-purple light. The camera turns like a head, with no hard cuts inside a scene. Grandma keeps her pink top and glasses.
 **Sound:** NO narrator. Characters speak in their own voices. Quiet night sounds, music only from the chase on.

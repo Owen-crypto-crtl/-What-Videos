@@ -276,3 +276,9 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - New: `tools/db.py buffer <file>` fills the TikTok and Instagram numbers in one go.
 - **Daily run moved** to its own chat, "What?! daily run", which was tested and has Buffer, Composio and the repo. The old fresh-session task is turned off, because connectors can't be attached to it from here. First real run: 29 Dec 08:17.
 - **From Owen, 28 Dec:** POV story TikTok (3.3M views). Studied in docs/learnings.md. Planned as EXP-005, "Grandma on the Run", script in assets/scripts/run1/. Build order: first the next English video for EXP-001 (YouTube 3 Jan), then Part 1.
+
+## 28 Dec, afternoon (Owen's new orders)
+- Owen: any content is allowed inside YouTube's guidelines, big videos are fine, ask when unsure. Saved in the playbook, Part 1.
+- Language check done (translate back + speech model). Wording means what it should. Unclear lines re-recorded: Zulu "Akami neze." and "Ufuna ukwehla? Gxuma!", Xhosa "Abamelwane batshaja iifowuni zabo kuye." The v2 videos replaced the old ones in all 5 booked posts. The TikTok Zulu post (27 Dec) keeps the old audio.
+- Uploads now go straight to Buffer, and the setup script no longer needs a public project. Only Owen can switch the project to private (GitHub blocks that setting here).
+- Reel from speedy_devv ("Can Claude run your entire YouTube channel?"): the skill link is only sent to people who comment, so it is not identified or installed. Our 12 yt- skills cover the same jobs.

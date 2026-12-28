@@ -103,6 +103,8 @@ def shoot(scene):
         for n in names:
             def fn(dur, n=n):
                 off = ST[n]; scene(lambda f: UPD.append(lambda t: f(t + off)))
+                for m in bpy.data.materials: m.cycles.emission_sampling = 'NONE'          # glowing windows are only looked at, not used as lamps (much faster)
+                s = bpy.context.scene; s.cycles.use_light_tree = False; s.cycles.max_bounces = 2; s.cycles.diffuse_bounces = 1
             SHOTS[n] = fn
     return deco
 
@@ -201,7 +203,7 @@ def cab(reg):
         for h_ in G['hips']: h_.rotation_euler.x = math.radians(-85 * (1 - k))
         hold = ease((T - s6 - 1.5) / 0.35)
         HANDS.location = (1.7, 1.75 - 1.2 * (1 - hold), 2.95 - 2.5 * (1 - hold)); HANDS.rotation_euler = (0, -WH.rotation_euler.z * 0.8, 0)
-        ph = ease((T - e0 + 0.45) / 0.35); LEFT.location = (0, -2.5 * ph, -2.0 * ph); fing.location = (0, -1.4 * (1 - ph) + 0.06 * math.exp(-10 * abs(T - e0)), 0)
+        ph = ease((T - e0 + 0.45) / 0.35); lp = max(ph, ease((T - s8) / 0.18) * (1 - ease((T - s9 + 0.25) / 0.2))); LEFT.location = (0, -2.5 * lp, -2.0 * lp); fing.location = (0, -1.4 * (1 - ph) + 0.06 * math.exp(-10 * abs(T - e0)), 0)
         U['root'].location.z = 9.0 + 4.5 * (1 - ease((T - s9 + 0.05) / 0.3)); U['root'].rotation_euler.z = math.radians(6 * math.sin(T * 4))
         r_ = T >= s8 - 0.6; B['phone'].hide_render = False
         for ch_ in B['phone'].children: ch_.hide_render = not r_
