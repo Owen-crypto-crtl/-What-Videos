@@ -1,5 +1,5 @@
 # Daily run: the steps for every morning session
-The scheduled task "What?! daily run (fresh session)" follows this file. Change the steps here.
+The scheduled task "What?! daily run" (08:17 SAST) follows this file. It runs in its own small chat, which has Buffer, Composio and push access. Change the steps here.
 
 START
 1. Repo: Owen-crypto-crtl/-What-Videos, branch main. If it is not in the working directory, call mcp__claude-code-remote__add_repo (owner Owen-crypto-crtl, repo -What-Videos, access push), clone it as told, and work inside it. If a push is refused, call add_repo with access push once, then push again.

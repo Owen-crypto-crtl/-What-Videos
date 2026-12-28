@@ -274,3 +274,4 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Test running: EXP-001.
 - Fixed: new sessions with this repo crashed in the setup script, because it copied a file from a path starting with "-". The voice sample is now assets/voices/voice_b_ref.wav, so that step is skipped and our tools read it straight from the repo.
 - New: `tools/db.py buffer <file>` fills the TikTok and Instagram numbers in one go.
+- **Daily run moved** to its own chat, "What?! daily run", which was tested and has Buffer, Composio and the repo. The old fresh-session task is turned off, because connectors can't be attached to it from here. First real run: 29 Dec 08:17.
