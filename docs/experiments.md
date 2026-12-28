@@ -28,6 +28,14 @@ Everything that isn't being tested stays on the **fixed settings**: voice B with
 - **Change:** the closing question gives two sides ("Grandma or Santa?") instead of an open question.
 - **Win:** at least 3 comments per 1,000 views (now about 0.3).
 
+## EXP-005: POV story series (PLANNED, new-format test, max 1 in 5 videos)
+- **Change:** a new format as a package: first person, characters talk instead of a narrator, Mom's texts on screen, and numbered parts with a cliffhanger. First story: "Grandma on the Run" (assets/scripts/run1/script.md).
+- **Compared with:** normal In This Town videos from the same weeks, 3 parts against 3 videos.
+- **Why:** @vidana.simulation, 28 Dec: 3.3M views, 355k likes, 42k saves, 12k shares on a 6:49 POV story. Our own Huss series also has our best stay (54%).
+- **Expect:** stay 55%+ and more subs per 1,000 views, because people want the next part.
+- **Win:** median stay at least 5 points higher, or 2x the subs per 1,000 views.
+- **If it wins:** join the parts into one 60 s+ "FULL STORY" video.
+
 ## Waiting in line
 - YouTube post time: 18:00-22:00 against 00:00-04:00 SAST.
 - Two YouTube Shorts a day against one (needs direct upload quota).

@@ -47,3 +47,12 @@ Filled in every Saturday. First study: Saturday 2 January. From Owen's links in 
 - Ongoing story with numbered parts and a cliffhanger (@maria.blockalupe, 8.3M views).
 - Local SA situations everyone knows (@acoctagon taxi in Formula 1, 539k; @oomsnor mall parking, 59k).
 - The voice states a rule, then music cuts it off and everyone dances (@studgang.tv, 808k).
+
+### Study: @vidana.simulation "My dad escaped from prison" (from Owen, 28 Dec)
+3.3M views, 355,500 likes, 12,100 shares, 42,095 saves, 1,966 comments. 6 min 49 s, marked "FULL STORY" (a "PART 4" tag appears later, so it was posted in parts first and then joined).
+- **First 2 seconds:** the danger walks straight at you, a calm voice says something wrong ("Hey, buddy. Pack a bag."), and a text card has already told you why it's dangerous. You know more than the character does.
+- **No narrator.** Three or four voices talk to each other, with a colour per speaker.
+- **First person:** your own hands and phone, and the camera turns like a head. No hard cuts that our cut detector could find.
+- **Who do you believe?** Mom's texts and Dad disagree all the way through, so viewers pick a side.
+- **A new problem every 10-20 s,** and it ends on a cliffhanger ("You took the wrong stick").
+- **To test:** all of this as a package in EXP-005; the text card in frame 1 also works in normal videos.
