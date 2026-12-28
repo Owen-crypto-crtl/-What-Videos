@@ -3,6 +3,7 @@
   db.py due                                rows that need a 24h / 72h / 7d check now, or have a gap
   db.py add post_id=.. app=.. key=value..  new row (book a post -> add its row, with pred_72h and pred_why)
   db.py set <post_id> <24h|72h|7d|info> key=value..   e.g. set 6b28.. 72h views=1020 likes=9 stay=54 watched=62
+  db.py buffer <file.json>                 fill every due TikTok/Instagram number from a saved Buffer list_posts result (includeMetrics)
   db.py score                              fill score_72h and verdict (72h views / that app's 14-day median)
   db.py review [app]                       median score by every feature, with sample sizes
   db.py predict                            guess vs result
@@ -70,6 +71,26 @@ if __name__ == '__main__':
             if c not in COLS: sys.exit(f'unknown field {c}')
             r[c] = (r[c] + ' ' + v).strip() if c == 'data_note' else v
         score(rows); save(rows); print('ok', r['video'], r['app'], r['score_72h'], r['verdict'])
+    elif a[0] == 'buffer':
+        import json, re
+        s = open(a[1]).read(); s = s[s.index('{"edges"'):]
+        for e in json.JSONDecoder().raw_decode(s)[0]['edges']:
+            n = e['node']; r = next((x for x in rows if x['post_id'] == n['id']), None)
+            if not r: print('NO ROW', n['id'], n['channelService'], n['text'][:40]); continue
+            if n.get('sentAt'):
+                r['posted_sast'] = datetime.fromisoformat(n['sentAt'].replace('Z', '+00:00')).astimezone(SAST).strftime('%Y-%m-%d %H:%M')
+            m = {x['type']: x['value'] for x in n.get('metrics') or []}
+            if r['app'] == 'youtube' or not m: continue
+            at = datetime.fromisoformat(n['metricsUpdatedAt'].replace('Z', '+00:00'))
+            age = (at - when(r)).total_seconds() / 3600
+            wt = m.get('averageTimeWatched')
+            v = {'views': m.get('views', 'NA'), 'stay': 'NA', 'watched': round(wt / float(r['length_s']) * 100) if wt else 'NA', 'likes': m.get('reactions', 'NA'),
+                 'comments': m.get('comments', 'NA'), 'shares': m.get('shares', 'NA'), 'saves': m.get('saves', 'NA'), 'subs': 'NA'}
+            for c, h in CP.items():  # Buffer refreshes once a day, so accept a reading from 0.8x the checkpoint age
+                if age >= h * .8 and not r[f'views_{c}']:
+                    for q in MET: r[f'{q}_{c}'] = str(v[q])
+                    r['data_note'] = (r['data_note'] + f' {c} read from Buffer at {age:.0f} h.').strip(); print(r['app'], r['video'], c, f'{age:.0f}h', v)
+        score(rows); save(rows)
     elif a[0] == 'due':
         for r in rows:
             age = (now - when(r)).total_seconds() / 3600

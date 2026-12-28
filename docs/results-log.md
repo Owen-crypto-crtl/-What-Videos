@@ -262,3 +262,15 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - **Instagram** at 19:00. Queue: Gogo Taxi 28 Dec, Load Shedding 29 Dec, Ouma Braai 30 Dec, New Year 31 Dec, Height 1 Jan, Laugh Tax 2 Jan.
 - Still unused on TikTok and Instagram: Lie Inch, Snow, GTA 6, Search Bar, 10,000 Words, More Friends, Naughty List (only near Christmas).
 - YouTube Data API quota was used up tonight, so comments and direct uploads were not possible. Analytics still works.
+
+## 28 Dec daily run (done from the main chat; the fresh session had no Buffer or Composio)
+- Errors: none new. Height Bank Balance went out on YouTube at 01:03.
+- YouTube Analytics still ends at 25 Dec, so the scoreboard has no new day.
+- New checks: Instagram Santa v2 344 views, 3AM Reflections 200, Everyone Dances 386 (24 h), Grandma vs Santa 234 (24 h). TikTok Santa v2 136. All normal; no new hits or flops.
+- TikTok Gogo Taxi showed 0 views, but Buffer had not refreshed it yet. Check tomorrow.
+- Queue: YouTube and Instagram to 2 Jan, TikTok to 1 Jan. No build needed today.
+- Next build: an English video for EXP-001, planned slot YouTube 3 Jan 20:30.
+- YouTube Data API quota still used up (comments, uploads).
+- Test running: EXP-001.
+- Fixed: new sessions with this repo crashed in the setup script, because it copied a file from a path starting with "-". The voice sample is now assets/voices/voice_b_ref.wav, so that step is skipped and our tools read it straight from the repo.
+- New: `tools/db.py buffer <file>` fills the TikTok and Instagram numbers in one go.

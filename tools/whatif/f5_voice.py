@@ -6,7 +6,7 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
 from huggingface_hub import hf_hub_download
 WD = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
-REF = os.environ.get('CBX_REF') or next(p for p in ('/home/claude/cbx/ref.wav', os.path.join(HERE, '../../assets/voices/narrator_ref.wav')) if os.path.exists(p))
+REF = os.environ.get('CBX_REF') or next(p for p in ('/home/claude/cbx/ref.wav', os.path.join(HERE, '../../assets/voices/voice_b_ref.wav')) if os.path.exists(p))
 REF_TXT = os.path.join(HERE, '../../assets/voices/narrator_ref.txt')   # transcript of REF; made once by whisper if missing
 SPEED = {'calm': 0.85, 'normal': 0.9, 'hyped': 1.0, 'shock': 0.95}
 lines = json.load(open(f'{WD}/lines.json'))
