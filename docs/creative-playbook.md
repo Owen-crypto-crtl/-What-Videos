@@ -40,6 +40,13 @@ Keep learning, testing and adjusting until the sweet spot is found, then keep pu
 - Keep the YouTube post time inside the window being tested instead of letting it slide later every day.
 - 12-14 Dec (2 videos a day) were our best days. Test a second daily YouTube Short uploaded straight to YouTube once the API quota allows.
 
+## Update from Owen, 28 Dec (wins over the Freedom section below)
+- "You are now allowed to change whatever content you want, just keep it inside of YT's guidelines." No need to ask before switching the main content or format, and the 1-in-5 limit on new formats is lifted. Still change things as proper tests.
+- "Make big videos if you want": longer and bigger videos are allowed.
+- "If you're uncertain about what you're deciding to post then ask me." When unsure whether a video is OK, ask before booking it.
+- Language checks on Zulu, Xhosa and Afrikaans are Claude's job: translate each line back to English, and have a speech model for that language listen to each line, before booking.
+- Not mentioned, so still ask first: channel name, bio and profile picture. The NEVER list still stands.
+
 ## Freedom
 Test new formats or series in up to 1 in 5 videos. Ask Owen in the Sunday report before switching the main content, or changing the channel name, bio or profile picture.
 

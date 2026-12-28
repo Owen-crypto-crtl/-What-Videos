@@ -48,6 +48,21 @@ def caption_at(tt):
         if ch[0][0] <= tt < end: return ch
     return None
 
+# ---------- POV story mode (28 Dec, cfg "pov"): speaker colours, message cards, part tag, black ending ----------
+AT = {s['line']: s for s in TL}
+def pov_layer(d, tt):
+    f1, f2, f3 = (ImageFont.truetype(FB, z) for z in (34, 54, 38))
+    for c in cfg.get('cards', []):
+        a, b = AT[c['from']], AT[c['to']]; e = b['start'] + b['dur']
+        st = e + c['at'] if c.get('at') else a['start']; en = e + c['until'] if c.get('until') else e
+        if not st <= tt < en: continue
+        h = 200 if c.get('sub') else 150; y = 210 - int(30 * max(0, 1 - (tt - st) / 0.12)) if st > 0 else 210
+        d.rounded_rectangle((60, y, W - 60, y + h), 26, fill=(250, 248, 240, 255), outline=(0, 0, 0, 255), width=6)
+        d.text((95, y + 20), c['who'], font=f1, fill=(90, 90, 100, 255)); d.text((95, y + 66), c['text'], font=f2, fill=(0, 0, 0, 255))
+        if c.get('sub'): d.text((95, y + 136), c['sub'], font=f3, fill=(200, 20, 30, 255))
+    if cfg.get('tag') and tt < 3.0:
+        d.rounded_rectangle((W / 2 - 110, 400, W / 2 + 110, 464), 14, fill=(205, 30, 40, 255)); d.text((W / 2, 432), cfg['tag'], font=f3, fill=(255, 255, 255, 255), anchor='mm')
+
 # ---------- frames ----------
 FR = {s['shot']: sorted(glob.glob(f"{WD}/fr/{s['shot']}/f_*.jpg")) for s in TL}
 _cache = {}
@@ -75,8 +90,9 @@ def overlay(im, tt):
     if not ban and cfg.get('labels'):
         for s_ in TL:
             if s_['start'] <= tt < s_['start'] + s_['dur']: lab = cfg['labels'].get(s_['shot']); break
-    if not ch and not ban and not endt and not lab: return im
+    if not ch and not ban and not endt and not lab and not cfg.get('pov'): return im
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    if cfg.get('pov'): pov_layer(d, tt)
     if ban:
         k = 1.0; txt = cfg["banner"]                    # full banner from frame 1 (it is the thumbnail)
         fB = fBan
@@ -101,6 +117,7 @@ def overlay(im, tt):
         x = W / 2 - d.textlength(full, font=f) / 2; y = int(H * 0.66)
         for (a, b, w), wu in zip(ch, words):
             wl = d.textlength(wu, font=f); col = YEL if a <= tt < b + 0.05 else WHT
+            if cfg.get('speakers'): col = tuple(next((cfg['speakers'].get(s_['line'], WHT) for s_ in TL if s_['start'] <= ch[0][0] < s_['start'] + s_['dur']), WHT))
             stroke_text(d, (x + wl / 2, y), wu, f, col); x += wl + d.textlength(' ', font=f)
     base = Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGR2RGB)).convert('RGBA'); base.alpha_composite(lay)
     return cv2.cvtColor(np.array(base.convert('RGB')), cv2.COLOR_RGB2BGR)
@@ -123,6 +140,12 @@ def vhs(im, u):
     return out
 
 def render(tt):
+    if cfg.get('pov'):
+        if tt > TOTAL - cfg.get('black_end', 0):
+            im = Image.new('RGB', (W, H)); ImageDraw.Draw(im).text((W / 2, H / 2), cfg.get('black_text', ''), font=fCap, fill=WHT, anchor='mm')
+            return cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
+        s = next((s for s in TL if s['start'] <= tt < s['start'] + s['dur']), TL[-1])
+        return overlay(src_frame(s['shot'], tt - s['start']), tt)
     if FLASH and tt < F_SECS:                                             # the ending, shown first
         fs = FR[FLASH['shot']]; local = FLASH.get('from', 0.0) + tt
         im = src_frame(FLASH['shot'], local); return overlay(zoom(im, 1.06 + 0.03 * tt / F_SECS), tt)
@@ -182,12 +205,25 @@ def rewind(d=0.5):
     x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 19 * tt)))
     x = x * 0.11 + np.convolve(rng.standard_normal(n), np.ones(6) / 6, 'same') * 0.05
     return (x * np.minimum(1, tt / 0.03) * np.minimum(1, (d - tt) / 0.05)).astype(np.float32)
-FX = dict(ching=ching, siren=siren, slide=slide, trombone=trombone, boom=boom, rewind=rewind)
+def ring(d=1.5):                                             # phone: two short warbles
+    n = int(d * SR); tt = np.arange(n) / SR; g = ((tt % 0.75) < 0.5) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 20 * tt)))
+    return (0.22 * g * (np.sin(2 * np.pi * 1250 * tt) + 0.6 * np.sin(2 * np.pi * 1600 * tt))).astype(np.float32)
+def buzz(d=0.35):
+    n = int(d * SR); tt = np.arange(n) / SR; return (0.3 * np.sign(np.sin(2 * np.pi * 155 * tt)) * np.minimum(1, (d - tt) / 0.05) * np.minimum(1, tt / 0.01)).astype(np.float32)
+def crickets(d):
+    n = int(d * SR); tt = np.arange(n) / SR; return (0.035 * np.sin(2 * np.pi * 4300 * tt) * np.clip(np.sin(2 * np.pi * 28 * tt), 0, 1) * ((tt % 0.9) < 0.45)).astype(np.float32)
+def engine(d):
+    n = int(d * SR); tt = np.arange(n) / SR; nz = np.convolve(rng.standard_normal(n), np.ones(90) / 90, 'same')
+    return (0.10 * np.sin(2 * np.pi * 62 * tt + 0.6 * np.sin(2 * np.pi * 5 * tt)) + 0.05 * np.sin(2 * np.pi * 124 * tt) + 0.7 * nz).astype(np.float32)
+FX = dict(ring=ring, buzz=buzz, ching=ching, siren=siren, slide=slide, trombone=trombone, boom=boom, rewind=rewind)
 
 if FLASH: add(sfx, rewind(F_REW + 0.05), F_SECS - 0.02, 1.2)
 for i, s in enumerate(TL):
     add(voice, s['vo'], s['vo_at'])
-    if i: add(sfx, whoosh(), s['start'] - 0.15, 0.6)
+    if cfg.get('amb', {}).get(s['line']):                      # quiet background until the next one starts
+        nx = [x['start'] for x in TL[i + 1:] if x['line'] in cfg['amb']] or [TOTAL - cfg.get('black_end', 0)]
+        add(sfx, dict(crickets=crickets, engine=engine)[cfg['amb'][s['line']]](nx[0] - s['start']), s['start'], 1.0)
+    if i and (not cfg.get('pov') or s['line'] in cfg.get('cuts', [])): add(sfx, whoosh(), s['start'] - 0.15, 0.6)
     for name in (cfg.get('sfx', {}).get(s['line'], '') or '').split(','):
         name = name.strip()
         if not name: continue
@@ -220,6 +256,9 @@ if cfg.get('music') or cfg.get('music_file'):          # 13 Dec: Owen wants a cl
     else:
         trk = music.TRACKS[cfg['music']](TOTAL + 0.5, cfg.get('bpm')) if cfg.get('bpm') else music.TRACKS[cfg['music']](TOTAL + 0.5)
     bed = np.zeros(N, np.float32); bed[:min(N, len(trk))] = trk[:N]
+    if cfg.get('music_from'):
+        m0 = int(AT[cfg['music_from']]['start'] * SR); bed = np.concatenate([np.zeros(m0, np.float32), bed])[:N]
+    if cfg.get('black_end'): bed[int((TOTAL - cfg['black_end']) * SR):] = 0
     vr = np.sqrt((voice[np.abs(voice) > 0.02] ** 2).mean()) if (np.abs(voice) > 0.02).any() else 0.1
     br = np.sqrt((bed ** 2).mean()) + 1e-9
     duck2 = 1 - 0.45 * np.clip(venv * 14, 0, 1)                  # dip under the narrator, full level in gaps

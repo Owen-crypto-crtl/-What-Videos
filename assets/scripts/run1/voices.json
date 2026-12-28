@@ -1,0 +1,62 @@
+{
+ "GR_00": {
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.92,
+  "semitones": -2.5
+ },
+ "GR_01": {
+  "voice": "af_heart",
+  "lang": "en-us",
+  "speed": 1.0,
+  "semitones": 3
+ },
+ "GR_02": {
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.8,
+  "semitones": -2.5
+ },
+ "GR_03": {
+  "voice": "af_heart",
+  "lang": "en-us",
+  "speed": 1.08,
+  "semitones": 3
+ },
+ "GR_04": {
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.92,
+  "semitones": -2.5
+ },
+ "GR_05": {
+  "voice": "af_heart",
+  "lang": "en-us",
+  "speed": 1.2,
+  "semitones": 3
+ },
+ "GR_06": {
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.92,
+  "semitones": -2.5
+ },
+ "GR_07": {
+  "voice": "af_heart",
+  "lang": "en-us",
+  "speed": 1.15,
+  "semitones": 3
+ },
+ "GR_08": {
+  "voice": "af_heart",
+  "lang": "en-us",
+  "speed": 1.08,
+  "semitones": 3
+ },
+ "GR_09": {
+  "voice": "bf_emma",
+  "lang": "en-gb",
+  "speed": 0.88,
+  "semitones": -2.5
+ }
+}

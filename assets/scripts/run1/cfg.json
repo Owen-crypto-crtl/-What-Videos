@@ -1,0 +1,110 @@
+{
+ "banner": "",
+ "banner_secs": 0,
+ "src_fps": 24,
+ "pov": true,
+ "cuts": [
+  "GR_04"
+ ],
+ "tag": "PART 1",
+ "speakers": {
+  "GR_00": [
+   255,
+   150,
+   200
+  ],
+  "GR_01": [
+   255,
+   255,
+   255
+  ],
+  "GR_02": [
+   255,
+   150,
+   200
+  ],
+  "GR_03": [
+   255,
+   255,
+   255
+  ],
+  "GR_04": [
+   255,
+   150,
+   200
+  ],
+  "GR_05": [
+   255,
+   255,
+   255
+  ],
+  "GR_06": [
+   255,
+   150,
+   200
+  ],
+  "GR_07": [
+   255,
+   255,
+   255
+  ],
+  "GR_08": [
+   255,
+   255,
+   255
+  ],
+  "GR_09": [
+   255,
+   150,
+   200
+  ]
+ },
+ "cards": [
+  {
+   "from": "GR_00",
+   "to": "GR_02",
+   "who": "Mom",
+   "text": "Is Grandma with you??"
+  },
+  {
+   "from": "GR_03",
+   "to": "GR_03",
+   "who": "Mom",
+   "text": "The mayor's goat is GONE.",
+   "sub": "Lock the doors."
+  },
+  {
+   "from": "GR_08",
+   "to": "GR_09",
+   "who": "Incoming call",
+   "text": "THE MAYOR",
+   "until": -1.55
+  },
+  {
+   "from": "GR_09",
+   "to": "GR_09",
+   "at": -1.55,
+   "who": "Call connected",
+   "text": "THE MAYOR  00:01"
+  }
+ ],
+ "black_end": 0.9,
+ "black_text": "PART 2?",
+ "music_file": "SneakySnitch.mp3",
+ "music": "x",
+ "music_level": 0.3,
+ "music_from": "GR_05",
+ "amb": {
+  "GR_00": "crickets",
+  "GR_04": "engine"
+ },
+ "sfx": {
+  "GR_00": "buzz@0.0",
+  "GR_03": "buzz@0.0",
+  "GR_05": "siren@0.0",
+  "GR_06": "slide@1.3",
+  "GR_07": "boom@0.1,boom@1.0",
+  "GR_08": "ring@0.0",
+  "GR_09": "ring@0.2,end:ching"
+ }
+}
