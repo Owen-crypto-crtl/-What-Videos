@@ -61,7 +61,8 @@ def pov_layer(d, tt):
         d.text((95, y + 20), c['who'], font=f1, fill=(90, 90, 100, 255)); d.text((95, y + 66), c['text'], font=f2, fill=(0, 0, 0, 255))
         if c.get('sub'): d.text((95, y + 136), c['sub'], font=f3, fill=(200, 20, 30, 255))
     if cfg.get('tag') and tt < 3.0:
-        d.rounded_rectangle((W / 2 - 110, 400, W / 2 + 110, 464), 14, fill=(205, 30, 40, 255)); d.text((W / 2, 432), cfg['tag'], font=f3, fill=(255, 255, 255, 255), anchor='mm')
+        y = 400 + cfg.get('tag_dy', 0)
+        d.rounded_rectangle((W / 2 - 110, y, W / 2 + 110, y + 64), 14, fill=(205, 30, 40, 255)); d.text((W / 2, y + 32), cfg['tag'], font=f3, fill=(255, 255, 255, 255), anchor='mm')
 
 # ---------- frames ----------
 FR = {s['shot']: sorted(glob.glob(f"{WD}/fr/{s['shot']}/f_*.jpg")) for s in TL}

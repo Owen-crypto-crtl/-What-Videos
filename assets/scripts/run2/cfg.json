@@ -83,5 +83,6 @@
   "GR2_02": "slide@0.0",
   "GR2_07": "buzz@0.0,boom@0.3",
   "GR2_08": "end:boom"
- }
+ },
+ "tag_dy": 32
 }
