@@ -293,3 +293,10 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - TikTok stays at 127-141 views whatever we post, so it looks like the same fixed test audience as on YouTube.
 - TikTok Load Shedding (28 Dec 19:04) shows 0 views; Buffer had not refreshed it yet.
 - YouTube Data API quota still used up: no comments read, no subscriber total.
+- **Built and booked: Grandma on the Run, Part 2** (22.5 s, EXP-005), 30 Dec: YouTube 18:30, TikTok and Instagram 19:00. One day after Part 1, while the cliffhanger is fresh. Voice lines checked with a speech model; only "Kid. Check your phone." was heard slightly wrong, and its caption covers that.
+- To make room: TikTok Height moved to 3 Jan, Instagram Ouma Braai to 4 Jan.
+- **Compilation Vol 1 is off the YouTube queue.** Buffer refused twice to move it to 4 Jan ("maximum number of posts YouTube allows in a day (0)"), so its 30 Dec slot now holds Part 2. Caption saved in assets/scripts/compilation_vol1/caption.txt. Try to book it again on Sunday; if a new YouTube booking is refused too, put it in the Sunday report, because then the queue can't be refilled.
+- Queue: YouTube to 3 Jan, TikTok to 3 Jan, Instagram to 4 Jan.
+- Tests running: EXP-001 (local language) and EXP-005 (POV series).
+- **Next build:** an English In This Town video (EXP-001's English side, also the comparison for EXP-005), then Part 3 (two Grandmas; the key fits the mayor's bingo safe, number 19).
+- New machine needed `pip install opencv-python-headless` before composing.
