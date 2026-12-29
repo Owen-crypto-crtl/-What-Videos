@@ -6,7 +6,7 @@ import toy
 from patrick_shots import night, text3d, GRAN
 
 HERE_ = os.path.dirname(os.path.abspath(__file__))
-PLAN = json.load(open(os.path.join(HERE_, '../../assets/scripts/run1/plan.json')))
+PLAN = json.load(open(os.path.join(HERE_, '../../assets/scripts', os.environ.get('RUN', 'run1'), 'plan.json')))
 ST, t_ = {}, 0.0
 for p in PLAN: ST[p['shot']] = t_; t_ += p['dur']
 END = t_

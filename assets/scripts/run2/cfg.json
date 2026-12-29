@@ -1,0 +1,87 @@
+{
+ "banner": "",
+ "banner_secs": 0,
+ "src_fps": 24,
+ "pov": true,
+ "cuts": [],
+ "tag": "PART 2",
+ "speakers": {
+  "GR2_00": [
+   120,
+   220,
+   255
+  ],
+  "GR2_01": [
+   255,
+   255,
+   255
+  ],
+  "GR2_02": [
+   255,
+   150,
+   200
+  ],
+  "GR2_03": [
+   120,
+   220,
+   255
+  ],
+  "GR2_04": [
+   255,
+   255,
+   255
+  ],
+  "GR2_05": [
+   255,
+   150,
+   200
+  ],
+  "GR2_06": [
+   120,
+   220,
+   255
+  ],
+  "GR2_07": [
+   255,
+   255,
+   255
+  ],
+  "GR2_08": [
+   255,
+   150,
+   200
+  ]
+ },
+ "cards": [
+  {
+   "from": "GR2_00",
+   "to": "GR2_01",
+   "who": "Call connected",
+   "text": "THE MAYOR",
+   "sub": "Grandma stole his goat"
+  },
+  {
+   "from": "GR2_07",
+   "to": "GR2_08",
+   "who": "Mom",
+   "text": "Grandma is HERE with me.",
+   "sub": "Who is driving you??"
+  }
+ ],
+ "black_end": 0.9,
+ "black_text": "PART 3?",
+ "music_file": "SneakySnitch.mp3",
+ "music": "x",
+ "music_level": 0.3,
+ "music_from": "GR2_01",
+ "music_to": "GR2_07",
+ "amb": {
+  "GR2_00": "engine"
+ },
+ "sfx": {
+  "GR2_01": "ching@0.1",
+  "GR2_02": "slide@0.0",
+  "GR2_07": "buzz@0.0,boom@0.3",
+  "GR2_08": "end:boom"
+ }
+}

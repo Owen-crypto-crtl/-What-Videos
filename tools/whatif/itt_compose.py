@@ -258,6 +258,7 @@ if cfg.get('music') or cfg.get('music_file'):          # 13 Dec: Owen wants a cl
     bed = np.zeros(N, np.float32); bed[:min(N, len(trk))] = trk[:N]
     if cfg.get('music_from'):
         m0 = int(AT[cfg['music_from']]['start'] * SR); bed = np.concatenate([np.zeros(m0, np.float32), bed])[:N]
+    if cfg.get('music_to'): bed[int(AT[cfg['music_to']]['start'] * SR):] = 0        # 29 Dec: music stops dead at this line (twist)
     if cfg.get('black_end'): bed[int((TOTAL - cfg['black_end']) * SR):] = 0
     vr = np.sqrt((voice[np.abs(voice) > 0.02] ** 2).mean()) if (np.abs(voice) > 0.02).any() else 0.1
     br = np.sqrt((bed ** 2).mean()) + 1e-9

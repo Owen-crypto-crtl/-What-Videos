@@ -111,7 +111,8 @@ Records to beat: **2,935 views in a day** (13 Dec), **6 subs in a day** (10 Dec)
 | 23 Dec | 1,057 | 3 | 152 | 7 | 3,000 / 8 | no |
 | 24 Dec | 1,251 | 0 | 89 | 0 | 3,000 / 8 | no |
 | 25 Dec | 837 | 3 | 100 | 6 | 3,000 / 8 | no (data may still grow) |
-| 26 Dec → | fill in when YouTube Analytics has it (~3 days late) | | | | 3,000 / 8 | |
+| 26 Dec | 1,170 | 0 | 75 | 3 | 3,000 / 8 | no (data may still grow) |
+| 27 Dec → | fill in when YouTube Analytics has it (~3 days late) | | | | 3,000 / 8 | |
 
 Ladder: the target goes up about 20% each week we hit it. Week of 21 Dec: 3,000 views and 8 subs a day. Week of 28 Dec: 3,600 and 10. Then 4,300 and 12. A miss means writing down why, and the next video changes one thing.
 Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix is posting every day with no gaps, and more series parts so people come back.
@@ -284,3 +285,11 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Reel from speedy_devv ("Can Claude run your entire YouTube channel?"): the skill link is only sent to people who comment, so it is not identified or installed. Our 12 yt- skills cover the same jobs.
 - **Grandma on the Run, Part 1** (23.2 s, EXP-005) booked for 29 Dec: YouTube 18:00, TikTok and Instagram 19:00. To make room: YouTube Gogo Taxi moved to 3 Jan 20:30, TikTok Ouma Braai to 2 Jan, Instagram Load Shedding to 3 Jan.
 - **NEXT BUILD, top priority: Part 2**, out by about 1 Jan (swap it into a booked slot; a cliffhanger goes cold after a few days). Opens on the mayor's voice from the goat's phone: "Check inside the medal." Reuse tools/whatif/run1_shots.py (the taxi scene) and cfg "pov" in itt_compose.py. The render takes about 45 min in the background.
+
+## 29 Dec daily run (first real run in its own chat)
+- Errors: none new.
+- YouTube Analytics now ends at 26 Dec: 1,170 views, 0 subs. Grandma vs Santa day 1: 939 views, 53% stay (s1ns2IMNLtE).
+- New checks: TikTok Gogo Taxi 138 views at 24 h (the 0 of yesterday was only late), Grandma vs Santa 134 at 24 h, Everyone Dances 127 and Grandma Gym 141 at 72 h. Instagram Grandma Gym 139 at 24 h, Everyone Dances 386 and Grandma vs Santa 235 at 72 h. No new hits or flops.
+- TikTok stays at 127-141 views whatever we post, so it looks like the same fixed test audience as on YouTube.
+- TikTok Load Shedding (28 Dec 19:04) shows 0 views; Buffer had not refreshed it yet.
+- YouTube Data API quota still used up: no comments read, no subscriber total.
