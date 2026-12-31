@@ -111,8 +111,10 @@ Records to beat: **2,935 views in a day** (13 Dec), **6 subs in a day** (10 Dec)
 | 23 Dec | 1,057 | 3 | 152 | 7 | 3,000 / 8 | no |
 | 24 Dec | 1,251 | 0 | 89 | 0 | 3,000 / 8 | no |
 | 25 Dec | 837 | 3 | 100 | 6 | 3,000 / 8 | no (data may still grow) |
-| 26 Dec | 1,170 | 0 | 75 | 3 | 3,000 / 8 | no (data may still grow) |
-| 27 Dec → | fill in when YouTube Analytics has it (~3 days late) | | | | 3,000 / 8 | |
+| 26 Dec | 1,166 | 0 | 75 | 3 | 3,000 / 8 | no |
+| 27 Dec | 922 | 1 | 89 | 9 | 3,000 / 8 | no |
+| 28 Dec | 185 | 0 | 89 | 0 | 3,600 / 10 | no (last YouTube post was 28 Dec 01:03; data may still grow) |
+| 29 Dec → | fill in when YouTube Analytics has it (~3 days late) | | | | 3,600 / 10 | |
 
 Ladder: the target goes up about 20% each week we hit it. Week of 21 Dec: 3,000 views and 8 subs a day. Week of 28 Dec: 3,600 and 10. Then 4,300 and 12. A miss means writing down why, and the next video changes one thing.
 Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix is posting every day with no gaps, and more series parts so people come back.
@@ -300,3 +302,15 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Tests running: EXP-001 (local language) and EXP-005 (POV series).
 - **Next build:** an English In This Town video (EXP-001's English side, also the comparison for EXP-005), then Part 3 (two Grandmas; the key fits the mayor's bingo safe, number 19).
 - New machine needed `pip install opencv-python-headless` before composing.
+
+## 30-31 Dec daily runs
+- **YOUTUBE IS DOWN: nothing new since 28 Dec 01:03.** Part 1 failed on 29 Dec 18:00 and again on 30 Dec 18:30 ("daily posting limit"). On 31 Dec Buffer gave the real reason: "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan." The booked YouTube posts (31 Dec to 3 Jan) will most likely fail too. They stay booked in case Buffer turns it back on.
+- The refusal on 29 Dec ("maximum ... in a day (0)") was already this problem; that day's run did not recognise it.
+- Direct upload through Composio needs COMPOSIO_REMOTE_WORKBENCH to stage the file. That tool asked for permission on 30 Dec and nobody was there, which stopped the whole run. **Name it in the Sunday report.** The YouTube Data API quota is also used up at 08:20 SAST every day; it resets at 10:00 SAST. Not tested after the reset.
+- Owen was told on 31 Dec, because only he can choose: allow that tool, or post by hand from Buffer's "Notify Me".
+- When YouTube works again: post Part 1 first, then Part 2 (videos/GrandmaOnTheRun_Part1.mp4 and _Part2.mp4), then Pay With Secrets. The two failed posts in Buffer (6b32952b308dc3a0c62f2a56 and 6b27b016c7a6e541bd2a9397) both hold Part 1.
+- TikTok and Instagram are fine. New: TikTok Load Shedding 173 (24 h, 1 share), Gogo Taxi 138 (72 h), Grandma on the Run 1 140 so far. Instagram Grandma on the Run 1 163 (24 h, 44% watched), Gogo Taxi 134 (72 h). No new hits or flops.
+- **Built and booked: Pay With Secrets** (21.3 s, English side of EXP-001): TikTok 4 Jan, Instagram 5 Jan, 19:00. No YouTube booking.
+- Queue: TikTok to 4 Jan, Instagram to 5 Jan.
+- Comments not read (quota).
+- Next build: Grandma on the Run, Part 3.

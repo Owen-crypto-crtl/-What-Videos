@@ -115,7 +115,7 @@ def overlay(im, tt):
         wfull = d.textlength(full, font=fCap)
         if wfull > W - 90: fs *= (W - 90) / wfull                     # shrink long chunks to fit the width
         f = fCap if abs(fs - 92) < 0.5 else ImageFont.truetype(FB, int(fs))
-        x = W / 2 - d.textlength(full, font=f) / 2; y = int(H * 0.66)
+        x = W / 2 - d.textlength(full, font=f) / 2; y = int(H * cfg.get('cap_y', 0.66))
         for (a, b, w), wu in zip(ch, words):
             wl = d.textlength(wu, font=f); col = YEL if a <= tt < b + 0.05 else WHT
             if cfg.get('speakers'): col = tuple(next((cfg['speakers'].get(s_['line'], WHT) for s_ in TL if s_['start'] <= ch[0][0] < s_['start'] + s_['dur']), WHT))

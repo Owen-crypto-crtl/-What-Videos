@@ -7,7 +7,8 @@ Everything that isn't being tested stays on the **fixed settings**: voice B with
 - **Changed:** the language and a local SA setting (isiZulu, isiXhosa, Afrikaans, with English subtitles). These two come together, so this tests "local SA video" as a package.
 - **Same:** voice B with tone boost, Kevin MacLeod music, 13-24 s, a Grandma character, a question at the end.
 - **Local side:** Gogo Taxi, Load Shedding, Ouma Braai.
-- **English side:** New Year Resolution v3, plus the next 2 new English videos.
+- **English side:** New Year Resolution v3, Pay With Secrets (built 31 Dec), plus 1 more new English video.
+- **YouTube on hold since 28 Dec** (Buffer stopped automatic YouTube posting), so for now only TikTok and Instagram count.
 - **Expect:** fewer YouTube views (71% of our viewers are in the US, 2% in SA) but more shares and comments per view on TikTok and Instagram.
 - **Win:** on an app, the local side's median score is at least 1.3x the English side's, or it gets 2x the shares + comments per 1,000 views with views no lower than 0.8x.
 - **Known weak spots:** the music track and the three ideas also differ, and the Zulu went out on TikTok at 19:05 before the English side. A win means "test again", not "confirmed".
@@ -30,7 +31,7 @@ Everything that isn't being tested stays on the **fixed settings**: voice B with
 
 ## EXP-005: POV story series (RUNNING, Part 1 out 29 Dec)
 - **Change:** a new format as a package: first person, characters talk instead of a narrator, Mom's texts on screen, and numbered parts with a cliffhanger. First story: "Grandma on the Run" (assets/scripts/run1/script.md).
-- **Videos so far:** Part 1 (29 Dec), Part 2 (30 Dec: the goat's medal, the mayor's call, and a second Grandma). Part 3 still to build.
+- **Videos so far:** Part 1 (29 Dec), Part 2 (30 Dec: the goat's medal, the mayor's call, and a second Grandma). Part 3 still to build. YouTube has neither part yet, because Buffer's YouTube posting failed.
 - **Compared with:** normal In This Town videos from the same weeks, 3 parts against 3 videos.
 - **Why:** @vidana.simulation, 28 Dec: 3.3M views, 355k likes, 42k saves, 12k shares on a 6:49 POV story. Our own Huss series also has our best stay (54%).
 - **Expect:** stay 55%+ and more subs per 1,000 views, because people want the next part.
