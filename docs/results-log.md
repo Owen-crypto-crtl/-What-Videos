@@ -114,7 +114,8 @@ Records to beat: **2,935 views in a day** (13 Dec), **6 subs in a day** (10 Dec)
 | 26 Dec | 1,166 | 0 | 75 | 3 | 3,000 / 8 | no |
 | 27 Dec | 922 | 1 | 89 | 9 | 3,000 / 8 | no |
 | 28 Dec | 185 | 0 | 89 | 0 | 3,600 / 10 | no (last YouTube post was 28 Dec 01:03; data may still grow) |
-| 29 Dec → | fill in when YouTube Analytics has it (~3 days late) | | | | 3,600 / 10 | |
+| 29 Dec | 26 | 0 | 28 | 0 | 3,600 / 10 | no (no YouTube post: Buffer block) |
+| 30 Dec → | fill in when YouTube Analytics has it (~3 days late) | | | | 3,600 / 10 | |
 
 Ladder: the target goes up about 20% each week we hit it. Week of 21 Dec: 3,000 views and 8 subs a day. Week of 28 Dec: 3,600 and 10. Then 4,300 and 12. A miss means writing down why, and the next video changes one thing.
 Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix is posting every day with no gaps, and more series parts so people come back.
@@ -314,3 +315,15 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Queue: TikTok to 4 Jan, Instagram to 5 Jan.
 - Comments not read (quota).
 - Next build: Grandma on the Run, Part 3.
+
+## 1 Jan daily run
+- **YouTube still blocked.** New Year v3 failed on 31 Dec with the same Buffer message (Free plan, no automatic YouTube posting). Nothing new on YouTube since 28 Dec; views fell to 185 on 28 Dec and 26 on 29 Dec. No answer from Owen yet. Not asked again: it goes in the Sunday report.
+- YouTube checks: Grandma Gym 7 days 1,278 views, 54% stay, 3 subs. Grandma vs Santa 72 h 996 views, 53% stay, 84% watched, 0 subs. Both normal.
+- Grandma on the Run so far: Instagram Part 1 163 (60 h, guess was 350) and Part 2 167 (36 h, 43% watched). TikTok Part 1 142 (41 h, guess was 250) and Part 2 107 so far. Normal, not a hit; my guesses for Part 1 were too high.
+- **Built and booked: Grandma on the Run, Part 3** (20.4 s, EXP-005), tonight 19:00 on TikTok and Instagram. No YouTube booking. Speech check: "Uh... Goat?" and "Kevin." were misheard by the model; captions show both.
+- To make room: TikTok Laugh Tax moved to 5 Jan, Instagram Height to 6 Jan.
+- Queue: TikTok to 5 Jan, Instagram to 6 Jan, 19:00 each day. YouTube bookings 1-3 Jan will most likely fail.
+- When YouTube works again: Parts 1, 2, 3, then Pay With Secrets.
+- Comments not read (403 again).
+- EXP-005 now has its 3 parts, but its win rule needs YouTube stay and subs, so it can't be decided until YouTube posting works. Hold Part 4 until the Part 3 numbers are in.
+- Next build: an English In This Town video (EXP-001).

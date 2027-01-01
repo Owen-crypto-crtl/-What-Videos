@@ -1,0 +1,81 @@
+{
+ "banner": "",
+ "banner_secs": 0,
+ "src_fps": 24,
+ "pov": true,
+ "cuts": [],
+ "tag": "PART 3",
+ "tag_dy": 32,
+ "cap_y": 0.7,
+ "speakers": {
+  "GR3_00": [
+   255,
+   150,
+   200
+  ],
+  "GR3_01": [
+   190,
+   160,
+   255
+  ],
+  "GR3_02": [
+   255,
+   255,
+   255
+  ],
+  "GR3_03": [
+   120,
+   220,
+   255
+  ],
+  "GR3_04": [
+   190,
+   160,
+   255
+  ],
+  "GR3_05": [
+   255,
+   150,
+   200
+  ],
+  "GR3_06": [
+   255,
+   255,
+   255
+  ],
+  "GR3_07": [
+   190,
+   160,
+   255
+  ],
+  "GR3_08": [
+   120,
+   220,
+   255
+  ]
+ },
+ "cards": [
+  {
+   "from": "GR3_00",
+   "to": "GR3_01",
+   "who": "You",
+   "text": "Mom. There are TWO.",
+   "sub": "Two Grandmas."
+  }
+ ],
+ "black_end": 0.9,
+ "black_text": "PART 4?",
+ "music_file": "SneakySnitch.mp3",
+ "music": "x",
+ "music_level": 0.3,
+ "music_from": "GR3_01",
+ "music_to": "GR3_07",
+ "amb": {
+  "GR3_00": "crickets"
+ },
+ "sfx": {
+  "GR3_00": "boom@0.0",
+  "GR3_05": "end:ching",
+  "GR3_07": "end:boom"
+ }
+}
