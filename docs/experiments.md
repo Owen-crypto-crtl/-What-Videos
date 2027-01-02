@@ -25,9 +25,13 @@ Everything that isn't being tested stays on the **fixed settings**: voice B with
 - **Change:** the last line and the caption ask the viewer to send it to a specific friend, instead of asking a question.
 - **Win:** at least 3 shares per 1,000 views (now about 0.1) with watched % no lower.
 
-## EXP-004: pick-a-side question (PLANNED)
-- **Change:** the closing question gives two sides ("Grandma or Santa?") instead of an open question.
-- **Win:** at least 3 comments per 1,000 views (now about 0.3).
+## EXP-004: viewers choose (PLANNED, next to start)
+- **Change:** the last line and the caption give two choices for what happens next ("Trust her or drive?"), and the next part does what the comments picked. Only say "you said" when a real comment said it; with no comments, the story picks and we don't pretend.
+- **Same:** the POV series look, voices, music, length and post time.
+- **Videos:** Grandma on the Run Parts 4, 5 and 6, against Parts 1-3 (open questions).
+- **Why:** @maria.blockalupe's "Y'all said..." parts, 1.2M-3.4M each (study of 2 Jan).
+- **Expect:** some comments at all; Parts 1-3 have 1 comment between them on TikTok and Instagram so far.
+- **Win:** at least 3 comments per 1,000 views over the 3 parts.
 
 ## EXP-005: POV story series (RUNNING, Part 1 out 29 Dec)
 - **Change:** a new format as a package: first person, characters talk instead of a narrator, Mom's texts on screen, and numbered parts with a cliffhanger. First story: "Grandma on the Run" (assets/scripts/run1/script.md).
@@ -37,6 +41,11 @@ Everything that isn't being tested stays on the **fixed settings**: voice B with
 - **Expect:** stay 55%+ and more subs per 1,000 views, because people want the next part.
 - **Win:** median stay at least 5 points higher, or 2x the subs per 1,000 views.
 - **If it wins:** join the parts into one 60 s+ "FULL STORY" video.
+
+## Plan for the week of 4 January
+1. EXP-001: build the third English video, then decide.
+2. EXP-004: start with Part 4, after Part 3's 72 h numbers (4 Jan).
+3. EXP-002 (opening words) only when YouTube posts again, because its win rule needs YouTube stay %.
 
 ## Waiting in line
 - YouTube post time: 18:00-22:00 against 00:00-04:00 SAST.

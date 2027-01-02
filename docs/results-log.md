@@ -115,7 +115,8 @@ Records to beat: **2,935 views in a day** (13 Dec), **6 subs in a day** (10 Dec)
 | 27 Dec | 922 | 1 | 89 | 9 | 3,000 / 8 | no |
 | 28 Dec | 185 | 0 | 89 | 0 | 3,600 / 10 | no (last YouTube post was 28 Dec 01:03; data may still grow) |
 | 29 Dec | 26 | 0 | 28 | 0 | 3,600 / 10 | no (no YouTube post: Buffer block) |
-| 30 Dec → | fill in when YouTube Analytics has it (~3 days late) | | | | 3,600 / 10 | |
+| 30 Dec | 6 | 0 | 19 | -1 | 3,600 / 10 | no (no YouTube post: Buffer block) |
+| 31 Dec → | fill in when YouTube Analytics has it (~3 days late) | | | | 3,600 / 10 | |
 
 Ladder: the target goes up about 20% each week we hit it. Week of 21 Dec: 3,000 views and 8 subs a day. Week of 28 Dec: 3,600 and 10. Then 4,300 and 12. A miss means writing down why, and the next video changes one thing.
 Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix is posting every day with no gaps, and more series parts so people come back.
@@ -327,3 +328,14 @@ Problem the numbers show: views come in spikes (2.9k), then drop to 240. The fix
 - Comments not read (403 again).
 - EXP-005 now has its 3 parts, but its win rule needs YouTube stay and subs, so it can't be decided until YouTube posting works. Hold Part 4 until the Part 3 numbers are in.
 - Next build: an English In This Town video (EXP-001).
+
+## 2 Jan daily run (Saturday)
+- **YouTube still blocked.** Load Shedding failed on 1 Jan 19:30 ("daily posting limit"), the 4th failure in a row. Views are down to 6 on 30 Dec. Nothing reposted, because it would fail the same way. Goes in the Sunday report.
+- Part 3 went out on TikTok and Instagram on 1 Jan. Instagram 141 views and 52% watched after about 12 h; TikTok not refreshed yet.
+- YouTube checks: Height 72 h 994 (49% stay, guess 1,000), More Friends 7 days 1,025 (47% stay). Both normal.
+- **Watch: New Year v3 on TikTok had only 18 views in Buffer after a day** (normal is 107-174). Could be slow data; check at 72 h before calling it a flop.
+- No new hits or flops, so no new teardowns. Pattern review (`db.py review`): series parts 54% stay (n=12) against 48% (n=28); every other group is too small or too close to say.
+- Niche study done from TikTok captions and view counts only; limits are written in docs/learnings.md. Main finding: the biggest series lets viewers choose what happens next. EXP-004 rewritten around that.
+- Comments: YouTube 403 again. TikTok Part 2 has 1 comment, but Buffer only gives the number, not the text.
+- Queue: TikTok to 5 Jan, Instagram to 6 Jan. Nothing built today, because both queues have 3+ days.
+- Next build: the third English In This Town video (EXP-001), then Part 4.

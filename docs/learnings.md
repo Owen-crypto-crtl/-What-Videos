@@ -18,6 +18,8 @@ Nothing yet.
 - **Holiday videos:** 45% stay and 0.91 score (n=3), the weakest group. Too few to say.
 - **Does stay % depend on frame 1 or on the first words?** EXP-002, then a frame-1 test.
 - **US or SA audience?** 71% of YouTube views are from the US, 2% from SA. EXP-001 will show if local videos change that.
+- **Is In This Town fading?** Possible, not proven. On TikTok's #inthistown page all the giant videos are from November (124M, 69M, 24.5M, 17.2M); the biggest December one there is 21k. But that page shows only 8 videos, and @acoctagon still gets 157k-597k with South African versions. Check again every Saturday.
+- **Are our Instagram guesses too high?** Yes, 3 of 3 this week (0.47x, 0.54x, 0.73x). Use about 165 as the normal Instagram 72 h number from now on, and about 140 for TikTok.
 - **Which caption questions get replies?** YouTube: "How broke would YOU be?" got the most (4 comments). Everything else got 0-2.
 
 ## Teardowns
@@ -43,7 +45,7 @@ Compared with Huss Except Me (142 views, 6 likes) and 3AM Reflections (169 views
 **Test next:** Grandma against the kid with the same script type, now that the new-account effect is gone.
 
 ## Patterns from other creators (to test)
-Filled in every Saturday. First study: Saturday 2 January. From Owen's links in December:
+Filled in every Saturday. From Owen's links in December:
 - Ongoing story with numbered parts and a cliffhanger (@maria.blockalupe, 8.3M views).
 - Local SA situations everyone knows (@acoctagon taxi in Formula 1, 539k; @oomsnor mall parking, 59k).
 - The voice states a rule, then music cuts it off and everyone dances (@studgang.tv, 808k).
@@ -56,3 +58,29 @@ Filled in every Saturday. First study: Saturday 2 January. From Owen's links in 
 - **Who do you believe?** Mom's texts and Dad disagree all the way through, so viewers pick a side.
 - **A new problem every 10-20 s,** and it ends on a cliffhanger ("You took the wrong stick").
 - **To test:** all of this as a package in EXP-005; the text card in frame 1 also works in normal videos.
+
+### Study, Saturday 2 January: the week's top TikToks in our niche
+How: public TikTok embed pages on 2 Jan (views and captions). **Limits:** TikTok, not YouTube Shorts (YouTube search was out of quota and youtube.com is blocked for this session), and only the creators and tags we already know, so it is not a true top 10 of the niche. The video files were blocked too, so first 2 seconds, length and ending were NOT checked. Everything below comes from captions and view counts.
+
+| Views | Age | Creator | Caption idea |
+|---|---|---|---|
+| 5.1M | 2 d | @maria.blockalupe | Part 15: a prison break |
+| 3.4M | 1 d | @maria.blockalupe | Part 16: "Y'all said take the rope soo..." |
+| 2.3M | 3 d | @maria.blockalupe | Part 14: made it to Tijuana |
+| 2.0M | 5 d | @maria.blockalupe | "In this barrio, you can see where you rank in somebody's life" |
+| 1.3M | 6 d | @maria.blockalupe | Part 12: Big Chuy saves the day |
+| 1.3M | 7 d | @maria.blockalupe | Part 11: "Y'all told me to go to sleep... now look" |
+| 1.2M | 4 d | @maria.blockalupe | Part 13: "Y'all said take the diamonds soo..." |
+| 1.1M | 3 d | @maria.blockalupe | "In this barrio, everybody got a boyfriend... but not me" |
+| 947k | 7 d | @maria.blockalupe | "If someone sent you this, you're prolly a snitch" |
+| 508k | 6 d | @acoctagon | "In this town everyone does the umsangano dance" |
+
+**Patterns, all TO TEST:**
+1. **Viewers decide what happens next.** 3 of the 7 parts in the list open their caption with what "y'all" told her to do. That gives people a reason to comment and to come back. Goes into EXP-004.
+2. **A series can grow, but it isn't automatic.** @maria's parts hold 1.2M-5.1M up to Part 16. @vidana.simulation (our model for EXP-005) got 4.1M on the first story, then mostly less each time: 264k, 216k, 112k, 74k, 31k. Both end on a choice; @maria shows that the audience's choice really happened.
+3. **A video made to be sent:** "If someone sent you this, you're prolly a snitch" got 947k. The send is the joke. Use this for EXP-003.
+4. **In This Town with your own place in it:** "in this barrio", "in this kasi". The rule is about feelings or status (where you rank in someone's life), not only money.
+5. **SA version = a dance everybody knows right now** (umsangano, zep, skeur). We can't bake the songs in, so this only works with an app's own licensed sound.
+
+### Our own series after 3 parts (TikTok and Instagram only)
+Instagram watched %: Part 1 44, Part 2 43, Part 3 52 (at about 12 h, still early). Views are normal or below (163, 167, 141 so far). Part 3 opens with the puzzle already on screen (two Grandmas), so it may be easier to follow without the earlier parts. One video, so only a hint.
